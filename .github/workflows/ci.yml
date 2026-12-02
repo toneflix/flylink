@@ -144,11 +144,13 @@ jobs:
         with:
           name: FlyyLink-windows-x64
           path: windows/publish/FlyyLink
+          retention-days: 7
       - name: Upload installer
         uses: actions/upload-artifact@v7
         with:
           name: FlyyLink-windows-setup
           path: windows/publish/FlyyLink-Setup-*.exe
+          retention-days: 7
 
   browser:
     needs: changes
@@ -171,3 +173,4 @@ jobs:
         with:
           name: FlyyLink-browser
           path: browser/dist/*.zip
+          retention-days: 7
