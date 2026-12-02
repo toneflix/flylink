@@ -19,7 +19,7 @@ import { SignInCodes } from "./licence/codes";
 import { Emails } from "./licence/emails";
 import { Licensing } from "./licence/licensing";
 import { LogMailer, SendPulseMailer } from "./licence/mailer";
-import { PaddleApi, PaddleWebhook } from "./licence/paddle";
+import { PaddleApi, PaddleEnvironment, PaddleWebhook } from "./licence/paddle";
 import { Plans } from "./licence/plans";
 import { ReviewAccess } from "./licence/review";
 import { Sessions } from "./licence/sessions";
@@ -40,6 +40,7 @@ export interface Env {
   PADDLE_PRICE_LIFETIME?: string;
   /** The lifetime price from before monthly and annual plans; PADDLE_PRICE_LIFETIME replaces it. */
   PADDLE_PRICE_ID?: string;
+  /** "true" for a sandbox key or client token without Paddle's environment prefix. Prefixed ones decide for themselves. */
   PADDLE_SANDBOX?: string;
   /** Each currency's Flutterwave payment plan ids, such as `{"NGN": {"monthly": 101, "annual": 102, "lifetime": 103}}`. */
   FLUTTERWAVE_PLANS?: string;
@@ -86,6 +87,7 @@ function router(env: Env): Router {
   const router = new Router();
   const store = new LicenceStore(env.LICENCES);
   const sandbox = env.PADDLE_SANDBOX === "true";
+  const clientToken = env.PADDLE_CLIENT_TOKEN ?? "";
   const mailer = env.MAIL_MODE === "log" ? new LogMailer() : new SendPulseMailer(env.SENDPULSE_API_KEY, env.MAIL_FROM);
   const emails = new Emails(env.SITE_URL);
   const siteSettings = settings(env);
@@ -94,7 +96,7 @@ function router(env: Env): Router {
   const operators = new Operators(env.LICENCES);
   const audit = new AuditLog(env.LICENCES);
   const plans = new Plans({ monthly: env.PADDLE_PRICE_MONTHLY, annual: env.PADDLE_PRICE_ANNUAL, lifetime: env.PADDLE_PRICE_LIFETIME || env.PADDLE_PRICE_ID });
-  const paddleConfig = { webhookSecret: env.PADDLE_WEBHOOK_SECRET, apiKey: env.PADDLE_API_KEY, sandbox };
+  const paddleConfig = { webhookSecret: env.PADDLE_WEBHOOK_SECRET, apiKey: env.PADDLE_API_KEY, sandbox: PaddleEnvironment.sandbox(env.PADDLE_API_KEY, sandbox) };
   const paddleApi = new PaddleApi(paddleConfig);
   const flutterwavePayments = flutterwave(env, store, siteSettings);
 
@@ -105,10 +107,9 @@ function router(env: Env): Router {
     new SignInCodes(env.LICENCES, mailer, emails, env.CODE_SECRET),
     new Sessions(env.LICENCES, store),
     new PaddleWebhook(paddleConfig, paddleApi, plans, store),
-    paddleApi,
     flutterwavePayments,
     plans,
-    { clientToken: env.PADDLE_CLIENT_TOKEN ?? "", sandbox },
+    { clientToken, sandbox: PaddleEnvironment.sandbox(clientToken, sandbox) },
     new ReviewAccess(siteSettings, env.REVIEW_CODE),
   ).register(router);
   flutterwavePayments.register(router);
@@ -129,9 +130,8 @@ export default {
     try {
       return await router(env).handle(request, () => env.ASSETS.fetch(request));
     } catch (error) {
+      if (!(error instanceof HttpError) || error.status >= 500) console.error(error);
       if (error instanceof HttpError) return error.toResponse();
-
-      console.error(error);
 
       return Response.json({ error: "server_error" }, { status: 500 });
     }

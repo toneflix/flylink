@@ -25,7 +25,6 @@
   // PADDLE_CLIENT_TOKEN, the PADDLE_PRICE_* ids and FLUTTERWAVE_PLANS are dashboard variables,
   // not listed here, because a var in this file replaces the dashboard's on every deploy. See docs/LICENCES.md.
   "vars": {
-    "PADDLE_SANDBOX": "true",
     "MAIL_FROM": "FlyyLink <hello@toneflix.net>",
     "SITE_URL": "https://flyylink.toneflix.net",
   },

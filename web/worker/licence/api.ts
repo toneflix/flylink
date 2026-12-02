@@ -3,7 +3,7 @@ import type { Router } from "../router";
 import { SignInCodes } from "./codes";
 import { Licensing, type Machine } from "./licensing";
 import type { Flutterwave } from "./flutterwave/flutterwave";
-import type { PaddleApi, PaddleWebhook } from "./paddle";
+import type { PaddleWebhook } from "./paddle";
 import type { Plan, Plans } from "./plans";
 import type { ReviewAccess } from "./review";
 import type { Sessions } from "./sessions";
@@ -25,7 +25,6 @@ export class LicenceApi {
     private readonly codes: SignInCodes,
     private readonly sessions: Sessions,
     private readonly paddle: PaddleWebhook,
-    private readonly paddleApi: PaddleApi,
     private readonly flutterwave: Flutterwave,
     private readonly plans: Plans,
     private readonly checkout: CheckoutConfig,
@@ -121,7 +120,7 @@ export class LicenceApi {
     const licence = await this.store.currentLicence(account.id);
     if (!licence?.customer_id || licence.plan === "lifetime" || licence.provider !== "paddle") throw new HttpError(404, "no_subscription");
 
-    return Response.json({ url: await this.paddleApi.portal(licence.customer_id, licence.order_id) });
+    return Response.json({ url: await this.paddle.portal(licence) });
   }
 
   /** Cancels a Flutterwave subscription, which has no customer portal of its own. */

@@ -21,7 +21,8 @@ Run the `wrangler` commands from `web/`.
    - Authentication: make a client-side token and add it as the `PADDLE_CLIENT_TOKEN` variable the same way, and an API key with customer read, subscription read and write, transaction read and customer portal session write access for `npx wrangler secret put PADDLE_API_KEY`.
    - Notifications: add a destination for `https://flyylink.toneflix.net/api/paddle/webhook` with the events `transaction.completed`, `adjustment.created`, `adjustment.updated` and every `subscription.*` event. Put its secret key in `npx wrangler secret put PADDLE_WEBHOOK_SECRET`.
    - Checkout settings: approve `flyylink.toneflix.net` as a website, and set the default payment link to `https://flyylink.toneflix.net/buy`.
-   - Start with a sandbox account (`PADDLE_SANDBOX` set to `"true"`). When going live, repeat the steps in the live account and set it to `"false"`.
+   - Start with a sandbox account. When going live, repeat the steps in the live account and replace the API key, client token, webhook secret and price ids with the live ones. The worker tells sandbox from live by the key and token themselves (`pdl_sdbx_`/`test_` or `pdl_live_`/`live_`); `PADDLE_SANDBOX` set to `"true"` only matters for older keys without that prefix, so delete it from the worker's dashboard variables once you're live.
+   - Plans bought in the sandbox don't exist in live Paddle. Opening "Manage plan" on one takes it off the account, and the account then picks up its live plans.
 3. **SendPulse.** Under Settings > API, make an API key and put it in `npx wrangler secret put SENDPULSE_API_KEY`. Under SMTP, verify the `MAIL_FROM` sender in `wrangler.jsonc`.
 4. **Sign-in codes.** `npx wrangler secret put CODE_SECRET` with any long random text.
 5. **Cloudflare deploys.** Use the deploy command in [WEBSITE.md](WEBSITE.md) so new migrations run before each deploy.

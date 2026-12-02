@@ -204,6 +204,18 @@ describe("users and licences", () => {
     expect(await env.LICENCES.prepare("SELECT COUNT(*) AS n FROM flutterwave_orders").first()).toEqual({ n: 0 });
   });
 
+  it("deletes the user when Paddle doesn't know their subscription", async () => {
+    const obi = await firstOperator();
+    vi.spyOn(globalThis, "fetch").mockImplementation(async () => Response.json({ error: { code: "not_found" } }, { status: 404 }));
+    await obi.run("licences:grant", { email: "ada@example.com" });
+    await env.LICENCES.prepare(
+      "INSERT INTO licences (id, account_id, provider, order_id, status, plan, created_at) SELECT 'l2', id, 'paddle', 'sub_sandbox', 'active', 'monthly', 0 FROM accounts WHERE email = 'ada@example.com'",
+    ).run();
+
+    expect((await obi.run("users:delete", { email: "ada@example.com" }, { force: true })).exit).toBe(0);
+    expect((await obi.run("users:list")).listing!.total).toBe(0);
+  });
+
   it("keeps the user when Paddle won't cancel their subscription", async () => {
     const obi = await firstOperator();
     vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response(null, { status: 500 }));

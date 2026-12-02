@@ -51,6 +51,8 @@ const messages: Record<string, string> = {
   not_on_sale: "That plan isn't available where you are right now.",
   not_paid: "We couldn't confirm your payment. If you were charged, sign in on your computer in a few minutes, or write to support@toneflix.net.",
   cancel_failed: "We couldn't cancel your plan just now. Please try again in a little while.",
+  subscription_gone: "We couldn't find that plan with our payment provider, so it's been taken off your account.",
+  paddle_unavailable: "We couldn't reach our payment provider just now. Please try again in a moment.",
 };
 
 /** Calls the licence API on this site. Errors carry the server's code, worded for people. */
