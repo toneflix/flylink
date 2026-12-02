@@ -180,7 +180,7 @@ struct FlyyDropTarget: ViewModifier {
 }
 
 /// How far a send has got, as a small ring.
-private struct ProgressRing: View {
+struct ProgressRing: View {
     let fraction: Double
 
     var body: some View {

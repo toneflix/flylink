@@ -1,7 +1,7 @@
 import FlyyLinkKit
 import SwiftUI
 
-/// The share sheet's FlyyLink card: what is being sent, the paired devices to send it to, then how it went.
+/// The share sheet's FlyyLink card: what is being sent, the devices to send it to, then how it went.
 struct ShareView: View {
     @ObservedObject var model: ShareModel
 
@@ -53,6 +53,12 @@ struct ShareView: View {
             targets
         case .connecting(let name):
             status(icon: nil, title: "Connecting to \(name)…", detail: nil)
+        case .asking(let name):
+            VStack(spacing: 12) {
+                status(icon: nil, title: "Waiting for \(name) to accept…", detail: nil)
+                Button("Stop asking") { model.stopAsking() }
+                    .font(.subheadline.weight(.semibold))
+            }
         case .sending(let name, let progress):
             VStack(spacing: 10) {
                 status(icon: nil, title: "Sending to \(name)", detail: progress.map(Bytes.progress))
@@ -63,47 +69,75 @@ struct ShareView: View {
         case .sent(let name):
             status(icon: "checkmark.circle.fill", title: "Sent to \(name)", detail: nil)
         case .failed(let message):
-            status(icon: "exclamationmark.triangle.fill", title: message, detail: nil)
+            VStack(spacing: 12) {
+                status(icon: "exclamationmark.triangle.fill", title: message, detail: nil)
+                if !model.items.isEmpty {
+                    Button("Choose another device") { model.chooseAgain() }
+                        .font(.subheadline.weight(.semibold))
+                }
+            }
         }
     }
 
     @ViewBuilder private var targets: some View {
-        if model.targets.isEmpty {
-            Text("Pair with a computer or TV in the FlyyLink app first, then it shows up here.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-                .padding(.vertical, 16)
+        if model.targets.isEmpty && model.nearby.isEmpty {
+            VStack(spacing: 10) {
+                ProgressView()
+                Text("Looking for devices nearby…").font(.headline)
+                Text("Open FlyyLink on the other device and keep it on the same Wi-Fi.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 16)
         } else {
-            VStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: 8) {
                 ForEach(model.targets) { target in
-                    Button {
+                    row(target, detail: target.isConnected ? "Tap to send" : "Tap to connect and send", isOn: target.isConnected) {
                         model.send(to: target)
-                    } label: {
-                        HStack(spacing: 14) {
-                            Image(systemName: target.type.symbol)
-                                .font(.system(size: 18, weight: .semibold))
-                                .foregroundStyle(Theme.onTint)
-                                .frame(width: 44, height: 44)
-                                .background(Theme.tint, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(target.name).font(.subheadline.weight(.semibold)).foregroundStyle(.primary)
-                                Text(target.isConnected ? "Tap to send" : "Tap to connect and send")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                            Spacer()
-                            Circle()
-                                .fill(target.isConnected ? Theme.ok : Color.secondary.opacity(0.4))
-                                .frame(width: 8, height: 8)
-                        }
-                        .padding(10)
-                        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                     }
-                    .buttonStyle(.plain)
+                }
+
+                if !model.nearby.isEmpty {
+                    Text("Nearby")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .padding(.top, model.targets.isEmpty ? 0 : 6)
+                        .padding(.leading, 4)
+                    ForEach(model.nearby) { target in
+                        row(target, detail: "They'll be asked to accept", isOn: true) {
+                            model.flyyDrop(to: target)
+                        }
+                    }
                 }
             }
         }
+    }
+
+    private func row(_ target: ShareModel.Target, detail: String, isOn: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 14) {
+                Image(systemName: target.type.symbol)
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundStyle(Theme.onTint)
+                    .frame(width: 44, height: 44)
+                    .background(Theme.tint, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(target.name).font(.subheadline.weight(.semibold)).foregroundStyle(.primary)
+                    Text(detail)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                Circle()
+                    .fill(isOn ? Theme.ok : Color.secondary.opacity(0.4))
+                    .frame(width: 8, height: 8)
+            }
+            .padding(10)
+            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        }
+        .buttonStyle(.plain)
     }
 
     private func status(icon: String?, title: String, detail: String?) -> some View {

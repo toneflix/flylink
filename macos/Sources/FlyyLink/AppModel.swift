@@ -617,12 +617,13 @@ final class AppModel: ObservableObject {
         publishFlyyDropReceiving()
     }
 
-    /// Asks a nearby device to take these files. Its owner sees them and accepts or declines.
-    func flyyDrop(_ urls: [URL], to id: String) {
+    /// Asks a nearby device to take these files and text. Its owner sees them and accepts or declines.
+    func flyyDrop(_ urls: [URL], text: String? = nil, to id: String) {
         guard let device = connected[id] else { return }
 
+        flyyDropSends[id] = nil
         let plugin = flyyDropPlugin
-        DispatchQueue.global(qos: .userInitiated).async { plugin.send(urls, to: device) }
+        DispatchQueue.global(qos: .userInitiated).async { plugin.send(urls, text: text, to: device) }
     }
 
     /// Opens a file picker and FlyyDrops what the user picks.

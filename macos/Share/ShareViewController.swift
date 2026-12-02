@@ -136,7 +136,7 @@ final class SendingView: NSView {
 
         let icon = NSHostingView(rootView: FlyyLinkMark().fill(FlyyLinkMark.gradient).frame(width: 34, height: 34))
 
-        let title = NSTextField(labelWithString: "Sending to your phone")
+        let title = NSTextField(labelWithString: "Sending with FlyyLink")
         title.font = .systemFont(ofSize: 13, weight: .semibold)
 
         let stack = NSStackView(views: [icon, title])
