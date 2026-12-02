@@ -113,6 +113,7 @@ sealed class RemoteInput {
         const val MACOS = "macos"
         const val WINDOWS = "windows"
         const val ANDROID = "android"
+        const val IOS = "ios"
 
         /** Larger moves or scrolls than this in one packet are treated as nonsense. */
         private const val MAX_STEP = 10_000.0

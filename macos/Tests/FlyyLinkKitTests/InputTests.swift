@@ -15,6 +15,7 @@ final class InputTests: XCTestCase {
             .key(code: "MetaLeft", down: true),
             .key(code: "AudioVolumeUp", down: true),
             .begin(platform: RemoteInput.android, ready: true),
+            .begin(platform: RemoteInput.iOS, ready: true),
             .begin(platform: RemoteInput.macOS, ready: false),
             .text("Héllo 👋"),
         ]

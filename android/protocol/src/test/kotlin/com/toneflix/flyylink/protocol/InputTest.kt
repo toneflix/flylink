@@ -20,6 +20,7 @@ class InputTest {
             RemoteInput.Key("MetaLeft", true),
             RemoteInput.Key("AudioVolumeUp", true),
             RemoteInput.Begin(RemoteInput.ANDROID),
+            RemoteInput.Begin(RemoteInput.IOS),
             RemoteInput.Begin(RemoteInput.MACOS, ready = false),
             RemoteInput.Text("Héllo 👋"),
         )
