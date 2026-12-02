@@ -10,6 +10,11 @@ import { Operators } from "./admin/operators";
 import { Downloads } from "./downloads";
 import { HttpError } from "./http";
 import { LicenceApi } from "./licence/api";
+import { FlutterwaveApi } from "./licence/flutterwave/api";
+import { FlutterwaveCatalogue } from "./licence/flutterwave/catalogue";
+import { Flutterwave } from "./licence/flutterwave/flutterwave";
+import { FlutterwaveLicences } from "./licence/flutterwave/licences";
+import { FlutterwaveOrders } from "./licence/flutterwave/orders";
 import { SignInCodes } from "./licence/codes";
 import { Emails } from "./licence/emails";
 import { Licensing } from "./licence/licensing";
@@ -36,6 +41,8 @@ export interface Env {
   /** The lifetime price from before monthly and annual plans; PADDLE_PRICE_LIFETIME replaces it. */
   PADDLE_PRICE_ID?: string;
   PADDLE_SANDBOX?: string;
+  /** Each currency's Flutterwave payment plan ids, such as `{"NGN": {"monthly": 101, "annual": 102, "lifetime": 103}}`. */
+  FLUTTERWAVE_PLANS?: string;
   MAIL_FROM: string;
   /** The site's address, for links and images in emails. */
   SITE_URL: string;
@@ -51,7 +58,28 @@ export interface Env {
   /** The public key `flyylink-cli login` printed, accepted only until the first operator is added. */
   ADMIN_BOOTSTRAP_KEY?: string;
   PADDLE_API_KEY: string;
+  FLUTTERWAVE_SECRET_KEY?: string;
+  FLUTTERWAVE_WEBHOOK_HASH?: string;
+  /** FlyyLink's secret on the Toneflix payment relay, which forwards Flutterwave's webhooks. */
+  RELAY_SECRET?: string;
   SENDPULSE_API_KEY: string;
+}
+
+function settings(env: Env): Settings {
+  return new Settings(env.LICENCES, {
+    max_computers: String(Licensing.maxComputers),
+    removals_per_month: String(Licensing.removalsPerMonth),
+    review_emails: env.REVIEW_EMAILS ?? "",
+    flutterwave_countries: FlutterwaveCatalogue.defaultCountries.join(","),
+  });
+}
+
+function flutterwave(env: Env, store: LicenceStore, settings: Settings): Flutterwave {
+  const config = { secretKey: env.FLUTTERWAVE_SECRET_KEY ?? "", webhookHash: env.FLUTTERWAVE_WEBHOOK_HASH ?? "", relaySecret: env.RELAY_SECRET };
+  const api = new FlutterwaveApi(config);
+  const orders = new FlutterwaveOrders(env.LICENCES);
+
+  return new Flutterwave(config, api, new FlutterwaveCatalogue(api, FlutterwaveCatalogue.parse(env.FLUTTERWAVE_PLANS), settings), orders, new FlutterwaveLicences(api, orders, store), env.SITE_URL);
 }
 
 function router(env: Env): Router {
@@ -60,18 +88,15 @@ function router(env: Env): Router {
   const sandbox = env.PADDLE_SANDBOX === "true";
   const mailer = env.MAIL_MODE === "log" ? new LogMailer() : new SendPulseMailer(env.SENDPULSE_API_KEY, env.MAIL_FROM);
   const emails = new Emails(env.SITE_URL);
-  const settings = new Settings(env.LICENCES, {
-    max_computers: String(Licensing.maxComputers),
-    removals_per_month: String(Licensing.removalsPerMonth),
-    review_emails: env.REVIEW_EMAILS ?? "",
-  });
-  const licensing = new Licensing(store, new TokenSigner(env.LICENCE_SIGNING_KEY), settings);
+  const siteSettings = settings(env);
+  const licensing = new Licensing(store, new TokenSigner(env.LICENCE_SIGNING_KEY), siteSettings);
   const notices = new Notices(env.LICENCES, store, mailer, emails);
   const operators = new Operators(env.LICENCES);
   const audit = new AuditLog(env.LICENCES);
   const plans = new Plans({ monthly: env.PADDLE_PRICE_MONTHLY, annual: env.PADDLE_PRICE_ANNUAL, lifetime: env.PADDLE_PRICE_LIFETIME || env.PADDLE_PRICE_ID });
   const paddleConfig = { webhookSecret: env.PADDLE_WEBHOOK_SECRET, apiKey: env.PADDLE_API_KEY, sandbox };
   const paddleApi = new PaddleApi(paddleConfig);
+  const flutterwavePayments = flutterwave(env, store, siteSettings);
 
   new Downloads(env.RELEASES).register(router);
   new LicenceApi(
@@ -81,15 +106,17 @@ function router(env: Env): Router {
     new Sessions(env.LICENCES, store),
     new PaddleWebhook(paddleConfig, paddleApi, plans, store),
     paddleApi,
+    flutterwavePayments,
     plans,
     { clientToken: env.PADDLE_CLIENT_TOKEN ?? "", sandbox },
-    new ReviewAccess(settings, env.REVIEW_CODE),
+    new ReviewAccess(siteSettings, env.REVIEW_CODE),
   ).register(router);
+  flutterwavePayments.register(router);
   notices.register(router);
   new AdminApi(new AdminAuthenticator(operators, env.ADMIN_BOOTSTRAP_KEY), audit, [
-    new UserCommands(store, licensing, paddleApi),
+    new UserCommands(store, licensing, { paddle: paddleApi, flutterwave: flutterwavePayments.licences }),
     new LicenceCommands(store),
-    new SystemCommands(settings, store),
+    new SystemCommands(siteSettings, store),
     new NotifyCommands(notices),
     new OperatorCommands(operators, audit),
   ]).register(router);
@@ -108,5 +135,12 @@ export default {
 
       return Response.json({ error: "server_error" }, { status: 500 });
     }
+  },
+
+  /** Checks Flutterwave subscriptions that have come due, on the cron in wrangler.jsonc. */
+  async scheduled(_controller: ScheduledController, env: Env): Promise<void> {
+    if (!env.FLUTTERWAVE_SECRET_KEY) return;
+
+    await flutterwave(env, new LicenceStore(env.LICENCES), settings(env)).licences.renewDue(Math.floor(Date.now() / 1000));
   },
 } satisfies ExportedHandler<Env>;

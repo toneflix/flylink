@@ -181,6 +181,29 @@ describe("users and licences", () => {
     expect(calls).toEqual(["GET /subscriptions/sub_1", "POST /subscriptions/sub_1/cancel"]);
   });
 
+  it("cancels the user's Flutterwave subscriptions when it deletes them", async () => {
+    const obi = await firstOperator();
+    const calls: string[] = [];
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      calls.push(`${init?.method ?? "GET"} ${new URL(String(input)).pathname}`);
+
+      return Response.json({ data: {} });
+    });
+    await obi.run("licences:grant", { email: "ada@example.com" });
+    await env.LICENCES.batch([
+      env.LICENCES.prepare(
+        "INSERT INTO licences (id, account_id, provider, order_id, status, plan, ends_at, renews, created_at) SELECT 'l2', id, 'flutterwave', 'flyylink_1', 'active', 'monthly', 4102444800, 1, 0 FROM accounts WHERE email = 'ada@example.com'",
+      ),
+      env.LICENCES.prepare(
+        "INSERT INTO flutterwave_orders (tx_ref, email, plan, plan_id, amount, currency, transaction_id, subscription_id, created_at) VALUES ('flyylink_1', 'ada@example.com', 'monthly', 101, 5000, 'NGN', '7001', '9', 0)",
+      ),
+    ]);
+
+    expect((await obi.run("users:delete", { email: "ada@example.com" }, { force: true })).exit).toBe(0);
+    expect(calls).toEqual(["PUT /v3/subscriptions/9/cancel"]);
+    expect(await env.LICENCES.prepare("SELECT COUNT(*) AS n FROM flutterwave_orders").first()).toEqual({ n: 0 });
+  });
+
   it("keeps the user when Paddle won't cancel their subscription", async () => {
     const obi = await firstOperator();
     vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response(null, { status: 500 }));

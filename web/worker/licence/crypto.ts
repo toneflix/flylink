@@ -22,10 +22,11 @@ export async function sha256(text: string): Promise<string> {
   return hex(await crypto.subtle.digest("SHA-256", encoder.encode(text)));
 }
 
-export async function hmac(secret: string, text: string): Promise<string> {
+export async function hmac(secret: string, text: string, encoding: "hex" | "base64" = "hex"): Promise<string> {
   const key = await crypto.subtle.importKey("raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const signature = await crypto.subtle.sign("HMAC", key, encoder.encode(text));
 
-  return hex(await crypto.subtle.sign("HMAC", key, encoder.encode(text)));
+  return encoding === "hex" ? hex(signature) : btoa(String.fromCharCode(...new Uint8Array(signature)));
 }
 
 export function randomToken(bytes = 32): string {
