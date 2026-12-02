@@ -936,20 +936,24 @@ public sealed class AppModel : Observable, IDeviceDelegate
         : "Open to everyone nearby";
 
     /// Asks the unpaired device `id` to take these files.
-    public void FlyyDropFiles(IEnumerable<string> paths, string id)
-    {
-        if (connected[id] is not Device device) return;
-
-        var files = paths.ToList();
-        Task.Run(() => flyyDrop.Send(files, null, device));
-    }
+    public void FlyyDropFiles(IEnumerable<string> paths, string id) => SendFlyyDrop(paths.ToList(), null, id);
 
     /// Asks the unpaired device `id` to take a link or some text.
     public void FlyyDropText(string text, string id)
     {
-        if (connected[id] is not Device device || text.Trim() is not { Length: > 0 } trimmed) return;
+        if (text.Trim() is { Length: > 0 } trimmed) SendFlyyDrop([], trimmed, id);
+    }
 
-        Task.Run(() => flyyDrop.Send([], trimmed, device));
+    /// Asks the unpaired device `id` to take files and a link or text in one request.
+    private void SendFlyyDrop(IReadOnlyList<string> paths, string? text, string id)
+    {
+        if (connected[id] is not Device device) return;
+
+        var trimmed = string.IsNullOrWhiteSpace(text) ? null : text.Trim();
+        flyyDropSends.Remove(id);
+        ShowFlyyDropSends();
+
+        Task.Run(() => flyyDrop.Send(paths, trimmed, device));
     }
 
     /// Stops waiting for device `id` to answer.
@@ -1060,8 +1064,9 @@ public sealed class AppModel : Observable, IDeviceDelegate
             : new Activity(ActivityKind.Text, $"“{(trimmed.Length > 60 ? trimmed[..60] : trimmed)}”", $"Copied to {device.Name}"));
     }
 
-    /// Files and tel: links handed over by Windows. Right after FlyyLink starts no phone is connected yet,
-    /// so they wait up to a minute for one.
+    /// Files, text and tel: links handed over by Windows. Right after FlyyLink starts no phone is connected yet,
+    /// so files and text wait a moment for a paired device before the share window offers devices nearby,
+    /// and a number waits up to a minute for a phone.
     public void Handover(IReadOnlyList<string> files, string? number, string? text = null)
     {
         waitingFiles.AddRange(files);
@@ -1070,31 +1075,56 @@ public sealed class AppModel : Observable, IDeviceDelegate
         waitingSince = DateTimeOffset.Now;
 
         SendWaiting();
+        Task.Delay(ShareGrace).ContinueWith(_ => ui.TryEnqueue(SendWaiting));
     }
+
+    /// What the share window sends: files and a link or text.
+    public sealed record PendingShare(IReadOnlyList<string> Files, string? Text);
+
+    /// Nothing paired is connected, so the share window should offer devices nearby.
+    public event Action<PendingShare>? ShareRequested;
+
+    /// Sends to a paired device, or FlyyDrops to an unpaired one after its owner accepts.
+    public void Send(PendingShare share, string id)
+    {
+        if (connected[id] is not Device device) return;
+
+        if (!device.IsPaired)
+        {
+            SendFlyyDrop(share.Files, share.Text, id);
+            return;
+        }
+
+        if (share.Files.Count > 0) SendFiles(share.Files, id);
+        if (share.Text is string text) SendText(text, id);
+    }
+
+    private static readonly TimeSpan ShareGrace = TimeSpan.FromSeconds(3);
 
     private void SendWaiting()
     {
-        if (waitingFiles.Count == 0 && waitingNumber is null && waitingText is null) return;
+        var waited = DateTimeOffset.Now - waitingSince;
 
-        // Files go to whichever device the panel shows; a number needs a phone.
-        if ((waitingNumber is null ? Shown : Primary) is Device phone)
+        if (waitingFiles.Count > 0 || waitingText is not null)
         {
-            if (waitingFiles.Count > 0) SendFiles(waitingFiles.ToList(), phone.Id);
-            if (waitingNumber is string number) Dial(number);
-            if (waitingText is string text) SendText(text, phone.Id);
-        }
-        else if (DateTimeOffset.Now - waitingSince < TimeSpan.FromMinutes(1))
-        {
-            return;
-        }
-        else
-        {
-            Record(new Activity(ActivityKind.Failed, "Nothing was sent", "No phone connected"));
+            var share = new PendingShare(waitingFiles.ToList(), waitingText);
+
+            if (Shown is Device device) Send(share, device.Id);
+            else if (waited >= ShareGrace) ShareRequested?.Invoke(share);
+            else return;
+
+            waitingFiles.Clear();
+            waitingText = null;
         }
 
-        waitingFiles.Clear();
-        waitingNumber = null;
-        waitingText = null;
+        if (waitingNumber is string number)
+        {
+            if (Primary is not null) Dial(number);
+            else if (waited < TimeSpan.FromMinutes(1)) return;
+            else Record(new Activity(ActivityKind.Failed, "Nothing was sent", "No phone connected"));
+
+            waitingNumber = null;
+        }
     }
 
     public void ClearRecent()

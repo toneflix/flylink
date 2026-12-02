@@ -16,6 +16,7 @@ public partial class App : Application
     private PanelWindow? panel;
     private CallWindow? call;
     private RequestWindow? requests;
+    private ShareWindow? share;
     private MessagesWindow? messages;
     private PhotosWindow? photos;
     private ScreenWindow? screen;
@@ -64,6 +65,7 @@ public partial class App : Application
         model.MirrorRequested += () => (screen ??= new ScreenWindow(model.Mirror)).Present();
         model.DesktopRequested += () => (desktop ??= new RemoteDesktopWindow(model.Desktop)).Present();
         model.RemoteRequested += id => (remote ??= new TvRemoteWindow(model)).Present(id);
+        model.ShareRequested += pending => (share ??= new ShareWindow(model)).Present(pending);
         model.DesktopPicture += bitmap =>
         {
             if (desktop is null) bitmap.Dispose();
