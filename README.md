@@ -59,7 +59,7 @@ If you use KDE Connect, close it while you set up FlyyLink, because they both us
 
 ## For developers
 
-FlyyLink is three native apps sharing one protocol.
+FlyyLink is four native apps sharing one protocol.
 
 | Folder                      | What's inside                                                                                                                                                                                                                          |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -67,6 +67,7 @@ FlyyLink is three native apps sharing one protocol.
 | `android/app`               | The Android app (Kotlin, Jetpack Compose).                                                                                                                                                                                             |
 | `macos/Sources/FlyyLinkKit` | The protocol in Swift.                                                                                                                                                                                                                 |
 | `macos/Sources/FlyyLink`    | The Mac menu bar app (SwiftUI).                                                                                                                                                                                                        |
+| `ios`                       | The iPhone and iPad app (SwiftUI), using FlyyLinkKit. See [docs/IOS.md](docs/IOS.md).                                                                                                                                                 |
 | `windows/src/FlyyLink.Core` | The protocol in C#.                                                                                                                                                                                                                    |
 | `windows/src/FlyyLink`      | The Windows tray app (WinUI 3).                                                                                                                                                                                                        |
 | `browser`                   | The browser add-on for Chrome, Edge and Firefox. See [docs/BROWSER.md](docs/BROWSER.md).                                                                                                                                               |
@@ -92,6 +93,16 @@ open build/FlyyLink.app
 ```
 
 Run it as a bundle, or notifications and the Share menu won't work.
+
+**iPhone** (Xcode 16 or later and XcodeGen):
+
+```sh
+cd ios
+./scripts/generate.sh           # makes FlyyLink.xcodeproj
+open FlyyLink.xcodeproj
+```
+
+See [ios/README.md](ios/README.md) for signing.
 
 **Windows** (.NET 8 SDK, and Windows for the app itself):
 
@@ -120,7 +131,7 @@ npm run dev
 
 ### Releasing
 
-Push a tag like `1.2.3` to release all three apps, or `android-1.2.3`, `macos-1.2.3`, `windows-1.2.3` for one. See [docs/RELEASING.md](docs/RELEASING.md) for the secrets and where the files go.
+Push a tag like `1.2.3` to release every app, or `android-1.2.3`, `macos-1.2.3`, `windows-1.2.3`, `ios-1.2.3` for one. See [docs/RELEASING.md](docs/RELEASING.md) for the secrets and where the files go.
 
 ## License
 

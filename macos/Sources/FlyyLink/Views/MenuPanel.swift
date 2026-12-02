@@ -101,7 +101,7 @@ struct MenuPanel: View {
             } else if device.isPhone, device.features.contains(.messages) {
                 CallAudioRow(audio: model.callAudio)
             }
-            if device.isPhone && model.sharesNotifications && !model.canReadNotifications {
+            if device.isPhone && device.takesNotifications && model.sharesNotifications && !model.canReadNotifications {
                 NotificationShareCard(device: device, model: model)
                     .transition(.move(edge: .top).combined(with: .opacity))
             }

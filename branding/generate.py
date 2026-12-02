@@ -19,6 +19,7 @@ RES = ROOT / "android/app/src/main/res"
 MAC = ROOT / "macos"
 WINDOWS = ROOT / "windows/src/FlyyLink"
 BROWSER = ROOT / "browser/src/icons"
+IOS = ROOT / "ios"
 
 TILE_TOP = "#F6C101"
 TILE_BOTTOM = "#BB8C01"
@@ -255,6 +256,7 @@ def main():
     mac_icon, play_icon, mark = rasterizer.render([(brand.tile_svg(), 1024), (brand.tile_svg(rounded=False), 1024), (brand.logo_svg(256), 256)])
     mac_icon.save(MAC / "Bundle/AppIcon.icns", sizes=[(16, 16), (32, 32), (64, 64), (128, 128), (256, 256), (512, 512), (1024, 1024)])
     play_icon.convert("RGB").resize((512, 512), Image.LANCZOS).save(BRANDING / "play-store-icon.png")
+    play_icon.convert("RGB").save(IOS / "FlyyLink/Assets.xcassets/AppIcon.appiconset/AppIcon.png")
 
     (MAC / "Sources/FlyyLink/FlyyLinkMark.swift").write_text(brand.swift())
 

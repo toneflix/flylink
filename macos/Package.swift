@@ -9,7 +9,7 @@ let intentsFlags = ["-emit-const-values", "-Xfrontend", "-const-gather-protocols
 
 let package = Package(
     name: "FlyyLink",
-    platforms: [.macOS(.v13)],
+    platforms: [.macOS(.v13), .iOS(.v17)],
     products: [
         .executable(name: "FlyyLink", targets: ["FlyyLink"]),
         .library(name: "FlyyLinkKit", targets: ["FlyyLinkKit"]),
