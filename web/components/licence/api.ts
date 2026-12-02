@@ -39,6 +39,8 @@ const messages: Record<string, string> = {
   removal_limit: "You've removed as many computers as you can this month. You can remove more next month.",
   signed_out: "You're signed out.",
   no_subscription: "You don't have a plan to manage yet.",
+  subscription_gone: "We couldn't find that plan with our payment provider, so it's been taken off your account.",
+  paddle_unavailable: "We couldn't reach our payment provider just now. Please try again in a moment.",
 };
 
 /** Calls the licence API on this site. Errors carry the server's code, worded for people. */

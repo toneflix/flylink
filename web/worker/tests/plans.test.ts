@@ -12,6 +12,7 @@ const code = "review-code-1234";
 
 let env: Env;
 let portals: unknown[];
+let hosts: Set<string>;
 /** What Paddle's API lists for ctm_1 when asked, as if its webhooks never arrived. */
 let listed: { subscriptions: unknown[]; transactions: unknown[] };
 
@@ -66,9 +67,11 @@ async function signedIn(): Promise<Record<string, string>> {
 
 beforeEach(async () => {
   portals = [];
+  hosts = new Set();
   listed = { subscriptions: [], transactions: [] };
   vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
     const url = String(input);
+    hosts.add(new URL(url).host);
     if (url.endsWith("/customers/ctm_1")) return Response.json({ data: { email: "Ada@Example.com" } });
     if (url.endsWith(`/customers?email=${encodeURIComponent(email)}`)) return Response.json({ data: [{ id: "ctm_1" }] });
     if (url.endsWith("/subscriptions?customer_id=ctm_1&status=active,trialing,past_due")) return Response.json({ data: listed.subscriptions });
@@ -79,7 +82,7 @@ beforeEach(async () => {
       return Response.json({ data: { urls: { general: { overview: "https://customer-portal.paddle.com/ctm_1" } } } });
     }
 
-    return new Response(null, { status: 404 });
+    return Response.json({ error: { type: "request_error", code: "not_found", detail: "Entity not found" } }, { status: 404 });
   });
   env = {
     ASSETS: { fetch: async () => new Response("asset") } as unknown as Fetcher,
@@ -92,7 +95,7 @@ beforeEach(async () => {
     CODE_SECRET: "test",
     PADDLE_WEBHOOK_SECRET: "test",
     PADDLE_API_KEY: "",
-    PADDLE_CLIENT_TOKEN: "test_token",
+    PADDLE_CLIENT_TOKEN: "live_token",
     PADDLE_PRICE_MONTHLY: "pri_month",
     PADDLE_PRICE_ANNUAL: "pri_year",
     PADDLE_PRICE_LIFETIME: "pri_life",
@@ -106,13 +109,28 @@ describe("checkout", () => {
   it("offers the plans that have a price", async () => {
     delete env.PADDLE_PRICE_ANNUAL;
 
-    expect(await (await call("/api/checkout")).json()).toEqual({ clientToken: "test_token", sandbox: false, prices: { monthly: "pri_month", lifetime: "pri_life" }, limit: 5 });
+    expect(await (await call("/api/checkout")).json()).toEqual({ clientToken: "live_token", sandbox: false, prices: { monthly: "pri_month", lifetime: "pri_life" }, limit: 5 });
   });
 
   it("shows how many computers a licence covers right now", async () => {
     await env.LICENCES.prepare("INSERT INTO settings (key, value, updated_at) VALUES ('max_computers', '3', 0)").run();
 
     expect(((await (await call("/api/checkout")).json()) as { limit: unknown }).limit).toBe(3);
+  });
+
+  it("takes the environment from Paddle's client token before PADDLE_SANDBOX", async () => {
+    const sandbox = async () => ((await (await call("/api/checkout")).json()) as { sandbox: boolean }).sandbox;
+
+    env.PADDLE_SANDBOX = "true";
+    expect(await sandbox()).toBe(false);
+
+    env.PADDLE_CLIENT_TOKEN = "test_token";
+    env.PADDLE_SANDBOX = "false";
+    expect(await sandbox()).toBe(true);
+
+    env.PADDLE_CLIENT_TOKEN = "old_style_token";
+    env.PADDLE_SANDBOX = "true";
+    expect(await sandbox()).toBe(true);
   });
 
   it("treats the old PADDLE_PRICE_ID as the lifetime price", async () => {
@@ -198,6 +216,42 @@ describe("subscriptions", () => {
 
     expect(await response.json()).toEqual({ url: "https://customer-portal.paddle.com/ctm_1" });
     expect(portals).toEqual([{ subscription_ids: ["sub_1"] }]);
+  });
+
+  it("calls the Paddle a live API key belongs to, whatever PADDLE_SANDBOX says", async () => {
+    env.PADDLE_API_KEY = "pdl_live_apikey_1";
+    env.PADDLE_SANDBOX = "true";
+    await paddle("subscription.created", subscription("active", "pri_month", new Date(Date.now() + 10 * day * 1000)));
+
+    await call("/api/account/billing", {}, await signedIn());
+
+    expect([...hosts]).toEqual(["api.paddle.com"]);
+  });
+
+  it("ends a subscription this Paddle doesn't know, such as one from the sandbox", async () => {
+    const cookie = await signedIn();
+    await env.LICENCES.prepare(
+      "INSERT INTO licences (id, account_id, provider, order_id, status, plan, customer_id, created_at) SELECT 'l1', id, 'paddle', 'sub_sandbox', 'active', 'monthly', 'ctm_sandbox', 0 FROM accounts WHERE email = ?",
+    )
+      .bind(email)
+      .run();
+
+    const response = await call("/api/account/billing", {}, cookie);
+
+    expect(response.status).toBe(404);
+    expect(await response.json()).toEqual({ error: "subscription_gone" });
+    expect(await (await call("/api/account", undefined, cookie)).json()).toMatchObject({ licensed: false });
+  });
+
+  it("says Paddle is unavailable when it fails", async () => {
+    await paddle("subscription.created", subscription("active", "pri_month", new Date(Date.now() + 10 * day * 1000)));
+    const cookie = await signedIn();
+    vi.spyOn(globalThis, "fetch").mockImplementation(async () => Response.json({ error: { code: "internal_error" } }, { status: 500 }));
+
+    const response = await call("/api/account/billing", {}, cookie);
+
+    expect(response.status).toBe(502);
+    expect(await response.json()).toEqual({ error: "paddle_unavailable" });
   });
 });
 
