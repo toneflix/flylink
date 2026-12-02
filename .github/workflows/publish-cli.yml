@@ -20,6 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
     steps:
       - name: Resolve version
         id: version
@@ -41,8 +42,8 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with:
-          node-version: 22
-          registry-url: https://registry.npmjs.org
+          node-version: 24
+          check-latest: true
 
       - name: Worker dependencies, for the CLI's end-to-end tests
         working-directory: web
@@ -57,8 +58,6 @@ jobs:
 
       - name: Publish
         working-directory: web/cli
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           npm version "${{ steps.version.outputs.version }}" --no-git-tag-version --allow-same-version
           npm publish --access public --tag "${{ steps.version.outputs.tag }}"
