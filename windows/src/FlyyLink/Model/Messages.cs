@@ -68,6 +68,7 @@ public sealed class MessagesStore : Observable
     private string search = "";
     private long? selected;
     private bool hasPhone;
+    private bool heard;
     private string? deviceId;
     private long nextPendingKey = -1;
 
@@ -84,7 +85,21 @@ public sealed class MessagesStore : Observable
             Raise(nameof(Shown));
             Raise(nameof(UnreadCount));
             Raise(nameof(IsEmpty));
+            Raise(nameof(IsLoadingList));
             Raise(nameof(Selected));
+        }
+    }
+
+    /// The phone has answered at least once, so an empty list means it has no texts.
+    private bool Heard
+    {
+        get => heard;
+        set
+        {
+            if (!Set(ref heard, value)) return;
+
+            Raise(nameof(EmptyText));
+            Raise(nameof(IsLoadingList));
         }
     }
 
@@ -131,9 +146,9 @@ public sealed class MessagesStore : Observable
 
     public bool IsEmpty => conversations.Count == 0;
 
-    public bool IsLoadingList => HasPhone && IsEmpty;
+    public bool IsLoadingList => HasPhone && IsEmpty && !Heard;
 
-    public string EmptyText => HasPhone ? "Loading your texts…" : "Connect your phone to see texts";
+    public string EmptyText => !HasPhone ? "Connect your phone to see texts" : Heard ? "No texts yet" : "Loading your texts…";
 
     public Conversation? Selected => selected is long id ? conversations.FirstOrDefault(c => c.Id == id) : null;
 
@@ -168,6 +183,7 @@ public sealed class MessagesStore : Observable
             loading.Clear();
             pending.Clear();
             selected = null;
+            Heard = false;
             Conversations = [];
             Contacts = [];
             RaiseThread();
@@ -193,6 +209,7 @@ public sealed class MessagesStore : Observable
     {
         if (fromDevice != deviceId) return;
 
+        Heard = true;
         if (messages.Count == 0) loading.Clear();
 
         var list = conversations.ToList();

@@ -231,6 +231,11 @@ public sealed class SettingsWindow : Window
 
     private IEnumerable<UIElement> Devices()
     {
+        var bluetooth = new Button { Content = "Bluetooth settings" };
+        bluetooth.Click += (_, _) => _ = Windows.System.Launcher.LaunchUriAsync(new Uri("ms-settings:bluetooth"));
+
+        yield return Group(null, Row(Lucide.Bluetooth, "Connect an iPhone", "Pair it in Bluetooth settings for calls and texts, then open FlyyLink on your iPhone for notifications.", bluetooth));
+
         var paired = model.Devices.Where(d => d.IsPaired).ToList();
 
         if (paired.Count == 0)
@@ -437,5 +442,5 @@ public sealed class SettingsWindow : Window
 
     private static Lucide Icon(DeviceState device) => device.IsPhone ? Lucide.Smartphone : device.IsTv ? Lucide.Tv : Lucide.Laptop;
 
-    private static string Kind(DeviceState device) => device.IsPhone ? "Phone" : device.IsTv ? "TV" : "Computer";
+    private static string Kind(DeviceState device) => device.Host == BluetoothPhone.Host ? "iPhone over Bluetooth" : device.IsPhone ? "Phone" : device.IsTv ? "TV" : "Computer";
 }

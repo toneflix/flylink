@@ -262,7 +262,7 @@ public sealed partial class PanelWindow : Window
     public double HeroArtWidth(DeviceState? device) => device?.IsComputer == true ? 30 : 40;
 
     /// Desktops have no battery, so their card leaves the ring out.
-    public Visibility ShowsBattery(DeviceState? device) => Shown(device is { IsPhone: true } || device?.Battery is not null);
+    public Visibility ShowsBattery(DeviceState? device) => Shown(device is { IsPhone: true } && device.Takes(PacketType.BatteryRequest) || device?.Battery is not null);
 
     public Visibility ShowsSignal(DeviceState? device) => Shown(device?.HasSignal == true);
 
@@ -329,7 +329,9 @@ public sealed partial class PanelWindow : Window
 
     public Visibility HasMedia(DeviceState? device) => Shown(device?.Media is not null && device.Has(PhoneFeature.Media));
 
-    public Visibility CanRing(DeviceState? device) => Shown(device?.CanRing == true);
+    public Visibility CanRing(DeviceState? device) => Shown(device?.Takes(PacketType.FindMyPhone) == true);
+
+    public Visibility TakesFiles(DeviceState? device) => Shown(device?.Takes(PacketType.ShareRequest) == true);
 
     public Visibility HasClipboard(DeviceState? device) => Shown(device?.Has(PhoneFeature.Clipboard) == true);
 

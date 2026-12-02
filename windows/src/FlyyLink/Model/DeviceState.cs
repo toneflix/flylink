@@ -18,7 +18,7 @@ public sealed record DeviceState(
     FlyyDropSend? Outgoing = null,
     CellSignal? Signal = null,
     PhoneFeatures? Features = null,
-    bool CanRing = true)
+    IReadOnlySet<string>? Accepts = null)
 {
     public bool IsPaired => PairState == PairState.Paired;
 
@@ -30,6 +30,9 @@ public sealed record DeviceState(
 
     /// Phones show only what they have turned on; other devices have everything.
     public bool Has(PhoneFeature feature) => (Features ?? PhoneFeatures.All).Contains(feature);
+
+    /// Whether the device takes this packet type, such as files or a ring; true when it doesn't say.
+    public bool Takes(string packetType) => Accepts?.Contains(packetType) ?? true;
 
     private string Other => IsComputer ? "the other computer" : IsTv ? "the TV" : "your phone";
 

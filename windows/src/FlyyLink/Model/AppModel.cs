@@ -1,5 +1,6 @@
 using System.Security.Cryptography.X509Certificates;
 using System.Collections.ObjectModel;
+using FlyyLink.Bluetooth;
 using FlyyLink.Core;
 using FlyyLink.Plugins;
 using FlyyLink.Shell;
@@ -69,6 +70,7 @@ public sealed class AppModel : Observable, IDeviceDelegate
     private Device? folderPhone;
     private DateTimeOffset drivesRefreshed = DateTimeOffset.MinValue;
     private NearbyFinder? nearby;
+    private BluetoothPhones? iphones;
     private DateTimeOffset lastNearbySearch = DateTimeOffset.MinValue;
     private bool phoneNearby;
     private string? hotspotStatus;
@@ -663,6 +665,18 @@ public sealed class AppModel : Observable, IDeviceDelegate
                 }, id => connected[id]?.Link.IsOpen == true);
                 lan.Start();
 
+                iphones = new BluetoothPhones(me.DeviceId, me.DeviceName, AppPaths.Texts)
+                {
+                    OnPhone = phone =>
+                    {
+                        var device = new Device(phone.Link, certificate, phone.Trust) { Delegate = this };
+                        device.Start();
+                        phone.Start();
+                        ui.TryEnqueue(() => Add(device));
+                    },
+                };
+                iphones.Start();
+
                 ui.TryEnqueue(() => Started(lan));
             }
             catch (Exception e)
@@ -703,6 +717,8 @@ public sealed class AppModel : Observable, IDeviceDelegate
         timer?.Stop();
         link?.Stop();
         link = null;
+        iphones?.Dispose();
+        iphones = null;
         foreach (var device in connected.All) device.Link.Close("FlyyLink stopped");
     }
 
@@ -803,7 +819,7 @@ public sealed class AppModel : Observable, IDeviceDelegate
             return;
         }
 
-        Call = new ActiveCall(phone.Id, phone.Name, trimmed, name, null, CallPhase.Dialing);
+        Call = new ActiveCall(phone.Id, phone.Name, trimmed, name, null, CallPhase.Dialing) { CanMute = CanMute(phone.Id) };
     }
 
     /// Sends to a phone, directly or through the computer that passed it on.
@@ -832,10 +848,10 @@ public sealed class AppModel : Observable, IDeviceDelegate
         switch (state.Event)
         {
             case CallEvent.Ringing:
-                Call = new ActiveCall(deviceId, deviceName, state.Number, state.ContactName, state.Photo, CallPhase.Ringing);
+                Call = new ActiveCall(deviceId, deviceName, state.Number, state.ContactName, state.Photo, CallPhase.Ringing) { CanMute = CanMute(deviceId) };
                 break;
             case CallEvent.Talking:
-                var current = Call ?? new ActiveCall(deviceId, deviceName, state.Number, state.ContactName, state.Photo, CallPhase.Dialing);
+                var current = Call ?? new ActiveCall(deviceId, deviceName, state.Number, state.ContactName, state.Photo, CallPhase.Dialing) { CanMute = CanMute(deviceId) };
                 Call = current.Phase == CallPhase.Talking ? current : current with { Phase = CallPhase.Talking, Since = DateTimeOffset.Now };
                 break;
             case CallEvent.Missed:
@@ -844,6 +860,9 @@ public sealed class AppModel : Observable, IDeviceDelegate
                 break;
         }
     }
+
+    /// iPhones over Bluetooth keep the call's sound, and its microphone, on the phone.
+    private bool CanMute(string deviceId) => connected[deviceId]?.Link.Host != BluetoothPhone.Host;
 
     private void EndCall()
     {
@@ -874,7 +893,7 @@ public sealed class AppModel : Observable, IDeviceDelegate
 
     public void SendFiles(IEnumerable<string> paths, string id)
     {
-        if (connected[id] is not Device device) return;
+        if (connected[id] is not Device device || !device.Link.Identity.IncomingCapabilities.Contains(PacketType.ShareRequest)) return;
 
         var files = paths.Where(File.Exists).ToList();
         Task.Run(() => files.ForEach(path => share.Send(path, device)));
@@ -1288,7 +1307,7 @@ public sealed class AppModel : Observable, IDeviceDelegate
                     flyyDropSends.GetValueOrDefault(device.Id),
                     connectivity.Signal(device.Id),
                     device.Features,
-                    device.Link.Identity.IncomingCapabilities.Contains(PacketType.FindMyPhone));
+                    device.Link.Identity.IncomingCapabilities);
             })
             .OrderBy(d => d.Name, StringComparer.CurrentCultureIgnoreCase)
             .ToList();

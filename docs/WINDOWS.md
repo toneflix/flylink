@@ -38,3 +38,11 @@ Scripts, Task Scheduler and Power Automate can drive the shown phone through `Fl
 The connected phones' battery is also kept in `%LOCALAPPDATA%\FlyyLink\status.json`.
 
 Right-click files in Explorer and pick "Send to phone" (on Windows 11 it's under "Show more options"). To call `tel:` links from your phone, pick FlyyLink for TEL in Settings > Apps > Default apps.
+
+## iPhone
+
+Pair your iPhone in Windows Bluetooth settings (Settings in FlyyLink has a button for it) and it shows up in the panel like any phone, with its calls and texts. Open FlyyLink on the iPhone to get its notifications too. On the iPhone, turn on Show Notifications for this PC under Settings, Bluetooth.
+
+- Notifications show as Windows notifications. Dismiss and the iPhone's own buttons work, but iPhones don't let other devices reply.
+- Calls ring here with the caller's name, and you can answer, decline, hang up and call out. The sound stays on the iPhone. If Windows is already using the iPhone as a hands-free device, you can only answer or decline, and calling out isn't available.
+- Texts show in Messages and you can reply. iPhones only share texts that arrive while they're connected, so your history starts once you pair. iMessage isn't included.

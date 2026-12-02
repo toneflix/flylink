@@ -40,6 +40,9 @@ internal static class AppPaths
     /// Which folder in Explorer each phone's storage shows in.
     public static string PhoneDrives => Path.Combine(Data, "phone-drives.json");
 
+    /// Texts kept for iPhones linked over Bluetooth, one file per phone.
+    public static string Texts => Path.Combine(Data, "Texts");
+
     public static string AppIcon => Path.Combine(AppContext.BaseDirectory, "Assets", "FlyyLink.png");
 
     public static string WindowIcon => Path.Combine(AppContext.BaseDirectory, "Assets", "FlyyLink.ico");
