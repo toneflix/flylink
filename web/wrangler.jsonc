@@ -24,7 +24,6 @@
   // PADDLE_API_KEY, SENDPULSE_API_KEY, and ADMIN_BOOTSTRAP_KEY until the first admin operator exists. PADDLE_CLIENT_TOKEN and the PADDLE_PRICE_* ids are dashboard variables,
   // not listed here, because a var in this file replaces the dashboard's on every deploy. See docs/LICENCES.md.
   "vars": {
-    "PADDLE_SANDBOX": "true",
     "MAIL_FROM": "FlyyLink <hello@toneflix.net>",
     "SITE_URL": "https://flyylink.toneflix.net",
   },

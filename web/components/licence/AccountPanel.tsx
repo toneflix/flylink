@@ -45,6 +45,17 @@ export function AccountPanel() {
     load();
   }, [load]);
 
+  /** Opens Paddle's billing page. A plan Paddle no longer knows is gone from the account, so the panel reloads to show that. */
+  async function openBilling() {
+    try {
+      window.location.assign(await client.billing());
+    } catch (e) {
+      if (e instanceof LicenceError && e.code === "subscription_gone") await load();
+
+      throw e;
+    }
+  }
+
   async function run(key: string, action: () => Promise<void>) {
     setPending(key);
     setError(undefined);
@@ -121,7 +132,7 @@ export function AccountPanel() {
       )}
 
       {info.licence?.manageable && (
-        <button className="button button-ghost" disabled={busy} onClick={() => run("billing", async () => { window.location.assign(await client.billing()); })}>
+        <button className="button button-ghost" disabled={busy} onClick={() => run("billing", openBilling)}>
           {pending === "billing" ? <Spinner size={16} /> : <CreditCard size={16} />}
           Manage plan
         </button>

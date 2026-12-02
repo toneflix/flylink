@@ -2,7 +2,7 @@ import { HttpError, readJson, requireString } from "../http";
 import type { Router } from "../router";
 import { SignInCodes } from "./codes";
 import { Licensing, type Machine } from "./licensing";
-import type { PaddleApi, PaddleWebhook } from "./paddle";
+import type { PaddleWebhook } from "./paddle";
 import type { Plan, Plans } from "./plans";
 import type { ReviewAccess } from "./review";
 import type { Sessions } from "./sessions";
@@ -24,7 +24,6 @@ export class LicenceApi {
     private readonly codes: SignInCodes,
     private readonly sessions: Sessions,
     private readonly paddle: PaddleWebhook,
-    private readonly paddleApi: PaddleApi,
     private readonly plans: Plans,
     private readonly checkout: CheckoutConfig,
     private readonly review: ReviewAccess,
@@ -118,7 +117,7 @@ export class LicenceApi {
     const licence = await this.store.currentLicence(account.id);
     if (!licence?.customer_id || licence.plan === "lifetime" || licence.provider !== "paddle") throw new HttpError(404, "no_subscription");
 
-    return Response.json({ url: await this.paddleApi.portal(licence.customer_id, licence.order_id) });
+    return Response.json({ url: await this.paddle.portal(licence) });
   }
 
   /** Checks the emailed code, or a reviewer's fixed one; an email that never bought anything still gets an account. */

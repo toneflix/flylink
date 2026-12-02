@@ -1,7 +1,7 @@
 import { HttpError } from "../http";
 import { hmac, sameText } from "./crypto";
 import { Plans } from "./plans";
-import type { Account, LicenceStore } from "./store";
+import type { Account, Licence, LicenceStore } from "./store";
 
 const provider = "paddle";
 const maxSkew = 5 * 60;
@@ -39,6 +39,35 @@ export interface PaddleConfig {
   sandbox: boolean;
 }
 
+/** Which Paddle, sandbox or live, a credential belongs to. Paddle's keys and client tokens say so themselves. */
+export class PaddleEnvironment {
+  /** Whether `credential` is a sandbox one. `fallback` decides only for older keys without Paddle's prefix. */
+  static sandbox(credential: string, fallback: boolean): boolean {
+    if (/^(pdl_sdbx_|test_)/.test(credential)) return true;
+    if (/^(pdl_live_|live_)/.test(credential)) return false;
+
+    return fallback;
+  }
+}
+
+/** A call Paddle refused or failed. It reaches the website as `paddle_unavailable`. */
+export class PaddleError extends HttpError {
+  constructor(
+    readonly paddleStatus: number,
+    readonly paddleCode: string,
+    readonly request: string,
+    detail: string,
+  ) {
+    super(502, "paddle_unavailable");
+    this.message = `Paddle answered ${paddleStatus} ${paddleCode} for ${request}: ${detail}`;
+  }
+
+  /** Whether Paddle doesn't know the customer or subscription, such as one made in the other environment. */
+  get notFound(): boolean {
+    return this.paddleStatus === 404 && this.paddleCode === "not_found";
+  }
+}
+
 /** The parts of Paddle's API the licence server calls. */
 export class PaddleApi {
   constructor(private readonly config: PaddleConfig) {}
@@ -65,10 +94,16 @@ export class PaddleApi {
     return transactions.filter((transaction) => !transaction.adjustments?.some(PaddleWebhook.reverses));
   }
 
-  /** Cancels a subscription straight away. One Paddle already ended counts as cancelled. */
+  /** Cancels a subscription straight away. One Paddle already ended, or doesn't know, counts as cancelled. */
   async cancel(subscriptionId: string): Promise<void> {
-    const { status } = await this.call<{ status: string }>("GET", `/subscriptions/${subscriptionId}`);
-    if (status === "canceled") return;
+    try {
+      const { status } = await this.call<{ status: string }>("GET", `/subscriptions/${subscriptionId}`);
+      if (status === "canceled") return;
+    } catch (error) {
+      if (error instanceof PaddleError && error.notFound) return;
+
+      throw error;
+    }
 
     await this.call("POST", `/subscriptions/${subscriptionId}/cancel`, { effective_from: "immediately" });
   }
@@ -89,7 +124,10 @@ export class PaddleApi {
       headers: { Authorization: `Bearer ${this.config.apiKey}`, ...(body ? { "Content-Type": "application/json" } : {}) },
       body: body ? JSON.stringify(body) : undefined,
     });
-    if (!response.ok) throw new Error(`Paddle answered ${response.status} for ${method} ${path}`);
+    if (!response.ok) {
+      const body = (await response.json().catch(() => null)) as { error?: { code?: string; detail?: string } } | null;
+      throw new PaddleError(response.status, body?.error?.code ?? "unknown", `${method} ${path}`, body?.error?.detail ?? "no details");
+    }
 
     return ((await response.json()) as { data: T }).data;
   }
@@ -124,6 +162,23 @@ export class PaddleWebhook {
     for (const customerId of await this.api.customerIds(account.email)) {
       for (const subscription of await this.api.subscriptions(customerId)) await this.subscribed(subscription, subscription.updated_at, now, account);
       for (const transaction of await this.api.purchases(customerId)) await this.purchased(transaction, now, account);
+    }
+  }
+
+  /**
+   * A link to Paddle's billing page for a subscription licence. A subscription this Paddle doesn't know, such as one
+   * bought in the sandbox, ends instead, so the account picks up its plans from this Paddle next time.
+   */
+  async portal(licence: Licence): Promise<string> {
+    try {
+      return await this.api.portal(licence.customer_id!, licence.order_id);
+    } catch (error) {
+      if (!(error instanceof PaddleError && error.notFound)) throw error;
+
+      console.warn(`Ended licence ${licence.order_id}: ${error.message}`);
+      await this.store.setLicenceStatus(provider, licence.order_id, "ended");
+
+      throw new HttpError(404, "subscription_gone");
     }
   }
 
