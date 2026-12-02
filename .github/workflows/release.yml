@@ -1,7 +1,7 @@
 name: Release
 
-# Tag a version as 1.2.3 to build all three apps and publish them together as one GitHub release,
-# or as android-1.2.3, macos-1.2.3 or windows-1.2.3 to release just that app:
+# Tag a version as 1.2.3 to build all the apps and publish them together as one GitHub release,
+# or as android-1.2.3, macos-1.2.3, windows-1.2.3 or ios-1.2.3 to release just that app:
 #   FlyyLink-1.2.3.apk / .aab   signed Android app and Play Store bundle
 #   FlyyLink-1.2.3.dmg / .zip   signed, notarized Mac app and its update zip
 #   FlyyLink-Setup-1.2.3.exe    Windows installer
@@ -28,6 +28,11 @@ name: Release
 # Mac variable: SPARKLE_PUBLIC_KEY. Without the Sparkle key and variable, the release works but can't auto-update.
 # Windows signs its updates for WinSparkle with the same key pair, and can't auto-update without it either.
 #
+# iPhone: goes to App Store Connect (TestFlight), not the GitHub release. A bare version builds it only when ios/ or
+# FlyyLinkKit changed since the previous version tag; ios-1.2.3 always does. It signs automatically with the
+# App Store Connect API key below (it needs the App Manager role), so there is no certificate to export.
+# Secrets: ASC_KEY (.p8 contents), ASC_KEY_ID, ASC_ISSUER_ID. Variable: APPLE_TEAM_ID. Without them, the iPhone is skipped.
+#
 # Website secrets: CLOUDFLARE_API_TOKEN (with R2 edit access) and CLOUDFLARE_ACCOUNT_ID. Every file is uploaded
 # to the flyylink-releases bucket, which the website serves at /download/<platform> and /releases/<file>.
 # The Mac app reads its update feed from /updates/mac/appcast.xml and the Windows app from /updates/windows/appcast.xml.
@@ -42,6 +47,7 @@ on:
         'android-[0-9v]*',
         'macos-[0-9v]*',
         'windows-[0-9v]*',
+        'ios-[0-9v]*',
       ]
 
 permissions:
@@ -52,7 +58,7 @@ env:
 
 jobs:
   android:
-    if: ${{ !startsWith(github.ref_name, 'macos-') && !startsWith(github.ref_name, 'windows-') }}
+    if: ${{ !startsWith(github.ref_name, 'macos-') && !startsWith(github.ref_name, 'windows-') && !startsWith(github.ref_name, 'ios-') }}
     runs-on: ubuntu-latest
     outputs:
       tracks: ${{ steps.version.outputs.tracks }}
@@ -119,7 +125,7 @@ jobs:
           path: android/dist/
 
   macos:
-    if: ${{ !startsWith(github.ref_name, 'android-') && !startsWith(github.ref_name, 'windows-') }}
+    if: ${{ !startsWith(github.ref_name, 'android-') && !startsWith(github.ref_name, 'windows-') && !startsWith(github.ref_name, 'ios-') }}
     runs-on: macos-15
     defaults:
       run:
@@ -254,7 +260,7 @@ jobs:
           path: macos/dist/
 
   windows:
-    if: ${{ !startsWith(github.ref_name, 'android-') && !startsWith(github.ref_name, 'macos-') }}
+    if: ${{ !startsWith(github.ref_name, 'android-') && !startsWith(github.ref_name, 'macos-') && !startsWith(github.ref_name, 'ios-') }}
     runs-on: windows-latest
     defaults:
       run:
@@ -328,7 +334,7 @@ jobs:
   # Skipped apps are fine; a failed or cancelled one stops the release.
   publish:
     needs: [android, macos, windows]
-    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') }}
+    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') && !startsWith(github.ref_name, 'ios-') }}
     runs-on: ubuntu-latest
     steps:
       - name: Name the release
@@ -525,3 +531,95 @@ jobs:
           python3 .github/scripts/store_notes.py "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" notes.txt ||
             echo "::warning::Couldn't read the release notes, so Amazon gets none."
           python3 .github/scripts/amazon_appstore.py "$AMAZON_APP_ID" dist/FlyyLink-*.apk notes.txt
+
+  # Decides on a cheap runner whether the iPhone needs building, so a release without iPhone changes costs no macOS minutes.
+  ios-changes:
+    if: ${{ !startsWith(github.ref_name, 'android-') && !startsWith(github.ref_name, 'macos-') && !startsWith(github.ref_name, 'windows-') }}
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.check.outputs.build }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: check
+        env:
+          ASC_KEY: ${{ secrets.ASC_KEY }}
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+        run: |
+          if [ -z "$ASC_KEY" ] || [ -z "$APPLE_TEAM_ID" ]; then
+            echo "::warning::No App Store Connect key or team, so the iPhone app is skipped."
+            echo "build=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          case "$GITHUB_REF_NAME" in
+            ios-*) build=true ;;
+            *)
+              previous=$(git describe --tags --abbrev=0 --match '[0-9]*' --match 'v[0-9]*' HEAD^ 2>/dev/null || true)
+              if [ -z "$previous" ] || ! git diff --quiet "$previous" HEAD -- ios macos/Sources/FlyyLinkKit macos/Package.swift macos/Package.resolved; then
+                build=true
+              else
+                build=false
+              fi
+              ;;
+          esac
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+
+  ios:
+    needs: ios-changes
+    if: ${{ needs.ios-changes.outputs.build == 'true' }}
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pick Xcode
+        run: |
+          xcode=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$xcode" ]; then sudo xcode-select -s "$xcode"; fi
+          xcodebuild -version
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Read the version from the tag
+        id: version
+        run: |
+          tag="${GITHUB_REF_NAME#ios-}"
+          number="${tag#v}"
+          echo "number=${number%%-*}" >> "$GITHUB_OUTPUT"
+      - name: Archive and upload to App Store Connect
+        env:
+          ASC_KEY: ${{ secrets.ASC_KEY }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+          VERSION: ${{ steps.version.outputs.number }}
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          key="$RUNNER_TEMP/asc.p8"
+          printf '%s' "$ASC_KEY" > "$key"
+          auth="-allowProvisioningUpdates -authenticationKeyPath $key -authenticationKeyID $ASC_KEY_ID -authenticationKeyIssuerID $ASC_ISSUER_ID"
+          printf 'DEVELOPMENT_TEAM = %s\n' "$APPLE_TEAM_ID" > Config/Local.xcconfig
+
+          ./scripts/generate.sh
+          xcodebuild archive -quiet $auth \
+            -project FlyyLink.xcodeproj -scheme FlyyLink \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/FlyyLink.xcarchive" \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD_NUMBER"
+
+          cat > "$RUNNER_TEMP/export.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive $auth \
+            -archivePath "$RUNNER_TEMP/FlyyLink.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/export.plist" \
+            -exportPath "$RUNNER_TEMP/export"
