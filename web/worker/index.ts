@@ -124,7 +124,7 @@ function router(env: Env): Router {
     new SystemCommands(siteSettings, store),
     new NotifyCommands(notices),
     new OperatorCommands(operators, audit),
-    new FlutterwaveCommands(flutterwaveApi, new FlutterwavePlans(env.LICENCES), !!env.FLUTTERWAVE_SECRET_KEY),
+    new FlutterwaveCommands(flutterwaveApi, new FlutterwavePlans(env.LICENCES), env.FLUTTERWAVE_SECRET_KEY),
   ]).register(router);
 
   return router;
@@ -144,8 +144,9 @@ export default {
 
   /** Checks Flutterwave subscriptions that have come due, on the cron in wrangler.jsonc. */
   async scheduled(_controller: ScheduledController, env: Env): Promise<void> {
-    if (!env.FLUTTERWAVE_SECRET_KEY) return;
+    const payments = flutterwave(env, new LicenceStore(env.LICENCES), settings(env));
+    if (!payments.ready()) return;
 
-    await flutterwave(env, new LicenceStore(env.LICENCES), settings(env)).licences.renewDue(Math.floor(Date.now() / 1000));
+    await payments.licences.renewDue(Math.floor(Date.now() / 1000));
   },
 } satisfies ExportedHandler<Env>;
