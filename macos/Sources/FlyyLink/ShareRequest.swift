@@ -9,6 +9,13 @@ struct ShareRequest: Codable {
 
     var isEmpty: Bool { files.isEmpty && texts.isEmpty }
 
+    /// The one link or text a FlyyDrop carries: a page's link rather than its title, else every text as one.
+    var text: String? {
+        let link = texts.first { $0.range(of: "^https?://\\S+$", options: [.regularExpression, .caseInsensitive]) != nil }
+
+        return link ?? (texts.isEmpty ? nil : texts.joined(separator: "\n"))
+    }
+
     static let scheme = "flyylink"
 
     /// Saves the request from inside the extension and returns the link that hands it to the app.
