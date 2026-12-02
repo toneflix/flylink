@@ -229,6 +229,45 @@ describe("users and licences", () => {
   });
 });
 
+describe("flutterwave plans", () => {
+  it("creates payment plans in Flutterwave and sells through them", async () => {
+    const obi = await firstOperator();
+    const created: Record<string, unknown>[] = [];
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      if (!String(input).endsWith("/payment-plans")) return new Response(null, { status: 404 });
+
+      created.push(JSON.parse(String(init?.body)));
+
+      return Response.json({ data: { id: 300 + created.length, status: "active" } });
+    });
+    env.FLUTTERWAVE_SECRET_KEY = "FLWSECK_TEST";
+
+    expect((await obi.run("flutterwave:plans:create", { currency: "ngn" }, { monthly: "3000", lifetime: "90000" })).exit).toBe(0);
+    expect(created).toEqual([
+      { name: "FlyyLink Monthly (NGN)", amount: 3000, currency: "NGN", interval: "monthly" },
+      { name: "FlyyLink Lifetime (NGN)", amount: 90000, currency: "NGN", interval: "yearly", duration: 1 },
+    ]);
+    expect((await obi.run("flutterwave:plans")).listing!.rows).toMatchObject([
+      { currency: "NGN", plan: "monthly", amount: "3000", id: "301" },
+      { currency: "NGN", plan: "lifetime", amount: "90000", id: "302" },
+    ]);
+
+    expect((await obi.run("flutterwave:plans:remove", { currency: "NGN" }, { plan: "monthly" })).exit).toBe(0);
+    expect((await obi.run("flutterwave:plans")).listing!.total).toBe(1);
+    expect((await obi.run("flutterwave:plans:remove", { currency: "NGN" })).exit).toBe(1);
+    expect((await obi.run("flutterwave:plans:remove", { currency: "NGN" }, { force: true })).exit).toBe(0);
+    expect((await obi.run("flutterwave:plans")).listing!.total).toBe(0);
+  });
+
+  it("refuses a price that isn't one", async () => {
+    const obi = await firstOperator();
+    env.FLUTTERWAVE_SECRET_KEY = "FLWSECK_TEST";
+
+    expect((await obi.run("flutterwave:plans:create", { currency: "NGN" }, { monthly: "three" })).exit).toBe(1);
+    expect((await obi.run("flutterwave:plans:create", { currency: "NAIRA" }, { monthly: "3000" })).exit).toBe(1);
+  });
+});
+
 describe("settings", () => {
   it("changes the computer limit and reviewer emails the licence API uses", async () => {
     const obi = await firstOperator();

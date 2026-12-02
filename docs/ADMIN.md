@@ -69,6 +69,18 @@ Settings are stored in D1 and override the worker's defaults until unset.
 
 Trial length is set on the Paddle prices, not here.
 
+## Flutterwave plans
+
+Flutterwave's dashboard can't make payment plans, so the CLI makes them through Flutterwave's API and saves which ones are on sale.
+
+```sh
+flyylink-cli flutterwave:plans:create NGN --monthly=3000 --annual=30000 --lifetime=90000
+flyylink-cli flutterwave:plans                                   # what each currency sells at
+flyylink-cli flutterwave:plans:remove NGN --plan=lifetime        # stop selling one plan; --force instead of --plan stops them all
+```
+
+Running `create` again for a currency makes new plans at the new prices and sells those from then on. People already subscribed stay on their old plan and price. Removing a plan only takes it off sale; existing subscribers keep renewing. See [LICENCES.md](LICENCES.md#flutterwave).
+
 ## Notices
 
 `notify:send <to>` takes `all`, `licensed`, `unlicensed`, or emails separated by commas. `--channel` picks how it goes:

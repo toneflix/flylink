@@ -22,7 +22,7 @@
   ],
   // Secrets, set with `wrangler secret put`: LICENCE_SIGNING_KEY, CODE_SECRET, PADDLE_WEBHOOK_SECRET,
   // PADDLE_API_KEY, SENDPULSE_API_KEY, FLUTTERWAVE_SECRET_KEY, FLUTTERWAVE_WEBHOOK_HASH, RELAY_SECRET, and ADMIN_BOOTSTRAP_KEY until the first admin operator exists.
-  // PADDLE_CLIENT_TOKEN, the PADDLE_PRICE_* ids and FLUTTERWAVE_PLANS are dashboard variables,
+  // PADDLE_CLIENT_TOKEN and the PADDLE_PRICE_* ids are dashboard variables,
   // not listed here, because a var in this file replaces the dashboard's on every deploy. See docs/LICENCES.md.
   "vars": {
     "MAIL_FROM": "FlyyLink <hello@toneflix.net>",

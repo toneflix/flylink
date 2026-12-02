@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import worker, { type Env } from "../index";
 import { cleanSetting, findSetting } from "../admin/protocol/settings";
 import { hmac } from "../licence/crypto";
+import { FlutterwavePlans } from "../licence/flutterwave/plans";
 import { Plans } from "../licence/plans";
 import { LicenceStore } from "../licence/store";
 import { testDatabase } from "./d1";
@@ -138,11 +139,15 @@ beforeEach(async () => {
     PADDLE_PRICE_MONTHLY: "pri_month",
     FLUTTERWAVE_SECRET_KEY: "FLWSECK_TEST",
     FLUTTERWAVE_WEBHOOK_HASH: hash,
-    FLUTTERWAVE_PLANS: JSON.stringify({ NGN: { monthly: 101, annual: 102, lifetime: 103 }, USD: { monthly: 201 } }),
     SENDPULSE_API_KEY: "",
     REVIEW_EMAILS: email,
     REVIEW_CODE: code,
   };
+
+  const plans = new FlutterwavePlans(env.LICENCES);
+  for (const [currency, plan, id] of [["NGN", "monthly", 101], ["NGN", "annual", 102], ["NGN", "lifetime", 103], ["USD", "monthly", 201]] as const) {
+    await plans.save(currency, plan, id, paymentPlans[id].amount, 0);
+  }
 });
 
 describe("Flutterwave at checkout", () => {

@@ -212,6 +212,47 @@ export const AdminCommands = [
     options: [],
   },
   {
+    name: "flutterwave:plans",
+    title: "List Flutterwave plans",
+    description: "List the Flutterwave payment plans each currency sells through",
+    arguments: [],
+    options: [],
+    results: {
+      label: "{currency} {plan}  {amount}",
+      actions: [
+        {
+          label: "Stop selling it",
+          command: "flutterwave:plans:remove",
+          arguments: { currency: "{currency}" },
+          options: { plan: "{plan}" },
+          confirm: "Stop selling {plan} in {currency}? People already subscribed keep renewing.",
+        },
+      ],
+    },
+  },
+  {
+    name: "flutterwave:plans:create",
+    title: "Create Flutterwave plans",
+    description: "Create Flutterwave payment plans for a currency at these prices, replacing the ones on sale; existing subscribers keep their price",
+    arguments: [{ name: "currency", label: "Currency", description: "The three-letter currency, such as NGN or USD" }],
+    options: [
+      { name: "monthly", label: "Monthly price", description: "The monthly price, such as 3000", type: "text", ask: true },
+      { name: "annual", label: "Annual price", description: "The yearly price", type: "text", ask: true },
+      { name: "lifetime", label: "Lifetime price", description: "The one-time lifetime price", type: "text", ask: true },
+    ],
+  },
+  {
+    name: "flutterwave:plans:remove",
+    title: "Stop selling Flutterwave plans",
+    description: "Stop selling a currency's plans through Flutterwave; people already subscribed keep renewing",
+    arguments: [{ name: "currency", label: "Currency", description: "The three-letter currency, such as NGN" }],
+    options: [
+      { name: "plan", label: "Only this plan", description: "Only stop this plan", type: "text", choices: ["monthly", "annual", "lifetime"] },
+      force("Stop every plan in the currency"),
+    ],
+    confirm: { question: "Stop selling {currency} through Flutterwave?", option: "force" },
+  },
+  {
     name: "notify:send",
     title: "Notify users",
     description: "Send a notice by email, to the Mac and Windows apps, or both",

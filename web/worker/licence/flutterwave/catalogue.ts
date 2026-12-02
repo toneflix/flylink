@@ -1,6 +1,7 @@
 import type { Settings } from "../../settings";
 import { type Plan, Plans } from "../plans";
 import type { FlutterwaveApi, PaymentPlan } from "./api";
+import type { FlutterwavePlans } from "./plans";
 
 /** A plan's price through Flutterwave. `amount` is in whole units of `currency`, such as naira. */
 export interface LocalPrice {
@@ -14,16 +15,13 @@ export interface FlutterwaveOffer {
   prices: Partial<Record<Plan, LocalPrice>>;
 }
 
-/** Each currency's Flutterwave payment plan id for each FlyyLink plan. */
-export type CurrencyPlans = Record<string, Partial<Record<Plan, number>>>;
-
 const cacheSeconds = 10 * 60;
 const cache = new Map<number, { plan: Promise<PaymentPlan>; until: number }>();
 
 /**
  * Which countries pay through Flutterwave and what each plan costs there. The countries are the
  * `flutterwave_countries` setting. Each pays in its own currency when there are payment plans in it,
- * and otherwise in USD. Prices live only in the payment plans made in Flutterwave's dashboard.
+ * and otherwise in USD. The plans are made with `flutterwave:plans:create`.
  */
 export class FlutterwaveCatalogue {
   /** The countries offered Flutterwave until `flutterwave_countries` is set. */
@@ -53,29 +51,9 @@ export class FlutterwaveCatalogue {
 
   constructor(
     private readonly api: FlutterwaveApi,
-    private readonly plans: CurrencyPlans,
+    private readonly plans: FlutterwavePlans,
     private readonly settings: Settings,
   ) {}
-
-  /** Reads the FLUTTERWAVE_PLANS variable, such as `{"NGN": {"monthly": 101, "annual": 102, "lifetime": 103}, "USD": {...}}`. */
-  static parse(json: string | undefined): CurrencyPlans {
-    if (!json) return {};
-
-    try {
-      const parsed = JSON.parse(json) as Record<string, Record<string, unknown>>;
-
-      return Object.fromEntries(
-        Object.entries(parsed).map(([currency, plans]) => [
-          currency.trim().toUpperCase(),
-          Object.fromEntries(Object.entries(plans ?? {}).filter(([plan, id]) => Plans.isPlan(plan) && Number.isInteger(id) && (id as number) > 0)),
-        ]),
-      );
-    } catch {
-      console.error("FLUTTERWAVE_PLANS isn't valid JSON, so Flutterwave is off.");
-
-      return {};
-    }
-  }
 
   async offer(country: string | null, now: number): Promise<FlutterwaveOffer | null> {
     if (!country || !(await this.supports(country))) return null;
@@ -93,16 +71,20 @@ export class FlutterwaveCatalogue {
   async price(country: string | null, plan: Plan, now: number): Promise<PaymentPlan | null> {
     if (!country || !(await this.supports(country))) return null;
 
-    const local = this.plans[FlutterwaveCatalogue.currencies[country] ?? ""];
-    const id = local?.[plan] ?? (local ? undefined : this.plans.USD?.[plan]);
-    if (!id) return null;
+    const currency = FlutterwaveCatalogue.currencies[country] ?? "USD";
+    let id: number | undefined;
 
     try {
+      const local = await this.plans.forCurrency(currency);
+      const sold = Object.keys(local).length > 0 || currency === "USD" ? local : await this.plans.forCurrency("USD");
+      id = sold[plan];
+      if (!id) return null;
+
       const found = await this.lookup(id, now);
 
       return found.status === "active" && found.amount > 0 ? found : null;
     } catch (error) {
-      cache.delete(id);
+      if (id) cache.delete(id);
       console.error(error);
 
       return null;

@@ -33,15 +33,15 @@ Run the `wrangler` commands from `web/`.
 Flutterwave sells the same plans in local currencies, without trials. It sits beside Paddle, so the buy page only opens once Paddle is set up. Its code is in `web/worker/licence/flutterwave/`.
 
 - **Countries** come from the `flutterwave_countries` setting ([ADMIN.md](ADMIN.md#settings)), Nigeria, Ghana, Kenya, South Africa and other African countries by default. The visitor's country is the one Cloudflare sees.
-- **Prices** are payment plans in Flutterwave's dashboard, listed by currency in the `FLUTTERWAVE_PLANS` variable. A country pays in its own currency when there are plans in it, and in USD otherwise. A country with neither isn't offered Flutterwave.
+- **Prices** are Flutterwave payment plans made with `flyylink-cli flutterwave:plans:create` ([ADMIN.md](ADMIN.md#flutterwave-plans)), since Flutterwave's dashboard can't make them. A country pays in its own currency when there are plans in it, and in USD otherwise. A country with neither isn't offered Flutterwave.
 - **Monthly and annual** subscribe the buyer to the payment plan, so Flutterwave charges their card each month or year. **Lifetime** charges the lifetime plan's amount once.
 - **Licences** are granted when Flutterwave sends the buyer back to `/buy`, and again by the webhook if they close the tab first. Both check the payment with Flutterwave's API. A subscription's licence runs to its next due date. Every 6 hours the worker's cron looks for the renewal charge of each subscription that has come due and moves its date on; one with no renewal stops letting computers in two days after its due date, and is checked for two more weeks in case a late retry pays. Flutterwave cancels a subscription when its renewal keeps failing.
 - **Cancelling** is on the account page, which cancels the subscription in Flutterwave; its computers keep working until the paid period ends. Refunds are made in Flutterwave's dashboard; revoke the licence with `flyylink-cli licences:revoke` too.
 
 Setup, in Flutterwave's dashboard (test mode first, then live):
 
-1. **Payment plans.** Under Payments > Payment plans, make a monthly and a yearly plan for each currency you sell in, such as NGN, GHS, KES and ZAR, plus a USD set for the other listed countries. Make one more plan per currency for lifetime with its price; it is only read for its amount, so any interval works. Add their ids to the worker as the `FLUTTERWAVE_PLANS` variable, for example `{"NGN": {"monthly": 101, "annual": 102, "lifetime": 103}, "USD": {"monthly": 201, "annual": 202, "lifetime": 203}}`. Leave a plan out to stop selling it in that currency.
-2. **API key.** Under Settings > API keys, put the secret key in `npx wrangler secret put FLUTTERWAVE_SECRET_KEY`.
+1. **API key.** Under Settings > API keys, put the secret key in `npx wrangler secret put FLUTTERWAVE_SECRET_KEY`.
+2. **Prices.** Make the plans for each currency you sell in, such as NGN, GHS, KES and ZAR, plus USD for the other listed countries: `flyylink-cli flutterwave:plans:create NGN --monthly=3000 --annual=30000 --lifetime=90000`.
 3. **Webhooks.** Toneflix's Flutterwave account sends its webhooks to the [payment relay](https://github.com/toneflix/payment-relay), which forwards FlyyLink's to the site. Put the relay's Flutterwave secret hash in `npx wrangler secret put FLUTTERWAVE_WEBHOOK_HASH`. Register FlyyLink on the relay with `relay-cli apps:add flyylink --prefix=flyylink_ --endpoint=flutterwave:payment=https://flyylink.toneflix.net/api/flutterwave/webhook`, and put the relay secret it prints in `npx wrangler secret put RELAY_SECRET`.
 
 ## Free licences

@@ -15,6 +15,8 @@ import { FlutterwaveCatalogue } from "./licence/flutterwave/catalogue";
 import { Flutterwave } from "./licence/flutterwave/flutterwave";
 import { FlutterwaveLicences } from "./licence/flutterwave/licences";
 import { FlutterwaveOrders } from "./licence/flutterwave/orders";
+import { FlutterwavePlans } from "./licence/flutterwave/plans";
+import { FlutterwaveCommands } from "./admin/commands/flutterwave";
 import { SignInCodes } from "./licence/codes";
 import { Emails } from "./licence/emails";
 import { Licensing } from "./licence/licensing";
@@ -42,8 +44,6 @@ export interface Env {
   PADDLE_PRICE_ID?: string;
   /** "true" for a sandbox key or client token without Paddle's environment prefix. Prefixed ones decide for themselves. */
   PADDLE_SANDBOX?: string;
-  /** Each currency's Flutterwave payment plan ids, such as `{"NGN": {"monthly": 101, "annual": 102, "lifetime": 103}}`. */
-  FLUTTERWAVE_PLANS?: string;
   MAIL_FROM: string;
   /** The site's address, for links and images in emails. */
   SITE_URL: string;
@@ -75,12 +75,15 @@ function settings(env: Env): Settings {
   });
 }
 
-function flutterwave(env: Env, store: LicenceStore, settings: Settings): Flutterwave {
-  const config = { secretKey: env.FLUTTERWAVE_SECRET_KEY ?? "", webhookHash: env.FLUTTERWAVE_WEBHOOK_HASH ?? "", relaySecret: env.RELAY_SECRET };
-  const api = new FlutterwaveApi(config);
+function flutterwaveConfig(env: Env) {
+  return { secretKey: env.FLUTTERWAVE_SECRET_KEY ?? "", webhookHash: env.FLUTTERWAVE_WEBHOOK_HASH ?? "", relaySecret: env.RELAY_SECRET };
+}
+
+function flutterwave(env: Env, store: LicenceStore, settings: Settings, api = new FlutterwaveApi(flutterwaveConfig(env))): Flutterwave {
+  const config = flutterwaveConfig(env);
   const orders = new FlutterwaveOrders(env.LICENCES);
 
-  return new Flutterwave(config, api, new FlutterwaveCatalogue(api, FlutterwaveCatalogue.parse(env.FLUTTERWAVE_PLANS), settings), orders, new FlutterwaveLicences(api, orders, store), env.SITE_URL);
+  return new Flutterwave(config, api, new FlutterwaveCatalogue(api, new FlutterwavePlans(env.LICENCES), settings), orders, new FlutterwaveLicences(api, orders, store), env.SITE_URL);
 }
 
 function router(env: Env): Router {
@@ -98,7 +101,8 @@ function router(env: Env): Router {
   const plans = new Plans({ monthly: env.PADDLE_PRICE_MONTHLY, annual: env.PADDLE_PRICE_ANNUAL, lifetime: env.PADDLE_PRICE_LIFETIME || env.PADDLE_PRICE_ID });
   const paddleConfig = { webhookSecret: env.PADDLE_WEBHOOK_SECRET, apiKey: env.PADDLE_API_KEY, sandbox: PaddleEnvironment.sandbox(env.PADDLE_API_KEY, sandbox) };
   const paddleApi = new PaddleApi(paddleConfig);
-  const flutterwavePayments = flutterwave(env, store, siteSettings);
+  const flutterwaveApi = new FlutterwaveApi(flutterwaveConfig(env));
+  const flutterwavePayments = flutterwave(env, store, siteSettings, flutterwaveApi);
 
   new Downloads(env.RELEASES).register(router);
   new LicenceApi(
@@ -120,6 +124,7 @@ function router(env: Env): Router {
     new SystemCommands(siteSettings, store),
     new NotifyCommands(notices),
     new OperatorCommands(operators, audit),
+    new FlutterwaveCommands(flutterwaveApi, new FlutterwavePlans(env.LICENCES), !!env.FLUTTERWAVE_SECRET_KEY),
   ]).register(router);
 
   return router;

@@ -56,6 +56,11 @@ export class FlutterwaveApi {
     return this.call("GET", `/payment-plans/${id}`);
   }
 
+  /** Makes a payment plan. `duration` is how many times it charges; left out, it charges until cancelled. */
+  createPaymentPlan(plan: { name: string; amount: number; currency: string; interval: string; duration?: number }): Promise<PaymentPlan> {
+    return this.call("POST", "/payment-plans", plan);
+  }
+
   /** Starts a hosted checkout and returns the link to send the customer to. */
   async pay(request: PaymentRequest): Promise<string> {
     return (await this.call<{ link: string }>("POST", "/payments", request)).link;
