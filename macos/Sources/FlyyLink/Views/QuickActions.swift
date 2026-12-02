@@ -22,8 +22,10 @@ struct QuickActions: View {
     }
 
     @ViewBuilder private var phoneTiles: some View {
-        ActionTile(icon: .volume2, title: "Ring phone") {
-            model.ring(device.id)
+        if device.canRing {
+            ActionTile(icon: .volume2, title: "Ring phone") {
+                model.ring(device.id)
+            }
         }
         sharedTiles
         if has(.messages) {

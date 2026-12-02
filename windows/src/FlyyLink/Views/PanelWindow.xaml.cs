@@ -329,6 +329,8 @@ public sealed partial class PanelWindow : Window
 
     public Visibility HasMedia(DeviceState? device) => Shown(device?.Media is not null && device.Has(PhoneFeature.Media));
 
+    public Visibility CanRing(DeviceState? device) => Shown(device?.CanRing == true);
+
     public Visibility HasClipboard(DeviceState? device) => Shown(device?.Has(PhoneFeature.Clipboard) == true);
 
     public Visibility HasNotifications(DeviceState? device) => Shown(device?.Has(PhoneFeature.Notifications) == true);

@@ -366,7 +366,7 @@
                         </Border>
 
                         <views:TileGrid Spacing="10" Visibility="{x:Bind Model.FocusIsPhone, Mode=OneWay}">
-                            <views:ActionTile Icon="Volume2" Title="Ring phone" Click="Ring_Click" />
+                            <views:ActionTile Icon="Volume2" Title="Ring phone" Click="Ring_Click" Visibility="{x:Bind CanRing(Model.Focused), Mode=OneWay}" />
                             <views:ActionTile Icon="FileUp" Title="Send file" Click="SendFiles_Click" />
                             <views:ActionTile Icon="Clipboard" Title="Clipboard" Subtitle="{x:Bind Model.ClipboardSubtitle, Mode=OneWay}" Click="Clipboard_Click" Visibility="{x:Bind HasClipboard(Model.Focused), Mode=OneWay}" />
                             <views:ActionTile Icon="{x:Bind NotificationsIcon(Model.MirrorsNotifications), Mode=OneWay}" Title="Notifications" Subtitle="{x:Bind Model.NotificationsSubtitle, Mode=OneWay}" IsOn="{x:Bind Model.MirrorsNotifications, Mode=OneWay}" Click="Notifications_Click" Visibility="{x:Bind HasNotifications(Model.Focused), Mode=OneWay}" />

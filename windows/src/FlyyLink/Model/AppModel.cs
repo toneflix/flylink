@@ -731,7 +731,7 @@ public sealed class AppModel : Observable, IDeviceDelegate
     /// Rings the phone and asks where it is, so it can be found by sound or on the map. A computer only plays a sound.
     public void Ring(string id)
     {
-        if (connected[id] is not Device device) return;
+        if (connected[id] is not Device device || !device.Link.Identity.IncomingCapabilities.Contains(PacketType.FindMyPhone)) return;
 
         device.Send(FindMyPhone.Request());
         if (!device.Link.Identity.DeviceType.IsPhone()) return;
@@ -1287,7 +1287,8 @@ public sealed class AppModel : Observable, IDeviceDelegate
                     device.Link.Identity.IncomingCapabilities.Contains(PacketType.FlyyDropRequest),
                     flyyDropSends.GetValueOrDefault(device.Id),
                     connectivity.Signal(device.Id),
-                    device.Features);
+                    device.Features,
+                    device.Link.Identity.IncomingCapabilities.Contains(PacketType.FindMyPhone));
             })
             .OrderBy(d => d.Name, StringComparer.CurrentCultureIgnoreCase)
             .ToList();

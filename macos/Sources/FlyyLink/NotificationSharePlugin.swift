@@ -96,9 +96,10 @@ final class NotificationSharePlugin: Plugin {
         }
     }
 
+    /// Phones and computers that show notifications. An iPhone doesn't, and leaves the packet out of its capabilities.
     private static func receives(_ device: Device) -> Bool {
-        let type = device.link.identity.deviceType
-        return type.isPhone || type.isComputer
+        let identity = device.link.identity
+        return (identity.deviceType.isPhone || identity.deviceType.isComputer) && identity.incomingCapabilities.contains(PacketType.notification)
     }
 
     /// Our own notifications came from another device, so they stay here.
