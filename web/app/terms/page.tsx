@@ -35,6 +35,11 @@ export default function TermsPage() {
           all our orders. Paddle provides all customer service inquiries and handles returns.
         </li>
         <li>
+          In some countries you can pay with Flutterwave instead, often in your own currency. Those orders are sold by
+          Toneflix Technologies Limited, and Flutterwave processes the payment. For help or a refund on them, write to{" "}
+          <a href="mailto:support@toneflix.net">support@toneflix.net</a>.
+        </li>
+        <li>
           A licence is for one person. It covers that person&apos;s own computers, up to the number shown when you buy,
           and includes future updates. You can swap computers on the <a href="/account">account page</a> a few times a
           month; it shows how many swaps you have left.
@@ -78,7 +83,7 @@ export default function TermsPage() {
       <h2>5. Other apps and services</h2>
       <p>
         FlyyLink can work with KDE Connect and relies on your operating system, your network and services such as
-        Paddle, Cloudflare and map providers. We are not responsible for those, and their own terms apply.
+        Paddle, Flutterwave, Cloudflare and map providers. We are not responsible for those, and their own terms apply.
       </p>
 
       <h2>6. Features that are still experimental</h2>

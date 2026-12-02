@@ -127,7 +127,9 @@ export default function PrivacyPage() {
           <strong>Buying.</strong> Paddle.com sells FlyyLink for us as the merchant of record. Paddle handles your
           payment details, address and tax under{" "}
           <a href="https://www.paddle.com/legal/privacy">its own privacy policy</a>. We receive your email address and
-          the order number, and keep them for as long as your licence exists.
+          the order number, and keep them for as long as your licence exists. If you pay with Flutterwave instead,
+          Flutterwave handles your payment details under its own privacy policy, and we receive your email address,
+          the payment&apos;s reference and amount, and whether your subscription is still active.
         </li>
         <li>
           <strong>Signing in.</strong> To sign in on the website or a computer, we email you a short code, sent through
