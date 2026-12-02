@@ -46,11 +46,40 @@ export interface PaymentRequest {
   customizations: { title: string; logo?: string };
 }
 
+/** A call Flutterwave turned down, with its status and its own explanation. */
+export class FlutterwaveError extends Error {
+  constructor(
+    readonly status: number,
+    readonly reason: string,
+    call: string,
+  ) {
+    super(`Flutterwave answered ${status} for ${call}${reason ? ` (${reason})` : ""}`);
+  }
+}
+
 /** The parts of Flutterwave's v3 API the licence server calls. */
 export class FlutterwaveApi {
   private static readonly host = "https://api.flutterwave.com/v3";
 
   constructor(private readonly config: FlutterwaveConfig) {}
+
+  /** What is wrong with a secret key, or null when it looks like the v3 secret key these calls need. */
+  static keyProblem(key: string | undefined): string | null {
+    const trimmed = key?.trim() ?? "";
+
+    if (!trimmed) return "FLUTTERWAVE_SECRET_KEY isn't set on the worker.";
+    if (trimmed.startsWith("FLWPUBK")) return "FLUTTERWAVE_SECRET_KEY holds the public key. Use the secret key instead, which starts with FLWSECK.";
+    if (!trimmed.startsWith("FLWSECK")) {
+      return "FLUTTERWAVE_SECRET_KEY doesn't look like a Flutterwave v3 secret key, which starts with FLWSECK- (or FLWSECK_TEST- in test mode). The v4 client ID and client secret don't work here.";
+    }
+
+    return null;
+  }
+
+  /** Whether the key is for Flutterwave's test mode. */
+  static isTestKey(key: string): boolean {
+    return key.trim().startsWith("FLWSECK_TEST");
+  }
 
   paymentPlan(id: number): Promise<PaymentPlan> {
     return this.call("GET", `/payment-plans/${id}`);
@@ -95,10 +124,15 @@ export class FlutterwaveApi {
   private async call<T>(method: string, path: string, body?: unknown): Promise<T> {
     const response = await fetch(`${FlutterwaveApi.host}${path}`, {
       method,
-      headers: { Authorization: `Bearer ${this.config.secretKey}`, ...(body ? { "Content-Type": "application/json" } : {}) },
+      headers: { Authorization: `Bearer ${this.config.secretKey.trim()}`, ...(body ? { "Content-Type": "application/json" } : {}) },
       body: body ? JSON.stringify(body) : undefined,
     });
-    if (!response.ok) throw new Error(`Flutterwave answered ${response.status} for ${method} ${path.split("?")[0]}`);
+
+    if (!response.ok) {
+      const { message } = (await response.json().catch(() => ({}))) as { message?: string };
+
+      throw new FlutterwaveError(response.status, message ?? "", `${method} ${path.split("?")[0]}`);
+    }
 
     return ((await response.json()) as { data: T }).data;
   }

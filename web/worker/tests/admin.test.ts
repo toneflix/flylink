@@ -259,6 +259,24 @@ describe("flutterwave plans", () => {
     expect((await obi.run("flutterwave:plans")).listing!.total).toBe(0);
   });
 
+  it("says what is wrong with the secret key", async () => {
+    const obi = await firstOperator();
+    vi.spyOn(globalThis, "fetch").mockImplementation(async () => Response.json({ status: "error", message: "Invalid authorization key" }, { status: 401 }));
+
+    env.FLUTTERWAVE_SECRET_KEY = "FLWPUBK_TEST-abc";
+    const publicKey = await obi.run("flutterwave:plans:create", { currency: "NGN" }, { monthly: "750" });
+
+    env.FLUTTERWAVE_SECRET_KEY = "FLWSECK_TEST-abc-X\n";
+    const refused = await obi.run("flutterwave:plans:create", { currency: "NGN" }, { monthly: "750", annual: "7500" });
+
+    expect(publicKey.exit).toBe(1);
+    expect(JSON.stringify(publicKey)).toContain("holds the public key");
+    expect(refused.exit).toBe(1);
+    expect(JSON.stringify(refused)).toContain('turned down FLUTTERWAVE_SECRET_KEY (\\"Invalid authorization key\\")');
+    expect(JSON.stringify(refused)).toContain("It's a test key");
+    expect((await obi.run("flutterwave:plans")).listing!.total).toBe(0);
+  });
+
   it("refuses a price that isn't one", async () => {
     const obi = await firstOperator();
     env.FLUTTERWAVE_SECRET_KEY = "FLWSECK_TEST";

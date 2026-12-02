@@ -40,7 +40,7 @@ Flutterwave sells the same plans in local currencies, without trials. It sits be
 
 Setup, in Flutterwave's dashboard (test mode first, then live):
 
-1. **API key.** Under Settings > API keys, put the secret key in `npx wrangler secret put FLUTTERWAVE_SECRET_KEY`.
+1. **API key.** Under Settings > API Keys, copy the v3 secret key, which starts with `FLWSECK_TEST-` in test mode and `FLWSECK-` when live, and put it in `npx wrangler secret put FLUTTERWAVE_SECRET_KEY`. It must be for the same account and mode as the relay's webhook hash. The v4 client ID and client secret don't work here. Leave IP whitelisting off, since the site calls Flutterwave from Cloudflare's addresses.
 2. **Prices.** Make the plans for each currency you sell in, such as NGN, GHS, KES and ZAR, plus USD for the other listed countries: `flyylink-cli flutterwave:plans:create NGN --monthly=3000 --annual=30000 --lifetime=90000`.
 3. **Webhooks.** Toneflix's Flutterwave account sends its webhooks to the [payment relay](https://github.com/toneflix/payment-relay), which forwards FlyyLink's to the site. Put the relay's Flutterwave secret hash in `npx wrangler secret put FLUTTERWAVE_WEBHOOK_HASH`. Register FlyyLink on the relay with `relay-cli apps:add flyylink --prefix=flyylink_ --endpoint=flutterwave:payment=https://flyylink.toneflix.net/api/flutterwave/webhook`, and put the relay secret it prints in `npx wrangler secret put RELAY_SECRET`.
 

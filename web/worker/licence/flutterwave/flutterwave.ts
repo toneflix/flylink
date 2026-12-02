@@ -3,7 +3,7 @@ import type { Router } from "../../router";
 import { hmac, sameText } from "../crypto";
 import { SignInCodes } from "../codes";
 import { Plans } from "../plans";
-import type { FlutterwaveApi, FlutterwaveConfig } from "./api";
+import { FlutterwaveApi, type FlutterwaveConfig } from "./api";
 import type { FlutterwaveCatalogue, FlutterwaveOffer } from "./catalogue";
 import type { FlutterwaveLicences } from "./licences";
 import type { FlutterwaveOrders } from "./orders";
@@ -38,7 +38,7 @@ export class Flutterwave {
 
   /** What the visitor's country can buy through Flutterwave, or null when it can't. */
   offer(request: Request): Promise<FlutterwaveOffer | null> {
-    if (!this.config.secretKey) return Promise.resolve(null);
+    if (!this.ready()) return Promise.resolve(null);
 
     return this.catalogue.offer(Flutterwave.country(request), now());
   }
@@ -47,7 +47,7 @@ export class Flutterwave {
     const body = await readJson<{ plan?: unknown; email?: unknown }>(request);
     const plan = requireString(body.plan, "plan", 16);
     const email = SignInCodes.normalise(requireString(body.email, "email"));
-    const price = Plans.isPlan(plan) && this.config.secretKey ? await this.catalogue.price(Flutterwave.country(request), plan, now()) : null;
+    const price = Plans.isPlan(plan) && this.ready() ? await this.catalogue.price(Flutterwave.country(request), plan, now()) : null;
     if (!Plans.isPlan(plan) || !price) throw new HttpError(404, "not_on_sale");
 
     const txRef = await this.orders.add({ email, plan, plan_id: price.id, amount: price.amount, currency: price.currency }, now());
@@ -115,6 +115,11 @@ export class Flutterwave {
     } catch {
       throw new HttpError(400, "bad_request");
     }
+  }
+
+  /** Whether the secret key looks usable, so a wrong one never reaches visitors' checkouts. */
+  ready(): boolean {
+    return FlutterwaveApi.keyProblem(this.config.secretKey) === null;
   }
 
   private static country(request: Request): string | null {

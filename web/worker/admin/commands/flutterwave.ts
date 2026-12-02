@@ -1,4 +1,4 @@
-import type { FlutterwaveApi } from "../../licence/flutterwave/api";
+import { FlutterwaveApi, FlutterwaveError } from "../../licence/flutterwave/api";
 import type { FlutterwavePlans } from "../../licence/flutterwave/plans";
 import { type Plan, Plans } from "../../licence/plans";
 import { CommandGroup, type CommandContext } from "./group";
@@ -10,7 +10,8 @@ export class FlutterwaveCommands extends CommandGroup {
   constructor(
     private readonly api: FlutterwaveApi,
     private readonly plans: FlutterwavePlans,
-    private readonly configured: boolean,
+    /** The worker's FLUTTERWAVE_SECRET_KEY. */
+    private readonly secretKey: string | undefined,
   ) {
     super();
   }
@@ -46,8 +47,9 @@ export class FlutterwaveCommands extends CommandGroup {
     const currency = FlutterwaveCommands.currency(input.argument("currency"));
     const prices = Plans.all.map((plan) => [plan, input.text(plan).trim()] as const).filter(([, price]) => price !== "");
     const wrong = prices.find(([, price]) => !/^\d+(\.\d{1,2})?$/.test(price) || Number(price) <= 0);
+    const keyProblem = FlutterwaveApi.keyProblem(this.secretKey);
 
-    if (!this.configured) return void reply.error("Set FLUTTERWAVE_SECRET_KEY on the worker first.");
+    if (keyProblem) return void reply.error(keyProblem);
     if (!currency) return void reply.error("The currency must be a three-letter code, such as NGN.");
     if (prices.length === 0) return void reply.error("Give at least one price with --monthly, --annual or --lifetime.");
     if (wrong) return void reply.error(`--${wrong[0]} must be a price above zero, such as 3000 or 4.99.`);
@@ -67,6 +69,8 @@ export class FlutterwaveCommands extends CommandGroup {
         await this.plans.save(currency, plan, created.id, amount, now);
         reply.success(`${names[plan]} in ${currency} now sells at ${amount} (Flutterwave plan ${created.id}).`);
       } catch (error) {
+        if (error instanceof FlutterwaveError && error.status === 401) return void reply.error(this.keyRefused(error));
+
         reply.error(`Flutterwave didn't make the ${plan} plan in ${currency}, so its old price stays: ${error instanceof Error ? error.message : error}.`);
       }
     }
@@ -83,6 +87,17 @@ export class FlutterwaveCommands extends CommandGroup {
     if (removed === 0) return void reply.error(`Nothing in ${currency} was on sale through Flutterwave.`);
 
     reply.success(`Stopped selling ${removed === 1 && plan ? plan : `${removed} plan${removed === 1 ? "" : "s"}`} in ${currency}. People already subscribed keep renewing.`);
+  }
+
+  private keyRefused(error: FlutterwaveError): string {
+    const mode = FlutterwaveApi.isTestKey(this.secretKey ?? "") ? "test" : "live";
+
+    return (
+      `Flutterwave turned down FLUTTERWAVE_SECRET_KEY${error.reason ? ` ("${error.reason}")` : ""}, so it stopped there. ` +
+      `It's a ${mode} key. Copy the secret key again from Settings > API Keys while your dashboard is in ${mode} mode, ` +
+      "and check it's for the same Flutterwave account. Then set it with npx wrangler secret put FLUTTERWAVE_SECRET_KEY. " +
+      "If IP whitelisting is on under Settings, turn it off, since the site runs on Cloudflare's addresses."
+    );
   }
 
   private static currency(value: string): string | null {
