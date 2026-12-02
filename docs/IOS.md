@@ -27,17 +27,33 @@
 
 Android and computers find each other by broadcasting their identity over UDP. iOS only lets an app send or hear broadcasts with Apple's multicast entitlement (`com.apple.developer.networking.multicast`), which Apple grants on request. Until then, `UnicastAnnouncer` sends the same identity datagram straight to every address on the iPhone's local networks (Wi-Fi, and the hotspot it shares), up to 1024 addresses, every 15 seconds and on pull to refresh. Computers hear it on port 1716 as if it were a broadcast and connect back, as they always do. Paired computers are also announced to every 5 seconds and called directly at the address they were last seen (`KnownDevices`).
 
-Once Apple grants the entitlement, ask for it at <https://developer.apple.com/contact/request/networking-multicast>, then put this in `ios/Config/Local.xcconfig`:
-
-```
-FLYYLINK_ENTITLEMENTS = FlyyLink/FlyyLink-Multicast.entitlements
-```
-
-and enable "Multicast Networking" on the App ID. Broadcasts then work too and the sweep keeps running alongside them.
+Broadcasts work too once Apple grants the entitlement (see below), and the sweep keeps running alongside them.
 
 TVs are found the same way. Without the entitlement, `PhoneTvFinder` sends the SSDP search straight to each local address and finds Cast TVs through Bonjour (`NWBrowser`), which needs no entitlement. With it, the usual multicast searches in `TvFinder` run as well.
 
 iOS asks for Local Network access the first time FlyyLink looks. If it is turned off, the home screen shows a card that opens Settings.
+
+### Asking Apple for the multicast entitlement
+
+The account holder of the Apple Developer account sends the request:
+
+1. Sign in at <https://developer.apple.com/contact/request/networking-multicast>.
+2. Name the app (FlyyLink, `com.toneflix.flyylink`) and say why it needs multicast, for example:
+
+   > FlyyLink connects an iPhone to the user's own Mac, Windows PC and TV on the same Wi-Fi network. It finds them with the UDP broadcast discovery that our desktop and Android apps already use (port 1716), finds media-player TVs with SSDP (239.255.255.250:1900), and finds Google Cast TVs with mDNS. It only sends to and listens on the local network, and only while the app is open.
+
+3. Apple answers by email, usually within a few days to a couple of weeks.
+
+Once it is granted:
+
+- In Certificates, Identifiers & Profiles, open the App ID `com.toneflix.flyylink` and turn on "Multicast Networking".
+- For local builds, add this to `ios/Config/Local.xcconfig`:
+
+  ```
+  FLYYLINK_ENTITLEMENTS = FlyyLink/FlyyLink-Multicast.entitlements
+  ```
+
+- Release builds write their own `Local.xcconfig` in `.github/workflows/release.yml`, so add the same line there for TestFlight.
 
 ## Foreground only
 
