@@ -1,7 +1,7 @@
 export interface SettingDefinition {
   key: string;
   label: string;
-  type: "number" | "emails";
+  type: "number" | "emails" | "countries";
   min?: number;
   max?: number;
 }
@@ -11,6 +11,7 @@ export const SettingDefinitions = [
   { key: "max_computers", label: "Computers one licence covers", type: "number", min: 1, max: 100 },
   { key: "removals_per_month", label: "Computers an account can remove in 30 days", type: "number", min: 0, max: 100 },
   { key: "review_emails", label: "Reviewer emails that sign in with REVIEW_CODE, comma separated", type: "emails" },
+  { key: "flutterwave_countries", label: "Countries that can pay with Flutterwave, as comma separated two-letter codes", type: "countries" },
 ] as const satisfies readonly SettingDefinition[];
 
 export type SettingKey = (typeof SettingDefinitions)[number]["key"];
@@ -32,6 +33,18 @@ export function cleanSetting(setting: SettingDefinition, value: string): { value
     }
 
     return { value: String(number) };
+  }
+
+  if (setting.type === "countries") {
+    const countries = value
+      .split(",")
+      .map((country) => country.trim().toUpperCase())
+      .filter(Boolean);
+    const wrong = countries.find((country) => !/^[A-Z]{2}$/.test(country));
+
+    if (wrong) return { problem: `${wrong} is not a two-letter country code, such as NG.` };
+
+    return { value: [...new Set(countries)].join(",") };
   }
 
   const emails = value

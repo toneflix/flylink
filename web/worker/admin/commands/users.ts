@@ -1,15 +1,18 @@
 import { SignInCodes } from "../../licence/codes";
 import type { Licensing } from "../../licence/licensing";
-import type { PaddleApi } from "../../licence/paddle";
 import type { Account, LicenceStore } from "../../licence/store";
+import type { SubscriptionCanceller } from "../../licence/billing";
 import { CommandGroup, type CommandContext } from "./group";
+
+const providerNames: Record<string, string> = { paddle: "Paddle", flutterwave: "Flutterwave" };
 
 /** Accounts and their computers. */
 export class UserCommands extends CommandGroup {
   constructor(
     private readonly store: LicenceStore,
     private readonly licensing: Licensing,
-    private readonly paddle: PaddleApi,
+    /** Each payment provider's canceller, by the provider name licences store. */
+    private readonly billing: Record<string, SubscriptionCanceller>,
   ) {
     super();
   }
@@ -118,12 +121,15 @@ export class UserCommands extends CommandGroup {
     const account = await this.account(input.argument("email"), reply);
     if (!account) return;
 
-    const subscriptions = (await this.store.licences(account.id)).filter((licence) => licence.provider === "paddle" && licence.plan !== "lifetime");
-    for (const { order_id: subscription } of subscriptions) {
+    const subscriptions = (await this.store.licences(account.id)).filter(
+      (licence) => this.billing[licence.provider] && licence.plan !== "lifetime" && (licence.provider === "paddle" || (licence.status === "active" && licence.renews === 1)),
+    );
+    for (const { provider, order_id: subscription } of subscriptions) {
       try {
-        await this.paddle.cancel(subscription);
+        await this.billing[provider].cancel(subscription);
       } catch {
-        reply.error(`Paddle wouldn't cancel ${subscription}, so ${account.email} wasn't deleted. Try again, or cancel it in Paddle first.`);
+        const name = providerNames[provider] ?? provider;
+        reply.error(`${name} wouldn't cancel ${subscription}, so ${account.email} wasn't deleted. Try again, or cancel it in ${name} first.`);
 
         return;
       }
@@ -131,7 +137,7 @@ export class UserCommands extends CommandGroup {
 
     await this.store.deleteAccount(account, now);
 
-    const cancelled = subscriptions.length === 0 ? "" : ` Their Paddle subscription${subscriptions.length === 1 ? " was" : "s were"} cancelled.`;
+    const cancelled = subscriptions.length === 0 ? "" : ` Their subscription${subscriptions.length === 1 ? " was" : "s were"} cancelled.`;
     reply.success(`Deleted ${account.email} with their licences, computers and sessions.${cancelled}`);
   }
 

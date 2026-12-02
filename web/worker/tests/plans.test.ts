@@ -109,7 +109,7 @@ describe("checkout", () => {
   it("offers the plans that have a price", async () => {
     delete env.PADDLE_PRICE_ANNUAL;
 
-    expect(await (await call("/api/checkout")).json()).toEqual({ clientToken: "live_token", sandbox: false, prices: { monthly: "pri_month", lifetime: "pri_life" }, limit: 5 });
+    expect(await (await call("/api/checkout")).json()).toEqual({ clientToken: "live_token", sandbox: false, prices: { monthly: "pri_month", lifetime: "pri_life" }, limit: 5, flutterwave: null });
   });
 
   it("shows how many computers a licence covers right now", async () => {

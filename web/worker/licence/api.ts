@@ -2,6 +2,7 @@ import { HttpError, readJson, requireString } from "../http";
 import type { Router } from "../router";
 import { SignInCodes } from "./codes";
 import { Licensing, type Machine } from "./licensing";
+import type { Flutterwave } from "./flutterwave/flutterwave";
 import type { PaddleWebhook } from "./paddle";
 import type { Plan, Plans } from "./plans";
 import type { ReviewAccess } from "./review";
@@ -24,6 +25,7 @@ export class LicenceApi {
     private readonly codes: SignInCodes,
     private readonly sessions: Sessions,
     private readonly paddle: PaddleWebhook,
+    private readonly flutterwave: Flutterwave,
     private readonly plans: Plans,
     private readonly checkout: CheckoutConfig,
     private readonly review: ReviewAccess,
@@ -31,7 +33,7 @@ export class LicenceApi {
 
   register(router: Router): void {
     router
-      .get("/api/checkout", () => this.checkoutConfig())
+      .get("/api/checkout", (request) => this.checkoutConfig(request))
       .post("/api/paddle/webhook", (request) => this.paddle.handle(request, now()))
       .post("/api/code", (request) => this.sendCode(request))
       .post("/api/activate", (request) => this.activate(request))
@@ -41,14 +43,15 @@ export class LicenceApi {
       .post("/api/session/end", (request) => this.signOut(request))
       .get("/api/account", (request) => this.account(request))
       .post("/api/account/computers/:machine/remove", (request, { machine }) => this.remove(request, machine))
-      .post("/api/account/billing", (request) => this.billing(request));
+      .post("/api/account/billing", (request) => this.billing(request))
+      .post("/api/account/cancel", (request) => this.cancel(request));
   }
 
-  private async checkoutConfig(): Promise<Response> {
+  private async checkoutConfig(request: Request): Promise<Response> {
     const prices: Partial<Record<Plan, string>> = this.plans.onSale();
     if (!this.checkout.clientToken || Object.keys(prices).length === 0) throw new HttpError(503, "not_open");
 
-    return Response.json({ ...this.checkout, prices, limit: await this.licensing.limit() });
+    return Response.json({ ...this.checkout, prices, limit: await this.licensing.limit(), flutterwave: await this.flutterwave.offer(request) });
   }
 
   private async sendCode(request: Request): Promise<Response> {
@@ -118,6 +121,17 @@ export class LicenceApi {
     if (!licence?.customer_id || licence.plan === "lifetime" || licence.provider !== "paddle") throw new HttpError(404, "no_subscription");
 
     return Response.json({ url: await this.paddle.portal(licence) });
+  }
+
+  /** Cancels a Flutterwave subscription, which has no customer portal of its own. */
+  private async cancel(request: Request): Promise<Response> {
+    const account = await this.sessions.account(request, now());
+    const subscription = await this.store.renewingSubscription(account.id, "flutterwave");
+    if (!subscription) throw new HttpError(404, "no_subscription");
+
+    await this.flutterwave.licences.cancel(subscription.order_id);
+
+    return new Response(null, { status: 204 });
   }
 
   /** Checks the emailed code, or a reviewer's fixed one; an email that never bought anything still gets an account. */

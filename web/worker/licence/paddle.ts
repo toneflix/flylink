@@ -207,6 +207,7 @@ export class PaddleWebhook {
 
     await this.store.saveSubscription(
       {
+        provider,
         accountId,
         orderId: id,
         customerId,

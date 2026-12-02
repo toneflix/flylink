@@ -1,6 +1,6 @@
 "use client";
 
-import { CreditCard, Laptop, LogOut, Monitor } from "lucide-react";
+import { CircleX, CreditCard, Laptop, LogOut, Monitor } from "lucide-react";
 import { type FormEvent, useCallback, useEffect, useState } from "react";
 import { type AccountInfo, LicenceClient, LicenceError, type LicenceInfo } from "./api";
 import { AccountSkeleton, Spinner } from "./Loaders";
@@ -21,6 +21,8 @@ function planLine(licence: LicenceInfo | null): string {
   const name = licence.plan === "monthly" ? "Monthly plan" : "Annual plan";
   if (licence.trial) return `${name}, free trial until ${date(licence.endsAt)}`;
 
+  if (licence.renews && licence.endsAt * 1000 < Date.now()) return `${name}, renewing now`;
+
   return `${name}, ${licence.renews ? "renews" : "ends"} ${date(licence.endsAt)}`;
 }
 
@@ -29,6 +31,7 @@ export function AccountPanel() {
   const [error, setError] = useState<string>();
   /** What the person is waiting on, such as "send" or a computer's id, so that button shows a spinner. */
   const [pending, setPending] = useState<string | null>(null);
+  const [cancelling, setCancelling] = useState(false);
   const busy = pending !== null;
 
   const load = useCallback(async () => {
@@ -136,6 +139,36 @@ export function AccountPanel() {
           {pending === "billing" ? <Spinner size={16} /> : <CreditCard size={16} />}
           Manage plan
         </button>
+      )}
+
+      {info.licence?.cancellable && !cancelling && (
+        <button className="button button-ghost" disabled={busy} onClick={() => setCancelling(true)}>
+          <CircleX size={16} />
+          Cancel plan
+        </button>
+      )}
+
+      {info.licence?.cancellable && cancelling && (
+        <div className="cancel-confirm">
+          <p className="price-note">
+            {info.licence.endsAt
+              ? `Your plan will stop renewing, and your computers keep working until ${date(info.licence.endsAt)}.`
+              : "Your plan will stop renewing."}
+          </p>
+          <div className="cancel-actions">
+            <button className="button button-ghost" disabled={busy} onClick={() => setCancelling(false)}>
+              Keep my plan
+            </button>
+            <button
+              className="button button-primary"
+              disabled={busy}
+              onClick={() => run("cancel", async () => { await client.cancel(); setCancelling(false); await load(); })}
+            >
+              {pending === "cancel" && <Spinner size={16} />}
+              Cancel plan
+            </button>
+          </div>
+        </div>
       )}
 
       {info.licensed && (

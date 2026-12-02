@@ -14,6 +14,8 @@ export interface LicenceInfo {
   trial: boolean;
   renews: boolean;
   manageable: boolean;
+  /** A Flutterwave subscription, which the account page cancels itself. */
+  cancellable: boolean;
 }
 
 export interface AccountInfo {
@@ -25,11 +27,18 @@ export interface AccountInfo {
   removalsLeft: number;
 }
 
+/** The plans the visitor's country can buy through Flutterwave. Amounts are in whole units of the currency. */
+export interface FlutterwaveOffer {
+  country: string;
+  prices: Partial<Record<Plan, { amount: number; currency: string }>>;
+}
+
 export interface CheckoutConfig {
   clientToken: string;
   sandbox: boolean;
   prices: Partial<Record<Plan, string>>;
   limit: number;
+  flutterwave: FlutterwaveOffer | null;
 }
 
 const messages: Record<string, string> = {
@@ -39,6 +48,9 @@ const messages: Record<string, string> = {
   removal_limit: "You've removed as many computers as you can this month. You can remove more next month.",
   signed_out: "You're signed out.",
   no_subscription: "You don't have a plan to manage yet.",
+  not_on_sale: "That plan isn't available where you are right now.",
+  not_paid: "We couldn't confirm your payment. If you were charged, sign in on your computer in a few minutes, or write to support@toneflix.net.",
+  cancel_failed: "We couldn't cancel your plan just now. Please try again in a little while.",
   subscription_gone: "We couldn't find that plan with our payment provider, so it's been taken off your account.",
   paddle_unavailable: "We couldn't reach our payment provider just now. Please try again in a moment.",
 };
@@ -72,6 +84,20 @@ export class LicenceClient {
   /** Paddle's page for cancelling the subscription or changing how to pay. */
   async billing(): Promise<string> {
     return (await this.call<{ url: string }>("POST", "/api/account/billing")).url;
+  }
+
+  /** Starts a Flutterwave checkout and returns its page. */
+  async flutterwaveCheckout(plan: Plan, email: string): Promise<string> {
+    return (await this.call<{ url: string }>("POST", "/api/flutterwave/checkout", { plan, email })).url;
+  }
+
+  /** Confirms the payment Flutterwave sent the buyer back from, and returns the email the licence is under. */
+  async confirmFlutterwave(transactionId: string, txRef: string): Promise<string> {
+    return (await this.call<{ email: string }>("POST", "/api/flutterwave/confirm", { transactionId, txRef })).email;
+  }
+
+  async cancel(): Promise<void> {
+    await this.call("POST", "/api/account/cancel");
   }
 
   private async call<T>(method: string, path: string, body?: unknown): Promise<T> {

@@ -6,6 +6,11 @@ PADDLE_WEBHOOK_SECRET=dev-only
 PADDLE_API_KEY=
 SENDPULSE_API_KEY=
 
+# Flutterwave (optional): test secret key, webhook secret hash and the payment relay's secret
+FLUTTERWAVE_SECRET_KEY=
+FLUTTERWAVE_WEBHOOK_HASH=
+RELAY_SECRET=
+
 # App store reviewer sign-in (optional)
 REVIEW_EMAILS=
 REVIEW_CODE=

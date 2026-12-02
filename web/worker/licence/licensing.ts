@@ -22,6 +22,8 @@ export interface LicenceView {
   renews: boolean;
   /** Whether the account page can send the person to Paddle to cancel or change how they pay. */
   manageable: boolean;
+  /** Whether the account has a renewing Flutterwave subscription, which the account page cancels since it has no portal. */
+  cancellable: boolean;
 }
 
 export interface ComputerView {
@@ -35,7 +37,8 @@ export interface ComputerView {
 /**
  * The rules of a licence: a monthly, annual or lifetime plan covers an account's computers up to a limit,
  * phones and TVs are free, and computers can only be swapped a few times a month. The limits come from `Settings`;
- * these are their defaults. Trials and payment retries are Paddle's, through the subscription's status.
+ * these are their defaults. Trials and payment retries are Paddle's, through the subscription's status; a Flutterwave
+ * subscription runs to its next due date, as `Plans.current` says.
  */
 export class Licensing {
   static readonly maxComputers = 5;
@@ -95,6 +98,7 @@ export class Licensing {
       trial: licence.trial === 1,
       renews: licence.renews === 1,
       manageable: licence.provider === "paddle" && licence.plan !== "lifetime" && licence.customer_id !== null,
+      cancellable: (await this.store.renewingSubscription(account.id, "flutterwave")) !== null,
     };
   }
 

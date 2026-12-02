@@ -797,6 +797,17 @@ h3 {
   box-shadow: 0 4px 14px -6px rgb(60 40 0 / 0.35);
 }
 
+.cancel-confirm {
+  display: grid;
+  gap: 10px;
+}
+
+.cancel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .plan-saving {
   padding: 1px 7px;
   border-radius: 999px;

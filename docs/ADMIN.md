@@ -52,19 +52,34 @@ On a terminal, missing input is asked for and listings let you pick a row and an
 | Notices   | `notify:send <to>`, `notify:continue <id>`, `notify:list`                                 |
 | Operators | `operators:add`, `operators:list`, `operators:revoke`, `audit:list`, `stats`              |
 
-`users:delete` cancels the user's Paddle subscriptions straight away, then deletes them. Their Paddle orders don't come back from a late webhook or a later sign-in, but a new purchase works as usual. If Paddle won't cancel a subscription, the user isn't deleted.
+`users:delete` cancels the user's Paddle and Flutterwave subscriptions straight away, then deletes them. Their orders don't come back from a late webhook or a later sign-in, but a new purchase works as usual. If Paddle or Flutterwave won't cancel a subscription, the user isn't deleted.
 
 ## Settings
 
 Settings are stored in D1 and override the worker's defaults until unset.
 
-| Key                  | Default                    |
-| -------------------- | -------------------------- |
-| `max_computers`      | 5                          |
-| `removals_per_month` | 3                          |
-| `review_emails`      | `REVIEW_EMAILS`            |
+| Key                     | Default                                            |
+| ----------------------- | -------------------------------------------------- |
+| `max_computers`         | 5                                                  |
+| `removals_per_month`    | 3                                                  |
+| `review_emails`         | `REVIEW_EMAILS`                                    |
+| `flutterwave_countries` | `NG,GH,KE,ZA,UG,TZ,RW,ZM,MW,EG,CM,CI,SN`           |
+
+`flutterwave_countries` lists the countries whose visitors can pay with Flutterwave, as two-letter codes. For example, `flyylink-cli settings:set flutterwave_countries NG,GH,KE` offers it in Nigeria, Ghana and Kenya only, and `settings:unset flutterwave_countries` goes back to the defaults. A listed country only sees Flutterwave once it has payment plans (see [LICENCES.md](LICENCES.md#flutterwave)).
 
 Trial length is set on the Paddle prices, not here.
+
+## Flutterwave plans
+
+Flutterwave's dashboard can't make payment plans, so the CLI makes them through Flutterwave's API and saves which ones are on sale.
+
+```sh
+flyylink-cli flutterwave:plans:create NGN --monthly=3000 --annual=30000 --lifetime=90000
+flyylink-cli flutterwave:plans                                   # what each currency sells at
+flyylink-cli flutterwave:plans:remove NGN --plan=lifetime        # stop selling one plan; --force instead of --plan stops them all
+```
+
+Running `create` again for a currency makes new plans at the new prices and sells those from then on. People already subscribed stay on their old plan and price. Removing a plan only takes it off sale; existing subscribers keep renewing. See [LICENCES.md](LICENCES.md#flutterwave).
 
 ## Notices
 
