@@ -135,11 +135,12 @@ internal sealed class NotificationSharePlugin(DeviceRegistry devices) : IPlugin
         }
     }
 
+    /// Phones and computers that show notifications. An iPhone doesn't, and leaves the packet out of its capabilities.
     private static bool Receives(Device device)
     {
-        var type = device.Link.Identity.DeviceType;
+        var identity = device.Link.Identity;
 
-        return type.IsComputer() || type.IsPhone();
+        return (identity.DeviceType.IsComputer() || identity.DeviceType.IsPhone()) && identity.IncomingCapabilities.Contains(PacketType.Notification);
     }
 
     /// Our own toasts already came from another device, so they stay here.

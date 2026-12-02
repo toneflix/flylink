@@ -18,6 +18,7 @@ jobs:
       android: ${{ steps.filter.outputs.android }}
       macos: ${{ steps.filter.outputs.macos }}
       windows: ${{ steps.filter.outputs.windows }}
+      ios: ${{ steps.filter.outputs.ios }}
       browser: ${{ steps.filter.outputs.browser }}
     steps:
       - uses: actions/checkout@v7
@@ -33,6 +34,12 @@ jobs:
               - '.github/workflows/ci.yml'
             windows:
               - 'windows/**'
+              - '.github/workflows/ci.yml'
+            ios:
+              - 'ios/**'
+              - 'macos/Sources/FlyyLinkKit/**'
+              - 'macos/Sources/FlyyLink/FlyyLinkMark.swift'
+              - 'macos/Package.*'
               - '.github/workflows/ci.yml'
             browser:
               - 'browser/**'
@@ -84,6 +91,38 @@ jobs:
       - name: Bundle app
         run: ./scripts/bundle.sh
 
+  # Compiles the iPhone app and its Share extension for the simulator. No tests here: the protocol code it
+  # shares is tested by the macos job, and macOS minutes are the costly ones.
+  ios:
+    needs: changes
+    if: needs.changes.outputs.ios == 'true'
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pick Xcode
+        run: |
+          xcode=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$xcode" ]; then sudo xcode-select -s "$xcode"; fi
+          xcodebuild -version
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - uses: actions/cache@v5
+        with:
+          path: ios/build/SourcePackages
+          key: ios-spm-${{ hashFiles('macos/Package.resolved') }}
+      - name: Build
+        run: |
+          ./scripts/generate.sh
+          xcodebuild build -quiet \
+            -project FlyyLink.xcodeproj -scheme FlyyLink \
+            -destination 'generic/platform=iOS Simulator' \
+            -clonedSourcePackagesDirPath build/SourcePackages \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO
+
   windows:
     needs: changes
     if: needs.changes.outputs.windows == 'true'
@@ -105,11 +144,13 @@ jobs:
         with:
           name: FlyyLink-windows-x64
           path: windows/publish/FlyyLink
+          retention-days: 7
       - name: Upload installer
         uses: actions/upload-artifact@v7
         with:
           name: FlyyLink-windows-setup
           path: windows/publish/FlyyLink-Setup-*.exe
+          retention-days: 7
 
   browser:
     needs: changes
@@ -132,3 +173,4 @@ jobs:
         with:
           name: FlyyLink-browser
           path: browser/dist/*.zip
+          retention-days: 7

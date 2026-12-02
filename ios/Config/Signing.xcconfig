@@ -1,0 +1,6 @@
+// Local.xcconfig (not committed) holds your Apple team:
+//   DEVELOPMENT_TEAM = XXXXXXXXXX
+// and, once Apple grants the multicast entitlement:
+//   FLYYLINK_ENTITLEMENTS = FlyyLink/FlyyLink-Multicast.entitlements
+FLYYLINK_ENTITLEMENTS = FlyyLink/FlyyLink.entitlements
+#include? "Local.xcconfig"

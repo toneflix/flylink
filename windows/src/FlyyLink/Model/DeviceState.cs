@@ -17,7 +17,8 @@ public sealed record DeviceState(
     bool CanFlyyDrop = false,
     FlyyDropSend? Outgoing = null,
     CellSignal? Signal = null,
-    PhoneFeatures? Features = null)
+    PhoneFeatures? Features = null,
+    bool CanRing = true)
 {
     public bool IsPaired => PairState == PairState.Paired;
 

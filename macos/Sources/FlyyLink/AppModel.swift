@@ -23,6 +23,10 @@ struct DeviceState: Identifiable, Equatable {
     var canFlyyDrop = false
     /// What the phone has turned on. Everything, for devices that don't say.
     var features = PhoneFeatures.all
+    /// Plays a sound when asked. An iPhone can't.
+    var canRing = true
+    /// Shows this Mac's notifications. An iPhone can't.
+    var takesNotifications = true
 
     var isComputer: Bool { type.isComputer }
 
@@ -363,7 +367,7 @@ final class AppModel: ObservableObject {
 
     /// Rings the phone and asks where it is, so it can be found by sound or on the map. A computer only plays a sound.
     func ring(_ id: String) {
-        guard let device = connected[id] else { return }
+        guard let device = connected[id], device.link.identity.incomingCapabilities.contains(PacketType.findMyPhone) else { return }
 
         device.send(FindMyPhone.request())
         guard device.link.identity.deviceType.isPhone else { return }
@@ -946,7 +950,9 @@ final class AppModel: ObservableObject {
                     media: mediaPlugin.nowPlaying(for: device.id),
                     location: locations.location(for: device.id),
                     canFlyyDrop: device.link.identity.incomingCapabilities.contains(PacketType.flyyDropRequest),
-                    features: device.features
+                    features: device.features,
+                    canRing: device.link.identity.incomingCapabilities.contains(PacketType.findMyPhone),
+                    takesNotifications: device.link.identity.incomingCapabilities.contains(PacketType.notification)
                 )
             }
             .sorted { $0.name < $1.name }
