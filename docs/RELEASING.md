@@ -51,6 +51,12 @@ One-time setup:
 2. Open FlyyLink in the console and copy its App ID (it starts with `amzn1.devportal.mobileapp.`), shown under Additional information.
 3. In GitHub, add `AMAZON_CLIENT_ID` and `AMAZON_CLIENT_SECRET` as secrets and `AMAZON_APP_ID` as a variable.
 
+## iPhone
+
+The iPhone app goes to App Store Connect, where it shows up in TestFlight, not to the GitHub release. A bare version tag builds it only when `ios/` or `FlyyLinkKit` changed since the previous version tag, so releases without iPhone changes don't spend macOS minutes on it; `ios-1.2.3` always builds it. The build number is the workflow's run number.
+
+It signs automatically with an App Store Connect API key, so there is no certificate to export. Create the key in App Store Connect > Users and Access > Integrations with the App Manager role, create the app record for `com.toneflix.flyylink` once, and set the secrets below. Submitting a TestFlight build for App Store review is done in App Store Connect.
+
 ## Admin CLI
 
 `flyylink-cli` is released on its own, to npm as `@toneflix/flyylink-cli`. Push a tag like `cli-1.2.3` (a pre-release such as `cli-1.3.0-beta.1` goes out under the `next` tag), or run the **Publish flyylink-cli** workflow by hand with a version. `.github/workflows/publish-cli.yml` type-checks and tests the CLI against the worker, sets the version from the tag and publishes. App release tags don't publish it. Install and use are in [ADMIN.md](ADMIN.md).
@@ -72,6 +78,7 @@ Set these under GitHub > Settings > Secrets and variables > Actions. `.github/wo
 | Amazon Appstore | `AMAZON_CLIENT_ID`, `AMAZON_CLIENT_SECRET`                                                                                                                                  | `AMAZON_APP_ID`      |
 | Mac             | `MACOS_CERT_P12` (base64 Developer ID Application `.p12`), `MACOS_CERT_PASSWORD`, `NOTARY_KEY` (`.p8` contents), `NOTARY_KEY_ID`, `NOTARY_ISSUER_ID`                        |                      |
 | Mac and Windows | `SPARKLE_PRIVATE_KEY`                                                                                                                                                       | `SPARKLE_PUBLIC_KEY`, `LICENCE_PUBLIC_KEY` |
+| iPhone          | `ASC_KEY` (App Store Connect API `.p8` contents), `ASC_KEY_ID`, `ASC_ISSUER_ID`                                                                                             | `APPLE_TEAM_ID`      |
 | Website upload  | `CLOUDFLARE_API_TOKEN` (Workers R2 Storage edit), `CLOUDFLARE_ACCOUNT_ID`                                                                                                   |                      |
 | Admin CLI       | `NPM_TOKEN` (npm automation token that can publish under `@toneflix`)                                                                                                       |                      |
 
