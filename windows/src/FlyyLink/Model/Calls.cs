@@ -14,14 +14,17 @@ public sealed record ActiveCall(string DeviceId, string DeviceName, string Numbe
 
     public bool IsMuted { get; init; }
 
-    public string Title => Name ?? Number;
+    /// False for an iPhone over Bluetooth, whose microphone the call stays on.
+    public bool CanMute { get; init; } = true;
+
+    public string Title => Name ?? (Number.Length > 0 ? Number : "Unknown caller");
 
     public bool IsRinging => Phase == CallPhase.Ringing;
 
     /// "Incoming call · Pixel 8", "Calling from Pixel 8…" or the time on the call.
     public string Status(DateTimeOffset now) => Phase switch
     {
-        CallPhase.Ringing => Name is null ? $"Incoming call · {DeviceName}" : $"{Number} · {DeviceName}",
+        CallPhase.Ringing => Name is null || Number.Length == 0 ? $"Incoming call · {DeviceName}" : $"{Number} · {DeviceName}",
         CallPhase.Dialing => $"Calling from {DeviceName}…",
         _ => $"{Duration(now - (Since ?? now))} · On {DeviceName}",
     };

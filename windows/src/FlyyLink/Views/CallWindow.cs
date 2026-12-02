@@ -120,7 +120,7 @@ public sealed class CallWindow : Window
             return;
         }
 
-        buttons.Children.Add(Round(call.IsMuted ? Lucide.MicOff : Lucide.Mic, null, call.IsMuted ? "Unmute" : "Mute", model.ToggleMute, call.IsMuted));
+        if (call.CanMute) buttons.Children.Add(Round(call.IsMuted ? Lucide.MicOff : Lucide.Mic, null, call.IsMuted ? "Unmute" : "Mute", model.ToggleMute, call.IsMuted));
         buttons.Children.Add(Round(Lucide.PhoneOff, "#E5484D", "Hang up", model.HangUp));
     }
 
