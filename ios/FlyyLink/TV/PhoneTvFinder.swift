@@ -38,7 +38,7 @@ private enum UnicastSsdp {
 
     /// Sends a search to every neighbour and gathers the description location of each reply. Blocks.
     private static func collectLocations(timeout: TimeInterval) -> [String] {
-        let hosts = LocalSubnet.neighbours()
+        let hosts = UnicastAnnouncer.localHosts()
         guard !hosts.isEmpty else { return [] }
 
         let fd = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP)
@@ -50,12 +50,18 @@ private enum UnicastSsdp {
             var address = sockaddr_in()
             address.sin_family = sa_family_t(AF_INET)
             address.sin_port = Ssdp.port.bigEndian
-            address.sin_addr = host
+            guard inet_pton(AF_INET, host, &address.sin_addr) == 1 else { continue }
 
-            _ = withUnsafePointer(to: &address) { pointer in
-                pointer.withMemoryRebound(to: sockaddr.self, capacity: 1) {
-                    sendto(fd, message, message.count, 0, $0, socklen_t(MemoryLayout<sockaddr_in>.size))
+            // A full send buffer drops the search, so wait a moment and try once more.
+            for _ in 0..<2 {
+                let sent = withUnsafePointer(to: &address) { pointer in
+                    pointer.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                        sendto(fd, message, message.count, 0, $0, socklen_t(MemoryLayout<sockaddr_in>.size))
+                    }
                 }
+                guard sent < 0, errno == ENOBUFS else { break }
+
+                usleep(2000)
             }
         }
 
@@ -88,41 +94,6 @@ private enum UnicastSsdp {
         guard let (data, _) = try? await URLSession.shared.data(for: request) else { return nil }
 
         return TvRenderer.parse(String(decoding: data, as: UTF8.self), location: location)
-    }
-}
-
-/// The other addresses on the Wi-Fi network, at most the 254 around this phone.
-private enum LocalSubnet {
-    static func neighbours() -> [in_addr] {
-        guard let (own, mask) = wifiAddress() else { return [] }
-
-        let wide = max(mask, 0xFFFF_FF00)
-        let network = own & wide
-        let broadcast = network | ~wide
-        guard broadcast > network &+ 1 else { return [] }
-
-        return (network + 1..<broadcast).filter { $0 != own }.map { in_addr(s_addr: $0.bigEndian) }
-    }
-
-    /// This phone's IPv4 address and netmask on Wi-Fi, in host byte order.
-    private static func wifiAddress() -> (UInt32, UInt32)? {
-        var list: UnsafeMutablePointer<ifaddrs>?
-        guard getifaddrs(&list) == 0, let first = list else { return nil }
-        defer { freeifaddrs(list) }
-
-        for pointer in sequence(first: first, next: { $0.pointee.ifa_next }) {
-            let entry = pointer.pointee
-            guard String(cString: entry.ifa_name) == "en0",
-                  let address = entry.ifa_addr, address.pointee.sa_family == sa_family_t(AF_INET),
-                  let netmask = entry.ifa_netmask
-            else { continue }
-
-            let own = address.withMemoryRebound(to: sockaddr_in.self, capacity: 1) { UInt32(bigEndian: $0.pointee.sin_addr.s_addr) }
-            let mask = netmask.withMemoryRebound(to: sockaddr_in.self, capacity: 1) { UInt32(bigEndian: $0.pointee.sin_addr.s_addr) }
-            return (own, mask)
-        }
-
-        return nil
     }
 }
 

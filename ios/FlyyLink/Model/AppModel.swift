@@ -59,6 +59,11 @@ final class AppModel: ObservableObject {
     let share: SharePlugin
     let flyyDropPlugin: FlyyDropPlugin
     let battery: BatteryPlugin
+    let remote: ComputerRemotePlugin
+    let remoteMedia: RemoteMediaPlugin
+    let clipboard: ClipboardPlugin
+    let photos: PhotoLibraryPlugin
+    let playOnTv: PlayOnTvModel
     let pcLink = PcBluetoothLink()
 
     private let registry: DeviceRegistry
@@ -74,12 +79,22 @@ final class AppModel: ObservableObject {
         let share = SharePlugin()
         let flyyDrop = FlyyDropPlugin(share: share, devices: registry)
         let battery = BatteryPlugin(devices: registry)
-        let plugins = PluginSet(Self.makePlugins(share: share, flyyDrop: flyyDrop, battery: battery))
+        let remote = ComputerRemotePlugin()
+        let remoteMedia = RemoteMediaPlugin()
+        let clipboard = ClipboardPlugin(devices: registry)
+        let photos = PhotoLibraryPlugin()
+        // What every feature accepts, sends and provides is what this iPhone announces.
+        let plugins = PluginSet([share, flyyDrop, battery, remote, remoteMedia, clipboard, photos])
 
         self.registry = registry
         self.share = share
         self.flyyDropPlugin = flyyDrop
         self.battery = battery
+        self.remote = remote
+        self.remoteMedia = remoteMedia
+        self.clipboard = clipboard
+        self.photos = photos
+        playOnTv = PlayOnTvModel(finder: { await PhoneTvFinder.search() }, searchesNow: false)
         deviceName = LocalDevice.shared.name
         engine = LinkEngine(devices: registry, plugins: plugins, guests: flyyDrop.drop)
         local.advertised = plugins.advertised
@@ -89,11 +104,6 @@ final class AppModel: ObservableObject {
         share.restore()
         battery.start()
         pcLink.resume()
-    }
-
-    /// Every feature of the app. What they accept, send and provide is what this iPhone announces.
-    private static func makePlugins(share: SharePlugin, flyyDrop: FlyyDropPlugin, battery: BatteryPlugin) -> [PhonePlugin] {
-        [share, flyyDrop, battery]
     }
 
     // MARK: Devices
@@ -285,6 +295,7 @@ final class AppModel: ObservableObject {
         endBackgroundTask()
         running = true
         engine.start()
+        playOnTv.startSearching()
     }
 
     /// The app left the front. iOS soon freezes it, so finish moving files first, then close every link.
@@ -320,6 +331,8 @@ final class AppModel: ObservableObject {
     private func stopLinks() {
         running = false
         engine.stop()
+        playOnTv.stopSearching()
+        playOnTv.stop()
         endBackgroundTask()
     }
 

@@ -24,18 +24,28 @@ final class PhotoLibraryPlugin: PhonePlugin {
         [.authorized, .limited].contains(PHPhotoLibrary.authorizationStatus(for: .readWrite))
     }
 
-    static func requestAccess() async -> Bool {
-        [.authorized, .limited].contains(await PHPhotoLibrary.requestAuthorization(for: .readWrite))
+    /// Requests are answered in order on `worker`, which first asks for access the first time a computer looks.
+    func onPacket(_ packet: NetworkPacket, from device: Device) {
+        worker.async {
+            guard self.waitForAccess() else { return }
+
+            if let request = Photos.request(packet) {
+                device.send(self.page(request))
+            } else if let download = Photos.download(packet) {
+                self.send(download, to: device)
+            }
+        }
     }
 
-    func onPacket(_ packet: NetworkPacket, from device: Device) {
-        guard Self.hasAccess else { return }
+    /// Shows the system prompt if the user hasn't answered yet, and waits for the answer. Blocks.
+    private func waitForAccess() -> Bool {
+        guard PHPhotoLibrary.authorizationStatus(for: .readWrite) == .notDetermined else { return Self.hasAccess }
 
-        if let request = Photos.request(packet) {
-            worker.async { device.send(self.page(request)) }
-        } else if let download = Photos.download(packet) {
-            worker.async { self.send(download, to: device) }
-        }
+        let answered = DispatchSemaphore(value: 0)
+        PHPhotoLibrary.requestAuthorization(for: .readWrite) { _ in answered.signal() }
+        answered.wait()
+
+        return Self.hasAccess
     }
 
     /// One page of photos taken before `request.before`, with small thumbnails.

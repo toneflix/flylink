@@ -11,19 +11,15 @@ final class ClipboardPlugin: PhonePlugin {
     let outgoing: Set<String> = [PacketType.clipboard, PacketType.clipboardConnect, PacketType.clipboardFile]
     let features: Set<PhoneFeature> = [.clipboard]
 
-    /// Paired computers seen so far, by id. Guarded by `lock`.
-    private var devices: [String: WeakDevice] = [:]
-    private let lock = NSLock()
+    private let devices: DeviceRegistry
     private let files = FileManager.default
     private let transfers = DispatchQueue(label: "clipboard.transfers", qos: .userInitiated)
 
     /// The clipboard's change count right after a computer filled it, so that copy isn't offered back.
     private(set) var receivedChange: Int?
 
-    func onPaired(_ device: Device) {
-        guard Self.accepts(device) else { return }
-
-        lock.withLock { devices[device.id] = WeakDevice(device) }
+    init(devices: DeviceRegistry) {
+        self.devices = devices
     }
 
     func onPacket(_ packet: NetworkPacket, from device: Device) {
@@ -42,7 +38,7 @@ final class ClipboardPlugin: PhonePlugin {
 
     /// Paired computers that take clipboard text right now.
     var computers: [Device] {
-        lock.withLock { devices.values.compactMap(\.device) }.filter { $0.isPaired && Self.accepts($0) }
+        devices.all.filter { $0.isPaired && Self.accepts($0) }
     }
 
     /// Sends what the user pasted and returns how many computers it went to.
@@ -180,15 +176,6 @@ private struct CopiedFile {
         url = target
         mimeType = type.preferredMIMEType ?? "application/octet-stream"
         self.size = size
-    }
-}
-
-/// Holds a device without keeping it alive after it disconnects.
-private struct WeakDevice {
-    weak var device: Device?
-
-    init(_ device: Device) {
-        self.device = device
     }
 }
 
