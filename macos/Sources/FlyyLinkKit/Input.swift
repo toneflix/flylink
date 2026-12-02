@@ -78,6 +78,7 @@ public enum RemoteInput: Equatable, Sendable {
     public static let macOS = "macos"
     public static let windows = "windows"
     public static let android = "android"
+    public static let iOS = "ios"
 
     /// Larger moves or scrolls than this in one packet are treated as nonsense.
     private static let maxStep = 10_000.0
