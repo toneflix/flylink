@@ -11,7 +11,8 @@ It needs Pillow and Node with Playwright. It writes:
 - `flyylink-mark.svg`: the mark alone in a square, for docs and the web.
 - `app-icon.svg` and `macos/Bundle/AppIcon.icns`: the Mac app icon (also used by the Share extension).
 - `play-store-icon.png`: the 512px Play Store icon.
-- `macos/Sources/FlyyLink/FlyyLinkMark.swift`: the mark as a SwiftUI shape, used in the menu bar, the panel header and the Share sheet.
+- `ios/FlyyLink/Assets.xcassets/AppIcon.appiconset/AppIcon.png`: the 1024px iPhone app icon (iOS rounds the corners).
+- `macos/Sources/FlyyLink/FlyyLinkMark.swift`: the mark as a SwiftUI shape, used in the menu bar, the panel header and the Share sheet, and in the iPhone app.
 - `windows/src/FlyyLink/Assets/FlyyLink.ico`, `FlyyLink.png` and `Tray.ico`: the Windows app, notification and tray icons.
 - `windows/src/FlyyLink/Icons/FlyyLinkMark.cs`: the mark as XAML path data, used in the Windows panel header.
 - `android/app/src/main/res/drawable/ic_launcher_*.xml`: the adaptive launcher icon layers, including the themed (monochrome) one.

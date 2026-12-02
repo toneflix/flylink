@@ -1,0 +1,6 @@
+FlyyLink.xcodeproj/
+Config/Local.xcconfig
+build/
+DerivedData/
+FlyyLink/Info.plist
+Share/Info.plist
