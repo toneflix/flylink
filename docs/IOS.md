@@ -12,8 +12,16 @@
 - Stays connected to several computers at once, with a switcher on the home screen.
 - The Share extension sends from any app's share sheet.
 - Links to a Windows PC over Bluetooth so the PC shows the iPhone's notifications.
+- Works a computer as its touchpad (also full screen), keyboard, slide clicker and volume remote, over `flyylink.input` like Android.
+- Is a remote for TVs running FlyyLink (`flyylink.remote`), and plays photos, videos and music on DLNA and Google Cast TVs (Play on TV).
+- Sends its clipboard to computers with the system Paste button, and puts what computers copy on its clipboard.
+- Lets computers browse and download its photos and videos (PhotoKit). Photos to view go as JPEG, downloads as the original.
 
-The remote, TV, clipboard and photo features are built on top of this (see their own sections as they land).
+## What iOS doesn't allow
+
+- Reading the clipboard in the background, so sending it is always a tap. The Paste button reads it without the "Allow Paste" prompt.
+- The hardware volume buttons, which the Android remote uses for volume and slides.
+- Serving a file to a TV from the background, so Play on TV stops when FlyyLink leaves the screen.
 
 ## Finding computers without broadcasts
 
@@ -25,7 +33,9 @@ Once Apple grants the entitlement, ask for it at <https://developer.apple.com/co
 FLYYLINK_ENTITLEMENTS = FlyyLink/FlyyLink-Multicast.entitlements
 ```
 
-and enable "Multicast Networking" on the App ID. Broadcasts then work too and the sweep keeps running alongside them. TV discovery (SSDP and mDNS) needs the entitlement.
+and enable "Multicast Networking" on the App ID. Broadcasts then work too and the sweep keeps running alongside them.
+
+TVs are found the same way. Without the entitlement, `PhoneTvFinder` sends the SSDP search straight to each local address and finds Cast TVs through Bonjour (`NWBrowser`), which needs no entitlement. With it, the usual multicast searches in `TvFinder` run as well.
 
 iOS asks for Local Network access the first time FlyyLink looks. If it is turned off, the home screen shows a card that opens Settings.
 
@@ -37,7 +47,7 @@ The Share extension runs its own `LinkEngine` with the app's device id, certific
 
 ## What computers see
 
-The identity lists only what the iPhone handles: each plugin declares what it accepts, sends and which phone `features` it provides (`PhonePlugin`), and the app announces their sum. Computers already show only the features a phone has on, and ring or ask for notifications only when the phone accepts those packets, so an iPhone gets files, links, FlyyDrop and battery and nothing it can't do.
+The identity lists only what the iPhone handles: each plugin declares what it accepts, sends and which phone `features` it provides (`PhonePlugin`), and the app announces their sum. Computers already show only the features a phone has on, and ring or ask for notifications only when the phone accepts those packets, so an iPhone gets files, links, FlyyDrop, battery, clipboard and photos and nothing it can't do.
 
 ## Notifications on a Windows PC
 

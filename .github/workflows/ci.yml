@@ -140,12 +140,15 @@ jobs:
       - name: Build app and installer
         run: ./scripts/package.ps1
       - name: Upload app
+        # A full artifact store only loses the download; the build itself passed.
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: FlyyLink-windows-x64
           path: windows/publish/FlyyLink
           retention-days: 7
       - name: Upload installer
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: FlyyLink-windows-setup
@@ -169,6 +172,7 @@ jobs:
       - name: Build for Chrome, Edge and Firefox
         run: npm run store
       - name: Upload add-on
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: FlyyLink-browser

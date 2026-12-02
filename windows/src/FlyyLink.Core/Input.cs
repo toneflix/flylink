@@ -77,6 +77,7 @@ public abstract record RemoteInput
     public const string MacOS = "macos";
     public const string Windows = "windows";
     public const string Android = "android";
+    public const string IOS = "ios";
 
     /// Larger moves or scrolls than this in one packet are treated as nonsense.
     private const double MaxStep = 10_000;

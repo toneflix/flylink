@@ -21,6 +21,7 @@ public class InputTests
             new RemoteInput.Key("MetaLeft", true),
             new RemoteInput.Key("AudioVolumeUp", true),
             new RemoteInput.Begin(RemoteInput.Android),
+            new RemoteInput.Begin(RemoteInput.IOS),
             new RemoteInput.Begin(RemoteInput.MacOS, Ready: false),
             new RemoteInput.Text("Héllo 👋"),
         ];
