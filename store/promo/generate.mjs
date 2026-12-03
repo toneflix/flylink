@@ -1,36 +1,15 @@
 // Renders the social media graphics in images/ from page/.
 // Run from store/android after npm install there: npm run promo
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { Assets } from '../android/assets.mjs';
+import { PromoAssets } from './assets.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '../..');
 const OUT = join(HERE, 'images');
 const { chromium } = createRequire(join(HERE, '../android/package.json'))('playwright');
-
-/** The store assets plus the Windows app's Lucide icons, which cover the computer screens. */
-class PromoAssets extends Assets {
-  load() {
-    const assets = super.load();
-
-    return { ...assets, icons: { ...this.windowsIcons(), ...assets.icons } };
-  }
-
-  windowsIcons() {
-    const source = readFileSync(join(this.root, 'windows/src/FlyyLink/Icons/Lucide.cs'), 'utf8');
-    const icons = {};
-
-    for (const [, name, d] of source.matchAll(/Lucide\.(\w+) => "([^"]+)"/g)) {
-      const kebab = name.replace(/([a-z0-9])([A-Z0-9])/g, '$1-$2').toLowerCase();
-      icons[kebab] = `<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" fill="none" stroke="currentColor"/></svg>`;
-    }
-
-    return icons;
-  }
-}
 
 const assets = new PromoAssets(ROOT).load();
 const browser = await chromium.launch();
