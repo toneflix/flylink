@@ -58,4 +58,94 @@ Your devices talk to each other directly. Everything between them is encrypted, 
 
 ## Getting it (get)
 
-FlyyLink is free on your phone and TV, and you can try it free on your Mac or PC. Get the phone app on Google Play and the computer apps at flyylink.toneflix.net.
+FlyyLink is free on your phone and TV, and you can try it free on your Mac or PC. When you're ready, pay monthly, yearly or just once. Get the phone app on Google Play and the computer apps at flyylink.toneflix.net.
+
+## iPhone on a Windows PC (iphone-pc)
+
+**Instagram and Facebook**
+
+Got an iPhone and a Windows PC? They can work together now. 📱💻
+
+Pair your iPhone with your PC over Bluetooth, and FlyyLink shows your texts and calls right on your computer. You can reply to texts with your keyboard and see who's calling without picking up your phone.
+
+Try it free at flyylink.toneflix.net.
+
+#FlyyLink #iPhone #Windows #Productivity
+
+**X**
+
+Got an iPhone and a Windows PC? Pair them over Bluetooth and FlyyLink puts your texts and calls on your PC. Try it free: https://flyylink.toneflix.net
+
+**WhatsApp status**
+
+My iPhone texts now show up on my Windows laptop 🙌 flyylink.toneflix.net
+
+## Plans (plans)
+
+**Instagram and Facebook**
+
+FlyyLink on your computer now comes the way you like to pay. 💳
+
+Go monthly, go yearly, or pay just once and keep it for life with every update included. In many countries you can pay in your own currency too. Whichever you choose, FlyyLink stays free on your phone and TV.
+
+Try it free first at flyylink.toneflix.net.
+
+#FlyyLink #Android #Windows #Mac
+
+**X**
+
+Monthly, yearly or once for life: pick the FlyyLink plan that suits you, and pay in your own currency in many countries. It's always free on your phone and TV. https://flyylink.toneflix.net
+
+**WhatsApp status**
+
+FlyyLink now lets you pay monthly, yearly or just once, in your own currency 🎉 Try it free: flyylink.toneflix.net
+
+# Hold until it's live
+
+These go out once the add-on is in the browser stores and the iPhone app is on the App Store. Add the store links when you post.
+
+## Browser add-on (addon)
+
+**Instagram and Facebook**
+
+No more squinting at your phone for sign-in codes. 🔐
+
+The FlyyLink browser add-on fills in codes from your phone for you. It also calls numbers you click from your phone, and sends any page, photo or video to your phone or TV. It works in Chrome, Edge, Brave and Firefox.
+
+Get it at flyylink.toneflix.net.
+
+#FlyyLink #Chrome #Firefox #Productivity
+
+**X**
+
+Sign-in codes that fill themselves in. The FlyyLink browser add-on brings codes from your phone straight into the page, and sends pages to your phone or TV. https://flyylink.toneflix.net
+
+**WhatsApp status**
+
+My sign-in codes now fill themselves in on my laptop 🤯 flyylink.toneflix.net
+
+## FlyyLink for iPhone (iphone)
+
+**Instagram and Facebook**
+
+FlyyLink is here for iPhone too! 🎉
+
+Send photos and files between your iPhone and your Mac or PC in seconds, show them on your TV, and use your iPhone as a remote for your computer or TV. It's free on your iPhone.
+
+Get it on the App Store and find out more at flyylink.toneflix.net.
+
+#FlyyLink #iPhone #Mac #Windows
+
+**X**
+
+FlyyLink is here for iPhone! Send photos and files to your Mac or PC, show them on your TV, and use your iPhone as a remote. Free on the App Store. https://flyylink.toneflix.net
+
+**LinkedIn**
+
+FlyyLink started as a way to give Android phones the easy connection to a computer that iPhone owners take for granted. Now it works the other way too.
+
+FlyyLink for iPhone sends photos and files to Mac and Windows PCs, plays them on your TV, and turns your iPhone into a remote for your computer or TV. It's free on the App Store. We'd love to hear what you think: https://flyylink.toneflix.net
+
+**WhatsApp status**
+
+FlyyLink is on iPhone now 🙌 Files to my laptop in seconds. flyylink.toneflix.net

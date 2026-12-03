@@ -1,11 +1,38 @@
 const PHONE = "Ada's phone";
+const IPHONE = "Ada's iPhone";
 
-/** One promo message: its headline, a line under it, and the scene of devices drawn on a 1000x720 stage. */
+/** The three plans side by side, with Lifetime lifted out, and a row saying phones and TVs are free. */
+class PlanCards {
+  static PLANS = [
+    { name: 'Monthly', per: 'Pay as you go', icon: 'rotate-cw', perks: ['Cancel whenever you like'] },
+    { name: 'Lifetime', per: 'Pay once, keep it', icon: 'zap', perks: ['Every update included', 'No renewals, ever'], best: true },
+    { name: 'Annual', per: 'Pay once a year', icon: 'check', perks: ['Cancel whenever you like'] },
+  ];
+
+  constructor(icon) {
+    this.icon = icon;
+  }
+
+  render() {
+    const cards = PlanCards.PLANS.map(({ name, per, icon, perks, best }) => `<div class="plan ${best ? 'best' : ''}">
+      <div class="chip">${this.icon(icon)}</div>
+      <div class="name">${name}</div>
+      <div class="per">${per}</div>
+      <div class="perks">${perks.map((perk) => `<span>${this.icon('circle-check')}${perk}</span>`).join('')}</div>
+    </div>`).join('');
+
+    return `<div class="plans">${cards}</div>
+      <div class="free-row" style="margin-top:44px"><span>${this.icon('smartphone')}Free on phones</span><span>${this.icon('tv')}Free on TVs</span></div>`;
+  }
+}
+
+/** One promo message: its headline, a line under it, and the scene drawn on a 1000x680 stage. A centred scene never bleeds off the edge. */
 class Theme {
   static STAGE = { width: 1000, height: 680 };
 
-  constructor({ id, lines, sub, scene }) {
+  constructor({ id, lines, sub, scene, centred = false }) {
     this.id = id;
+    this.centred = centred;
     this.lines = lines;
     this.sub = sub;
     this.scene = scene;
@@ -47,7 +74,7 @@ class Format {
       : `${this.safe + unit * 6}px ${unit * 5}px ${this.safe + unit * 12}px`;
     const url = `<div class="url">flyylink.toneflix.net</div>`;
 
-    return `<div class="canvas promo ${this.wide ? 'wide' : ''}" style="width:${this.width}px;height:${this.height}px;padding:${padding};--u:${unit}px;--t:${this.text};--safe:${this.safe}px" data-bleed="${this.bleed}">
+    return `<div class="canvas promo ${this.wide ? 'wide' : ''}" style="width:${this.width}px;height:${this.height}px;padding:${padding};--u:${unit}px;--t:${this.text};--safe:${this.safe}px" data-bleed="${theme.centred ? 1 : this.bleed}">
       <div class="glow"></div>
       <div class="copy">
         <div class="brand"><img src="${assets.mark}"><span>FlyyLink</span></div>
@@ -202,11 +229,55 @@ const THEMES = [
   new Theme({
     id: 'get',
     lines: ['Free on your phone.', 'Try it free on your computer.'],
-    sub: 'FlyyLink is free on your phone and TV, and you can try it free on your Mac or PC.',
+    sub: 'FlyyLink is free on your phone and TV. Try it free on your Mac or PC, then pay monthly, yearly or just once.',
     scene: ({ app, pc, phone, tv }) => `
       <div class="at" style="left:250px;top:0">${pc.tv(560, tv.screen(tv.home({ ...TV_HOME, name: 'Living room TV', focus: 'rec-0' })))}</div>
       <div class="at" style="left:0;top:250px">${pc.laptop(640, pc.desktop([pc.messages(PHONE, MUM), pc.call('Ada Okafor', PHONE, 290, { x: 640, y: 30 })]))}</div>
       <div class="at" style="right:30px;top:180px">${phone(240, 500, homeScreen(app()))}</div>`,
+  }),
+  new Theme({
+    id: 'iphone-pc',
+    centred: true,
+    lines: ['Got an iPhone?', 'Text from your PC.'],
+    sub: "Pair it with your Windows PC over Bluetooth to reply to texts and see who's calling.",
+    scene: ({ pc }) => `
+      <div class="at" style="left:30px;top:0">${pc.laptop(940, pc.desktop([
+        pc.messages(IPHONE, { ...MUM, threads: MUM.threads.slice(0, 3) }, { x: 110, y: 60, width: 1060, height: 680 }),
+      ]))}</div>
+      <div class="at pop" style="left:420px;top:380px;transform:scale(1.2);transform-origin:left top">${pc.call('Ada Okafor', IPHONE, 290, { x: 0, y: 0 })}</div>
+      <div class="at pop" style="left:60px;top:470px;transform:scale(1.25);transform-origin:left top">${pc.badge('bluetooth', 'Connected over Bluetooth', { x: 0, y: 0 })}</div>`,
+  }),
+  new Theme({
+    id: 'plans',
+    centred: true,
+    lines: ['Pick the plan', 'that suits you.'],
+    sub: 'Pay monthly, yearly or just once, in your own currency in many countries.',
+    scene: ({ pc }) => `<div class="at" style="left:0;top:0;width:1000px;height:680px;display:flex;flex-direction:column;align-items:center;justify-content:center">${new PlanCards((name) => pc.icon(name)).render()}</div>`,
+  }),
+  new Theme({
+    id: 'addon',
+    centred: true,
+    lines: ['Sign-in codes', 'that fill themselves in.'],
+    sub: 'The FlyyLink browser add-on types codes from your phone and sends pages to your phone or TV.',
+    scene: ({ pc }) => `
+      <div class="at" style="left:30px;top:0">${pc.laptop(940, pc.desktop([
+        pc.browser('Northwind Bank', 'northwind.example/sign-in', pc.codePage('Northwind Bank', '482913', PHONE), { x: 60, y: 40, width: 1160, height: 720 }),
+      ]))}</div>
+      <div class="at pop" style="left:520px;top:20px;transform:scale(1.05);transform-origin:left top">${pc.notification(`Messages · ${PHONE}`, 'Northwind Bank', 'Your sign-in code is 482913', { x: 0, y: 0 })}</div>`,
+  }),
+  new Theme({
+    id: 'iphone',
+    lines: ['FlyyLink is here', 'for iPhone too.'],
+    sub: 'Send photos and files to your Mac or PC, show them on your TV, and use your iPhone as a remote.',
+    scene: ({ pc, tv }) => `
+      <div class="at" style="left:330px;top:0">${pc.tv(660, tv.screen(tv.viewer('sunset', 'IMG_0412.jpg', `From ${IPHONE}`)))}</div>
+      <div class="at" style="left:0;top:250px">${pc.laptop(640, pc.desktop([
+        pc.folder('Downloads', 6, { x: 60, y: 60, width: 760, height: 520 }),
+        pc.transfers([
+          { icon: 'image', title: `12 photos from ${IPHONE}`, detail: '8 of 12 · 41 MB/s', progress: 64 },
+          { icon: 'film', title: 'Beach day.mov', detail: 'Saved to Downloads' },
+        ], { x: 600, y: 330, width: 620, height: 300 }),
+      ]))}</div>`,
   }),
 ];
 

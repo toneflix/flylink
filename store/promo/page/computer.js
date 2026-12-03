@@ -121,4 +121,29 @@ class Computer {
 
     return this.window(name, `<div class="folder">${photos}</div>`, { ...frame, icon: false });
   }
+
+  /** A browser window: the tab's title in the bar and the address above the page. */
+  browser(title, address, page, frame) {
+    const body = `<div class="browser"><div class="address">${this.icon('lock')}<span>${address}</span></div><div class="page">${page}</div></div>`;
+
+    return this.window(title, body, { ...frame, icon: false });
+  }
+
+  /** A sign-in page asking for a code, with the code from the phone already in its boxes. */
+  codePage(site, code, phone) {
+    const boxes = [...code].map((digit) => `<span class="digit">${digit}</span>`).join('');
+
+    return `<div class="code-page">
+      <div class="site">${site}</div>
+      <div class="ask">Enter the code we sent to your phone</div>
+      <div class="digits">${boxes}</div>
+      <div class="filled"><img src="${this.assets.appIcon}">Filled in from ${phone}</div>
+      <div class="go">Sign in</div>
+    </div>`;
+  }
+
+  /** A small pill saying how the computer and the phone are linked. */
+  badge(icon, text, { x, y }) {
+    return `<div class="badge" style="left:${x}px;top:${y}px">${this.icon(icon)}<span>${text}</span></div>`;
+  }
 }
