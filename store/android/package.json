@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "generate": "node generate.mjs",
-    "promo": "node ../promo/generate.mjs"
+    "promo": "node ../promo/generate.mjs",
+    "reel:mocks": "node ../reel/mocks.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "5.2.5",

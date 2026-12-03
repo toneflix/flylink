@@ -1,0 +1,12 @@
+# Made by npm run reel:mocks and the reelly steps
+mocks/
+frames/
+titles/
+review/
+study/
+manifest.json
+score.json
+score.wav
+*.mp4
+poster.jpg
+poster.preview.jpg
