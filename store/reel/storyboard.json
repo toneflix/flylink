@@ -1,91 +1,407 @@
 {
   "name": "flyylink",
   "url": "../../web/out",
-  "product": { "name": "FlyyLink", "tagline": "Android, meet your computer.", "url": "flyylink.toneflix.net" },
-  "fps": 30, "bpm": 120, "beatsPerBar": 4,
-  "viewport": { "width": 1920, "height": 1080, "deviceScaleFactor": 1.5 },
+  "product": {
+    "name": "FlyyLink",
+    "tagline": "Android, meet your computer.",
+    "url": "flyylink.toneflix.net"
+  },
+  "fps": 30,
+  "bpm": 120,
+  "beatsPerBar": 4,
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1.5
+  },
   "colorScheme": "dark",
-  "font": { "family": "Inter", "weights": [300, 600, 800] },
-  "theme": { "background": "#0b0d12", "text": "#f5f7fb", "accent": "#19c3ff" },
-  "music": { "mode": "synth", "key": "D", "seed": 11 },
-  "poster": { "item": "endcard", "at": 10 },
+  "font": {
+    "family": "Inter",
+    "weights": [
+      300,
+      600,
+      800
+    ]
+  },
+  "theme": {
+    "background": "#0b0d12",
+    "text": "#f5f7fb",
+    "accent": "#19c3ff"
+  },
+  "music": {
+    "mode": "synth",
+    "key": "D",
+    "seed": 11
+  },
+  "poster": {
+    "item": "endcard",
+    "at": 8
+  },
   "vignette": 0.2,
-
   "sections": [
-    { "id": "open", "bars": 4, "energy": 0.15, "cut": "dissolve" },
-    { "id": "build", "bars": 13, "energy": 0.55, "cut": "hard" },
-    { "id": "rush", "bars": 4, "energy": 1.0, "cut": "flash" },
-    { "id": "lift", "bars": 2, "energy": 0.7, "cut": "hard" },
-    { "id": "end", "bars": 4, "energy": 0.3, "cut": "flash" }
+    {
+      "id": "open",
+      "bars": 2,
+      "energy": 0.2,
+      "cut": "dissolve"
+    },
+    {
+      "id": "build",
+      "bars": 7,
+      "energy": 0.6,
+      "cut": "hard"
+    },
+    {
+      "id": "rush",
+      "bars": 2,
+      "energy": 1.0,
+      "cut": "flash"
+    },
+    {
+      "id": "lift",
+      "bars": 1,
+      "energy": 0.7,
+      "cut": "hard"
+    },
+    {
+      "id": "end",
+      "bars": 3,
+      "energy": 0.3,
+      "cut": "flash"
+    }
   ],
-
   "timeline": [
-    { "type": "title", "id": "opener", "section": "open", "bars": 2, "style": "opener", "reveal": "words",
-      "text": "Put your phone *down.*" },
-
-    { "type": "shot", "id": "site", "section": "open", "bars": 2, "path": "/", "cursor": [1500, 900],
-      "actions": [ { "at": 3, "do": "hover", "target": ".button-primary", "beats": 2 } ],
-      "camera": [ { "at": 0, "zoom": 1.0 }, { "at": 8, "zoom": 1.12, "center": [700, 420], "ease": "inOut" } ] },
-
-    { "type": "shot", "id": "texts", "section": "build", "bars": 4, "mock": "mocks/texts.html", "cursor": [1500, 950],
-      "actions": [
-        { "at": 4, "do": "click", "target": "#reply", "beats": 1 },
-        { "at": 4.5, "do": "type", "text": "Drive safe, see you soon", "beats": 6 },
-        { "at": 11.5, "do": "press", "key": "Enter" }
+    {
+      "type": "title",
+      "id": "opener",
+      "section": "open",
+      "beats": 4,
+      "style": "opener",
+      "reveal": "words",
+      "text": "Put your phone *down.*"
+    },
+    {
+      "type": "shot",
+      "id": "hero",
+      "section": "open",
+      "beats": 4,
+      "mock": "mocks/hero.html",
+      "cursor": [
+        1700,
+        1000
       ],
-      "camera": [ { "at": 0, "zoom": 1.0 }, { "at": 3.5, "zoom": 1.5, "center": "#reply", "offset": [0, -150] }, { "at": 15, "zoom": 1.45, "ease": "hold" } ],
-      "titles": [ { "at": 0.5, "beats": 3, "style": "lower", "text": "Reply from your keyboard." } ] },
-
-    { "type": "shot", "id": "calls", "section": "build", "bars": 3, "mock": "mocks/calls.html", "cursor": [1300, 950],
-      "actions": [ { "at": 5, "do": "click", "target": "#answer", "beats": 1.5 } ],
-      "camera": [ { "at": 0, "zoom": 1.0 }, { "at": 3, "zoom": 1.4, "center": ".call" } ],
-      "titles": [ { "at": 0.5, "beats": 3, "style": "lower", "text": "See who's calling." } ] },
-
-    { "type": "shot", "id": "files", "section": "build", "bars": 3, "mock": "mocks/files.html", "cursor": [1700, 1000],
-      "camera": [ { "at": 0, "zoom": 1.05 }, { "at": 4, "zoom": 1.3, "center": ".transfers", "ease": "inOut" } ],
-      "titles": [ { "at": 0.5, "beats": 3, "style": "lower", "text": "Send files both ways." } ] },
-
-    { "type": "shot", "id": "mirror", "section": "build", "bars": 3, "mock": "mocks/mirror.html", "cursor": [900, 900],
-      "actions": [ { "at": 2, "do": "hover", "target": ".mirror .screen", "beats": 3 } ],
-      "camera": [ { "at": 0, "zoom": 1.0 }, { "at": 3, "zoom": 1.3, "center": ".mirror", "ease": "inOut" } ],
-      "titles": [ { "at": 0.5, "beats": 3, "style": "lower", "text": "Use your phone here." } ] },
-
-    { "type": "montage", "id": "rush", "section": "rush",
-      "pattern": [[4, 2], [4, 1], [8, 0.5]],
+      "camera": [
+        {
+          "at": 0,
+          "zoom": 1.0
+        },
+        {
+          "at": 4,
+          "zoom": 1.12,
+          "center": [
+            960,
+            540
+          ],
+          "ease": "inOut"
+        }
+      ]
+    },
+    {
+      "type": "shot",
+      "id": "texts",
+      "section": "build",
+      "bars": 3,
+      "mock": "mocks/texts.html",
+      "cursor": [
+        1500,
+        950
+      ],
+      "actions": [
+        {
+          "at": 2.5,
+          "do": "click",
+          "target": "#reply",
+          "beats": 1
+        },
+        {
+          "at": 3,
+          "do": "type",
+          "text": "See you soon",
+          "beats": 3
+        },
+        {
+          "at": 7,
+          "do": "press",
+          "key": "Enter"
+        }
+      ],
+      "camera": [
+        {
+          "at": 0,
+          "zoom": 1.0
+        },
+        {
+          "at": 2,
+          "zoom": 1.5,
+          "center": "#reply",
+          "offset": [
+            0,
+            -150
+          ]
+        },
+        {
+          "at": 11,
+          "zoom": 1.45,
+          "ease": "hold"
+        }
+      ],
+      "titles": [
+        {
+          "at": 0.5,
+          "beats": 2.5,
+          "style": "lower",
+          "text": "Reply from your keyboard."
+        }
+      ]
+    },
+    {
+      "type": "shot",
+      "id": "calls",
+      "section": "build",
+      "bars": 2,
+      "mock": "mocks/calls.html",
+      "cursor": [
+        1300,
+        950
+      ],
+      "actions": [
+        {
+          "at": 3.5,
+          "do": "click",
+          "target": "#answer",
+          "beats": 1.5
+        }
+      ],
+      "camera": [
+        {
+          "at": 0,
+          "zoom": 1.0
+        },
+        {
+          "at": 2,
+          "zoom": 1.4,
+          "center": ".call"
+        }
+      ],
+      "titles": [
+        {
+          "at": 0.5,
+          "beats": 2.5,
+          "style": "lower",
+          "text": "See who's calling."
+        }
+      ]
+    },
+    {
+      "type": "shot",
+      "id": "files",
+      "section": "build",
+      "bars": 2,
+      "mock": "mocks/files.html",
+      "cursor": [
+        1700,
+        1000
+      ],
+      "camera": [
+        {
+          "at": 0,
+          "zoom": 1.05
+        },
+        {
+          "at": 3,
+          "zoom": 1.3,
+          "center": ".transfers",
+          "ease": "inOut"
+        }
+      ],
+      "titles": [
+        {
+          "at": 0.5,
+          "beats": 2.5,
+          "style": "lower",
+          "text": "Send files both ways."
+        }
+      ]
+    },
+    {
+      "type": "montage",
+      "id": "rush",
+      "section": "rush",
+      "pattern": [
+        [
+          4,
+          1
+        ],
+        [
+          8,
+          0.5
+        ]
+      ],
       "slides": [
-        { "mock": "mocks/hero.html", "zoom": 1.0 },
-        { "mock": "mocks/tv.html", "zoom": 1.2, "center": [800, 500] },
-        { "path": "/#features", "zoom": 1.1 },
-        { "mock": "mocks/private.html", "zoom": 1.3, "center": [1200, 560] },
-        { "from": "texts", "at": 14, "zoom": 1.5, "center": [1100, 700] },
-        { "mock": "mocks/plans.html", "zoom": 1.15 },
-        { "mock": "mocks/tv.html", "zoom": 1.5, "center": [1500, 620] },
-        { "path": "/#download", "zoom": 1.1 },
-        { "mock": "mocks/get.html", "zoom": 1.1 },
-        { "from": "files", "at": 9, "zoom": 1.4, "center": [1000, 480] },
-        { "mock": "mocks/iphone-pc.html", "zoom": 1.3, "center": [1000, 700] },
-        { "mock": "mocks/hero.html", "zoom": 1.5, "center": [1500, 520] },
-        { "path": "/#privacy", "zoom": 1.15 },
-        { "mock": "mocks/mirror.html", "zoom": 1.5, "center": [1400, 500] },
-        { "mock": "mocks/private.html", "zoom": 1.0 },
-        { "mock": "mocks/get.html", "zoom": 1.4, "center": [600, 560] }
-      ] },
-
-    { "type": "title", "id": "lift", "section": "lift", "bars": 2, "style": "word", "text": "Free on your *phone.*" },
-
-    { "type": "title", "id": "endcard", "section": "end", "bars": 4, "style": "endcard" }
+        {
+          "mock": "mocks/mirror.html",
+          "zoom": 1.2,
+          "center": [
+            1300,
+            520
+          ]
+        },
+        {
+          "mock": "mocks/tv.html",
+          "zoom": 1.2,
+          "center": [
+            800,
+            500
+          ]
+        },
+        {
+          "mock": "mocks/private.html",
+          "zoom": 1.3,
+          "center": [
+            1200,
+            560
+          ]
+        },
+        {
+          "mock": "mocks/plans.html",
+          "zoom": 1.15
+        },
+        {
+          "mock": "mocks/iphone-pc.html",
+          "zoom": 1.3,
+          "center": [
+            1000,
+            700
+          ]
+        },
+        {
+          "mock": "mocks/tv.html",
+          "zoom": 1.5,
+          "center": [
+            1500,
+            620
+          ]
+        },
+        {
+          "from": "texts",
+          "at": 10,
+          "zoom": 1.5,
+          "center": [
+            1100,
+            700
+          ]
+        },
+        {
+          "mock": "mocks/get.html",
+          "zoom": 1.1
+        },
+        {
+          "mock": "mocks/hero.html",
+          "zoom": 1.5,
+          "center": [
+            1500,
+            520
+          ]
+        },
+        {
+          "mock": "mocks/mirror.html",
+          "zoom": 1.5,
+          "center": [
+            1450,
+            480
+          ]
+        },
+        {
+          "from": "files",
+          "at": 7,
+          "zoom": 1.4,
+          "center": [
+            1000,
+            480
+          ]
+        },
+        {
+          "mock": "mocks/get.html",
+          "zoom": 1.4,
+          "center": [
+            600,
+            560
+          ]
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "id": "lift",
+      "section": "lift",
+      "bars": 1,
+      "style": "word",
+      "text": "Free on your *phone.*"
+    },
+    {
+      "type": "title",
+      "id": "endcard",
+      "section": "end",
+      "bars": 3,
+      "style": "endcard"
+    }
   ],
-
   "cues": [
-    { "bar": 2, "type": "hit" },
-    { "bar": 4, "type": "whoosh" },
-    { "bar": 15, "type": "riser", "bars": 2 },
-    { "bar": 17, "type": "impact", "flash": true },
-    { "bar": 17, "type": "braam" },
-    { "bar": 20, "type": "roll", "bars": 1 },
-    { "bar": 21, "type": "impact" },
-    { "bar": 22, "beat": 2, "type": "silence", "beats": 2 },
-    { "bar": 23, "type": "impact", "flash": true },
-    { "bar": 23, "type": "braam" }
+    {
+      "bar": 1,
+      "type": "hit"
+    },
+    {
+      "bar": 2,
+      "type": "whoosh"
+    },
+    {
+      "bar": 7,
+      "type": "riser",
+      "bars": 2
+    },
+    {
+      "bar": 9,
+      "type": "impact",
+      "flash": true
+    },
+    {
+      "bar": 9,
+      "type": "braam"
+    },
+    {
+      "bar": 10,
+      "type": "roll",
+      "bars": 1
+    },
+    {
+      "bar": 11,
+      "type": "hit"
+    },
+    {
+      "bar": 11,
+      "beat": 2,
+      "type": "silence",
+      "beats": 2
+    },
+    {
+      "bar": 12,
+      "type": "impact",
+      "flash": true
+    },
+    {
+      "bar": 12,
+      "type": "braam"
+    }
   ]
 }
