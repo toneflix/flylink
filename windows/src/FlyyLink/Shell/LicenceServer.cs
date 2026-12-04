@@ -15,7 +15,7 @@ internal sealed class LicenceServerException(string code, int? limit = null) : E
 /// Talks to the licence API on the FlyLink website.
 internal sealed class LicenceServer
 {
-    public const string Site = "https://flyylink.toneflix.net";
+    public const string Site = "https://flylink.toneflix.net";
 
     private static readonly HttpClient Http = new() { BaseAddress = new Uri(Site), Timeout = TimeSpan.FromSeconds(20) };
 

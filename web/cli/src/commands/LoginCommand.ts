@@ -6,7 +6,7 @@ import { ConfigStore } from "../ConfigStore";
 /** Saves the site's URL and makes this machine's operator key, then says how to allow the key on the server. */
 export class LoginCommand extends CliCommand {
   signature = `login
-    {--url= : The site, such as https://flyylink.toneflix.net}
+    {--url= : The site, such as https://flylink.toneflix.net}
     {--new-key : Replace this machine's key with a new one}
   `;
 

@@ -37,7 +37,7 @@ Your devices talk to each other directly, and everything between them is encrypt
 
 ## Get it
 
-Get the phone app on [Google Play](https://play.google.com/store/apps/details?id=com.toneflix.flyylink) (Fire TV and Fire tablets: [Amazon Appstore](https://www.amazon.com/gp/mas/dl/android?p=com.toneflix.flyylink)) and the computer apps from [flyylink.toneflix.net](https://flyylink.toneflix.net/#download). [Buy a monthly, annual or lifetime plan](https://flyylink.toneflix.net/buy) for your computers.
+Get the phone app on [Google Play](https://play.google.com/store/apps/details?id=com.toneflix.flyylink) (Fire TV and Fire tablets: [Amazon Appstore](https://www.amazon.com/gp/mas/dl/android?p=com.toneflix.flyylink)) and the computer apps from [flylink.toneflix.net](https://flylink.toneflix.net/#download). [Buy a monthly, annual or lifetime plan](https://flylink.toneflix.net/buy) for your computers.
 
 |             | Needs                      | How it installs              |
 | ----------- | -------------------------- | ---------------------------- |

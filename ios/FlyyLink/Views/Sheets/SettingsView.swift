@@ -63,8 +63,8 @@ struct SettingsView: View {
 
                 Section {
                     LabeledContent("Version", value: Self.version)
-                    Link("Website", destination: URL(string: "https://flyylink.toneflix.net")!)
-                    Link("Privacy", destination: URL(string: "https://flyylink.toneflix.net/privacy")!)
+                    Link("Website", destination: URL(string: "https://flylink.toneflix.net")!)
+                    Link("Privacy", destination: URL(string: "https://flylink.toneflix.net/privacy")!)
                 }
             }
             .scrollContentBackground(.hidden)

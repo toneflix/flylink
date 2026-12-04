@@ -26,7 +26,7 @@
   // not listed here, because a var in this file replaces the dashboard's on every deploy. See docs/LICENCES.md.
   "vars": {
     "MAIL_FROM": "FlyLink <hello@toneflix.net>",
-    "SITE_URL": "https://flyylink.toneflix.net",
+    "SITE_URL": "https://flylink.toneflix.net",
   },
   "keep_vars": true,
   // Keeps the worker's logs in the dashboard, such as a Paddle webhook it turned away.

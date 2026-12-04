@@ -146,7 +146,7 @@ const TV_HOME = {
   received: [
     { picture: 'sunset', title: 'IMG_2207.jpg', detail: "From Ada's phone · Saved to Downloads" },
     { icon: 'film', title: 'Birthday.mp4', detail: 'From MacBook Pro · Saved to Downloads' },
-    { icon: 'link', title: 'flyylink.toneflix.net', detail: "Link from Ada's phone" },
+    { icon: 'link', title: 'flylink.toneflix.net', detail: "Link from Ada's phone" },
   ],
 };
 

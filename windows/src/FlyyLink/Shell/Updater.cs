@@ -6,8 +6,8 @@ namespace FlyyLink.Shell;
 /// Keeps FlyLink up to date with WinSparkle, which reads the signed update feed on the website and installs new versions.
 internal sealed class Updater
 {
-    private const string Feed = "https://flyylink.toneflix.net/updates/windows/appcast.xml";
-    private const string DownloadPage = "https://flyylink.toneflix.net/#download";
+    private const string Feed = "https://flylink.toneflix.net/updates/windows/appcast.xml";
+    private const string DownloadPage = "https://flylink.toneflix.net/#download";
     private const string SettingsKey = @"Software\FlyyLink\WinSparkle";
     private static readonly TimeSpan CheckEvery = TimeSpan.FromHours(12);
 

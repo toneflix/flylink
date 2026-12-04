@@ -72,7 +72,7 @@ class Format {
     const padding = this.wide
       ? `${unit * 8}px ${unit * 6}px ${unit * 8}px ${this.inset + unit * 12}px`
       : `${this.safe + unit * 6}px ${unit * 5}px ${this.safe + unit * 12}px`;
-    const url = `<div class="url">flyylink.toneflix.net</div>`;
+    const url = `<div class="url">flylink.toneflix.net</div>`;
 
     return `<div class="canvas promo ${this.wide ? 'wide' : ''}" style="width:${this.width}px;height:${this.height}px;padding:${padding};--u:${unit}px;--t:${this.text};--safe:${this.safe}px" data-bleed="${theme.centred ? 1 : this.bleed}">
       <div class="glow"></div>

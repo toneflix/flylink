@@ -54,7 +54,7 @@ permissions:
   contents: write
 
 env:
-  SITE_URL: https://flyylink.toneflix.net
+  SITE_URL: https://flylink.toneflix.net
 
 jobs:
   android:

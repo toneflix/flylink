@@ -1,7 +1,7 @@
 const api = globalThis.browser ?? globalThis.chrome;
 const { icons } = globalThis.FlyyLink;
 
-const DOWNLOAD_PAGE = 'https://flyylink.toneflix.net/#download';
+const DOWNLOAD_PAGE = 'https://flylink.toneflix.net/#download';
 const ALL_SITES = { origins: ['<all_urls>'] };
 
 const main = document.getElementById('main');
