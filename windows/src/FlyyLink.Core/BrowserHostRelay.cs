@@ -20,7 +20,7 @@ public sealed class BrowserHostRelay(Stream browserIn, Stream browserOut, Func<B
 
     public TimeSpan RetryDelay { get; init; } = TimeSpan.FromSeconds(2);
 
-    /// Opens FlyyLink when the add-on asks with `launch`, such as from its "Open FlyyLink" button.
+    /// Opens FlyLink when the add-on asks with `launch`, such as from its "Open FlyLink" button.
     public Action? Launch { get; init; }
 
     /// Runs until the browser closes the host's input.

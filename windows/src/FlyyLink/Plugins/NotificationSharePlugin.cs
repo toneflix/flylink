@@ -170,7 +170,7 @@ internal sealed class NotificationSharePlugin(DeviceRegistry devices) : IPlugin
 
     private static PhoneNotification? Note(uint id, string appName, IReadOnlyList<string> texts, DateTimeOffset time)
     {
-        if (appName == "FlyyLink" || texts.Count == 0) return null;
+        if (appName is "FlyLink" or "FlyyLink" || texts.Count == 0) return null;
 
         return new PhoneNotification($"{IdPrefix}{id}", appName, texts[0], string.Join("\n", texts.Skip(1)), time.ToUnixTimeMilliseconds());
     }

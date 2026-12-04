@@ -7,7 +7,7 @@ using Windows.Devices.Bluetooth.GenericAttributeProfile;
 
 namespace FlyyLink.Bluetooth;
 
-/// A Bluetooth LE service this PC offers so the FlyyLink iPhone app can find it and connect. Once the phone reads who
+/// A Bluetooth LE service this PC offers so the FlyLink iPhone app can find it and connect. Once the phone reads who
 /// we are, its connection lets us reach its notifications.
 internal sealed class PhoneBeacon(string ownId, string ownName) : IDisposable
 {
@@ -30,7 +30,7 @@ internal sealed class PhoneBeacon(string ownId, string ownName) : IDisposable
             {
                 CharacteristicProperties = GattCharacteristicProperties.Read,
                 ReadProtectionLevel = GattProtectionLevel.Plain,
-                UserDescription = "FlyyLink computer",
+                UserDescription = "FlyLink computer",
             });
             if (characteristic.Error != BluetoothError.Success) return;
 

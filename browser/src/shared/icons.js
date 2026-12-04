@@ -4,7 +4,7 @@
   const lucide = (body) =>
     `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 
-  /** The FlyyLink mark and the Lucide icons (ISC licence) the add-on draws. */
+  /** The FlyLink mark and the Lucide icons (ISC licence) the add-on draws. */
   flyylink.icons = {
     mark: `<svg viewBox="0 0 100 100" width="20" height="20" aria-hidden="true"><defs><linearGradient id="flyylink-mark" gradientUnits="userSpaceOnUse" x1="20.95" y1="100" x2="47.22" y2="0"><stop offset="0" stop-color="#00afff"/><stop offset="1" stop-color="#00eaff"/></linearGradient></defs><path fill="url(#flyylink-mark)" d="M52.78,0 L52.89,31.76 C53,37.4 52.37,49.65 54.54,62.47 L61.58,62.47 L61.58,58.82 L68.37,67.18 L55.46,67.18 C55.58,67.7 55.7,68.22 55.83,68.74 L68.28,68.74 L68.28,73.44 L57.15,73.44 C60.71,84.58 67.21,94.81 79.05,99.99 L79.05,61.36 C79.05,36.64 77.84,8.97 52.78,0 Z M42.85,73.44 L38.7,73.44 L38.7,77.1 L31.9,68.74 L44.18,68.74 C44.3,68.22 44.43,67.7 44.54,67.18 L31.79,67.18 L31.79,62.47 L45.46,62.47 C47.63,49.66 47,37.4 47.11,31.77 L47.22,0.01 C22.16,8.98 20.95,36.65 20.95,61.37 L20.95,100 C32.8,94.81 39.29,84.58 42.85,73.44 Z"/></svg>`,
     phone: lucide('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />'),

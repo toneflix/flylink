@@ -82,16 +82,16 @@ export default function Home() {
           eyebrow="All your devices"
           title="All your phones and computers, together."
           points={["Connect as many as you like", "Swipe to switch between them"]}
-          media={<img className="tall" src="/screens/mac-panel.png" alt="The FlyyLink panel on a Mac with two phones paired" />}
+          media={<img className="tall" src="/screens/mac-panel.png" alt="The FlyLink panel on a Mac with two phones paired" />}
         />
 
         <Showcase
           eyebrow="Screen mirroring"
           title="Use your phone from your computer."
-          body="FlyyLink uses Android's AccessibilityService API to pass your clicks and typing to the phone. It's off until you agree and turn it on, works only while you mirror, and collects or shares no data."
+          body="FlyLink uses Android's AccessibilityService API to pass your clicks and typing to the phone. It's off until you agree and turn it on, works only while you mirror, and collects or shares no data."
           points={["Sound comes through too", "Use your mouse and keyboard"]}
           reverse
-          media={<img className="tall" src="/screens/android-home.png" alt="FlyyLink on Android, showing a paired MacBook Pro" />}
+          media={<img className="tall" src="/screens/android-home.png" alt="FlyLink on Android, showing a paired MacBook Pro" />}
         />
 
         <Showcase
@@ -99,7 +99,7 @@ export default function Home() {
           eyebrow="TV"
           title="Your phone is now the TV remote."
           points={["Use buttons or swipe on a touchpad", "Type searches with your keyboard", "Play photos, videos and music on any smart TV"]}
-          media={<img className="bleed" src="/screens/tv-remote.png" alt="The FlyyLink TV remote on an Android phone, with a song playing on the living room TV" />}
+          media={<img className="bleed" src="/screens/tv-remote.png" alt="The FlyLink TV remote on an Android phone, with a song playing on the living room TV" />}
         />
       </section>
 

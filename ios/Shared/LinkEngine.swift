@@ -11,7 +11,7 @@ final class LinkEngine: @unchecked Sendable {
     /// A device asks to pair. Show its code and accept or reject it.
     var onPairRequest: ((Device) -> Void)?
 
-    /// iOS stopped, or let again, FlyyLink reach the local network.
+    /// iOS stopped, or let again, FlyLink reach the local network.
     var onBlockedChange: ((Bool) -> Void)?
 
     /// Runs every few seconds, for plugins that expire requests.
@@ -77,7 +77,7 @@ final class LinkEngine: @unchecked Sendable {
                 startTimer()
                 callOut(sweep: true)
             } catch {
-                onError?("FlyyLink couldn't start: \(error)")
+                onError?("FlyLink couldn't start: \(error)")
             }
         }
     }
@@ -90,7 +90,7 @@ final class LinkEngine: @unchecked Sendable {
             timer?.cancel()
             timer = nil
             link?.stop()
-            devices.removeAll().forEach { $0.link.close(reason: "FlyyLink went to the background") }
+            devices.removeAll().forEach { $0.link.close(reason: "FlyLink went to the background") }
             onChange?()
         }
     }
@@ -194,7 +194,7 @@ final class LinkEngine: @unchecked Sendable {
 
     private func add(_ device: Device) {
         guard running else {
-            device.link.close(reason: "FlyyLink is stopping")
+            device.link.close(reason: "FlyLink is stopping")
             return
         }
 

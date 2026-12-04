@@ -15,7 +15,7 @@ namespace FlyyLink.Views;
 /// The pages of the Settings window, in sidebar order.
 public enum SettingsSection { General, Notifications, Sharing, Devices, About }
 
-/// FlyyLink's settings: a sidebar of sections and the chosen section's controls. Mirrors SettingsWindow.swift.
+/// FlyLink's settings: a sidebar of sections and the chosen section's controls. Mirrors SettingsWindow.swift.
 public sealed class SettingsWindow : Window
 {
     private static readonly (SettingsSection Section, string Title, Lucide Icon)[] Sections =
@@ -36,7 +36,7 @@ public sealed class SettingsWindow : Window
     public SettingsWindow(AppModel model)
     {
         this.model = model;
-        Title = "FlyyLink Settings";
+        Title = "FlyLink Settings";
         SystemBackdrop = new MicaBackdrop();
 
         AppWindow.SetIcon(AppPaths.WindowIcon);
@@ -121,7 +121,7 @@ public sealed class SettingsWindow : Window
 
         var brand = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(8, 0, 0, 14) };
         brand.Children.Add(new AppGlyph(22));
-        brand.Children.Add(new TextBlock { Text = "FlyyLink", FontSize = 14, FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center });
+        brand.Children.Add(new TextBlock { Text = "FlyLink", FontSize = 14, FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center });
         sidebar.Children.Add(brand);
 
         foreach (var (item, title, icon) in Sections) sidebar.Children.Add(SidebarRow(item, title, icon));
@@ -234,7 +234,7 @@ public sealed class SettingsWindow : Window
         var bluetooth = new Button { Content = "Bluetooth settings" };
         bluetooth.Click += (_, _) => _ = Windows.System.Launcher.LaunchUriAsync(new Uri("ms-settings:bluetooth"));
 
-        yield return Group(null, Row(Lucide.Bluetooth, "Connect an iPhone", "Pair it in Bluetooth settings for calls and texts, then open FlyyLink on your iPhone for notifications.", bluetooth));
+        yield return Group(null, Row(Lucide.Bluetooth, "Connect an iPhone", "Pair it in Bluetooth settings for calls and texts, then open FlyLink on your iPhone for notifications.", bluetooth));
 
         var paired = model.Devices.Where(d => d.IsPaired).ToList();
 
@@ -283,7 +283,7 @@ public sealed class SettingsWindow : Window
             VerticalAlignment = VerticalAlignment.Center,
             Children =
             {
-                new TextBlock { Text = "FlyyLink", FontSize = 17, FontWeight = FontWeights.Bold },
+                new TextBlock { Text = "FlyLink", FontSize = 17, FontWeight = FontWeights.Bold },
                 Caption($"Version {model.VersionText}"),
             },
         };

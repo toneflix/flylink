@@ -340,7 +340,7 @@ internal sealed class PhoneDrive
             var registration = new CF_SYNC_REGISTRATION
             {
                 StructSize = (uint)Marshal.SizeOf<CF_SYNC_REGISTRATION>(),
-                ProviderName = $"FlyyLink {name}",
+                ProviderName = $"FlyLink {name}",
                 ProviderVersion = "1.0",
                 SyncRootIdentity = identity,
                 SyncRootIdentityLength = 28,

@@ -10,7 +10,7 @@ public interface IBluetoothPhoneService
     bool Handle(NetworkPacket packet);
 }
 
-/// An iPhone linked over Bluetooth rather than the FlyyLink app. It shows up as an ordinary `DeviceLink`, so the app's
+/// An iPhone linked over Bluetooth rather than the FlyLink app. It shows up as an ordinary `DeviceLink`, so the app's
 /// notification, call and Messages features work with it unchanged: its services turn Bluetooth events into packets,
 /// and packets the app sends into Bluetooth requests.
 public sealed class BluetoothPhone

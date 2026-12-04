@@ -110,7 +110,7 @@ export const features: Feature[] = [
   {
     icon: Wifi,
     title: "No Wi-Fi? No problem.",
-    body: "FlyyLink works over your phone's hotspot too.",
+    body: "FlyLink works over your phone's hotspot too.",
   },
 ];
 
@@ -122,7 +122,7 @@ export const platforms = [
 ];
 
 export const steps = [
-  { title: "Install FlyyLink", body: "Get it on your phone and your computer or TV." },
+  { title: "Install FlyLink", body: "Get it on your phone and your computer or TV." },
   { title: "Join the same Wi-Fi", body: "Or connect your computer to your phone's hotspot." },
   { title: "Pair them", body: "Check the code matches on both screens, and you're done." },
 ];

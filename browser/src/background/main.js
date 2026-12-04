@@ -105,7 +105,7 @@ async function sendTab(tab, device) {
   return { ok, text: ok ? `Opened on ${device.name}` : `We couldn't reach ${device.name}.` };
 }
 
-/** Plays the tab's video on a TV: straight from its address on a network TV, or as the page on a FlyyLink TV. */
+/** Plays the tab's video on a TV: straight from its address on a network TV, or as the page on a FlyLink TV. */
 async function playTab(tab, target) {
   const tv = state.tvs.find((item) => item.id === target);
   if (!tv) {
@@ -114,7 +114,7 @@ async function playTab(tab, target) {
   }
 
   const video = await message(tab.id, { kind: 'video' });
-  if (!video?.src) return { ok: false, text: "This site streams its video in a way TVs can't play directly. Send the page to a FlyyLink TV instead." };
+  if (!video?.src) return { ok: false, text: "This site streams its video in a way TVs can't play directly. Send the page to a FlyLink TV instead." };
 
   const result = await bridge.request({ type: 'playOnTv', tv: tv.id, url: video.src, title: video.title || tab.title, mime: video.mime });
   return { ok: result.ok, text: result.ok ? `Playing on ${tv.name}` : `We couldn't reach ${tv.name}.` };
@@ -382,11 +382,11 @@ function toast(tab, { ok, text }) {
   message(tab.id, { kind: 'toast', ok, text }, { frameId: 0 }).then((shown) => {
     if (shown !== null) return;
 
-    api.notifications.create({ type: 'basic', iconUrl: api.runtime.getURL('icons/icon-128.png'), title: 'FlyyLink', message: text });
+    api.notifications.create({ type: 'basic', iconUrl: api.runtime.getURL('icons/icon-128.png'), title: 'FlyLink', message: text });
   });
 }
 
-/** A dot on the toolbar button while FlyyLink can't be reached, or someone needs to sign in. */
+/** A dot on the toolbar button while FlyLink can't be reached, or someone needs to sign in. */
 function updateBadge() {
   const trouble = state.status === 'missing' || state.status === 'closed' || state.status === 'locked';
   api.action.setBadgeText({ text: trouble ? '!' : '' });

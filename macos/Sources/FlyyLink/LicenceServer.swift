@@ -1,6 +1,6 @@
 import Foundation
 
-/// Talks to the licence API on the FlyyLink website.
+/// Talks to the licence API on the FlyLink website.
 struct LicenceServer {
     static let site = URL(string: "https://flyylink.toneflix.net")!
 

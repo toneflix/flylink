@@ -1,6 +1,6 @@
 # Admin CLI
 
-`flyylink-cli` manages FlyyLink from your own machine: users, licences, settings and notices. It talks to the website's worker at `/api/admin/run`, so nothing needs the Cloudflare dashboard or `wrangler d1 execute`.
+`flyylink-cli` manages FlyLink from your own machine: users, licences, settings and notices. It talks to the website's worker at `/api/admin/run`, so nothing needs the Cloudflare dashboard or `wrangler d1 execute`.
 
 ## Install
 

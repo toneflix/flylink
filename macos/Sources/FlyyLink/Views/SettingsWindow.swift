@@ -33,7 +33,7 @@ enum SettingsSection: String, CaseIterable, Identifiable {
     }
 }
 
-/// FlyyLink's settings: a sidebar of sections and the chosen section's controls.
+/// FlyLink's settings: a sidebar of sections and the chosen section's controls.
 struct SettingsWindow: View {
     @ObservedObject var model: AppModel
     @AppStorage("settingsSection") private var section = SettingsSection.general
@@ -60,7 +60,7 @@ struct SettingsWindow: View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(spacing: 8) {
                 AppGlyph(size: 22)
-                Text("FlyyLink").font(.system(size: 14, weight: .bold))
+                Text("FlyLink").font(.system(size: 14, weight: .bold))
             }
             .padding(.horizontal, 8)
             .padding(.bottom, 14)
@@ -251,7 +251,7 @@ private struct AboutSettings: View {
         HStack(spacing: 14) {
             AppGlyph(size: 52)
             VStack(alignment: .leading, spacing: 3) {
-                Text("FlyyLink").font(.system(size: 17, weight: .bold))
+                Text("FlyLink").font(.system(size: 17, weight: .bold))
                 Text("Version \(updater.version)")
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
@@ -284,7 +284,7 @@ private struct AboutSettings: View {
 
         HStack {
             Spacer()
-            Button("Quit FlyyLink") { NSApplication.shared.terminate(nil) }
+            Button("Quit FlyLink") { NSApplication.shared.terminate(nil) }
                 .buttonStyle(.plain)
                 .font(.system(size: 12, weight: .medium))
                 .foregroundStyle(Theme.accent)

@@ -2,7 +2,7 @@ import FileProvider
 import Foundation
 import Network
 
-/// Sends one phone's storage requests to FlyyLink over its local port and turns failed answers into File Provider errors.
+/// Sends one phone's storage requests to FlyLink over its local port and turns failed answers into File Provider errors.
 final class DriveClient {
     private let phone: String
     private let queue = DispatchQueue(label: "com.toneflix.flyylink.files.client")

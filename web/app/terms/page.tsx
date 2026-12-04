@@ -4,26 +4,26 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
-  description: "The terms for using the FlyyLink apps for Android, macOS and Windows.",
+  description: "The terms for using the FlyLink apps for Android, macOS and Windows.",
 };
 
 export default function TermsPage() {
   return (
     <LegalPage title="Terms of Use">
       <p>
-        These terms apply to the FlyyLink apps for Android, macOS and Windows (&quot;FlyyLink&quot;), made by{" "}
-        {site.legalEntity} (&quot;we&quot;, &quot;us&quot;). By installing or using FlyyLink you agree to them. If you do
-        not agree, please do not use FlyyLink.
+        These terms apply to the FlyLink apps for Android, macOS and Windows (&quot;FlyLink&quot;), made by{" "}
+        {site.legalEntity} (&quot;we&quot;, &quot;us&quot;). By installing or using FlyLink you agree to them. If you do
+        not agree, please do not use FlyLink.
       </p>
 
       <h2>1. The software</h2>
       <p>
-        FlyyLink is owned by {site.legalEntity}. We grant you a personal, non-transferable license to install and use
+        FlyLink is owned by {site.legalEntity}. We grant you a personal, non-transferable license to install and use
         the apps we publish, including through Google Play. You may not copy, modify, resell or redistribute them, or
         reverse engineer them except where the law allows it.
       </p>
 
-      <h2>2. Buying FlyyLink</h2>
+      <h2>2. Buying FlyLink</h2>
       <p>
         The Android app is free on phones, tablets and TVs. The Mac and Windows apps need a licence: a monthly or annual subscription, or a
         lifetime licence bought once. A subscription can start with a free trial. Unless you cancel before the trial
@@ -59,30 +59,30 @@ export default function TermsPage() {
         </li>
       </ul>
 
-      <h2>3. Using FlyyLink</h2>
+      <h2>3. Using FlyLink</h2>
       <ul>
         <li>Only pair devices that you own or are allowed to use.</li>
         <li>
-          Do not use FlyyLink to access another person&apos;s messages, calls, notifications, location, photos or screen
+          Do not use FlyLink to access another person&apos;s messages, calls, notifications, location, photos or screen
           without their permission.
         </li>
         <li>Follow the laws that apply to you, including those on recording calls and sending messages.</li>
         <li>
-          You are responsible for the content you send with FlyyLink and for any charges from your mobile carrier for
+          You are responsible for the content you send with FlyLink and for any charges from your mobile carrier for
           texts and calls made through your phone.
         </li>
       </ul>
 
       <h2>4. Your data</h2>
       <p>
-        FlyyLink moves information directly between your own devices. We do not receive it. We only keep what your
+        FlyLink moves information directly between your own devices. We do not receive it. We only keep what your
         licence needs. Our{" "}
         <a href="/privacy">Privacy Policy</a> explains this in full.
       </p>
 
       <h2>5. Other apps and services</h2>
       <p>
-        FlyyLink can work with KDE Connect and relies on your operating system, your network and services such as
+        FlyLink can work with KDE Connect and relies on your operating system, your network and services such as
         Paddle, Flutterwave, Cloudflare and map providers. We are not responsible for those, and their own terms apply.
       </p>
 
@@ -94,7 +94,7 @@ export default function TermsPage() {
 
       <h2>7. No warranty</h2>
       <p>
-        FlyyLink is provided &quot;as is&quot;, without warranties of any kind, express or implied, including fitness
+        FlyLink is provided &quot;as is&quot;, without warranties of any kind, express or implied, including fitness
         for a particular purpose and non-infringement. We do not promise that it will be uninterrupted, error free or
         compatible with every device. Keep your own backups of anything important before transferring it.
       </p>
@@ -102,16 +102,16 @@ export default function TermsPage() {
       <h2>8. Limitation of liability</h2>
       <p>
         To the fullest extent the law allows, we are not liable for any indirect, incidental, special or consequential
-        damages, or for any loss of data, messages, calls or profits, arising from your use of FlyyLink. Nothing in
+        damages, or for any loss of data, messages, calls or profits, arising from your use of FlyLink. Nothing in
         these terms limits liability that cannot be limited by law.
       </p>
 
       <h2>9. Ending use</h2>
-      <p>You can stop using FlyyLink at any time by unpairing your devices and uninstalling the apps.</p>
+      <p>You can stop using FlyLink at any time by unpairing your devices and uninstalling the apps.</p>
 
       <h2>10. Changes</h2>
       <p>
-        We may update these terms as FlyyLink changes. We will post the new version here with a new date. If you keep
+        We may update these terms as FlyLink changes. We will post the new version here with a new date. If you keep
         using FlyyLink after that, the new terms apply.
       </p>
 

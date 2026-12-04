@@ -6,7 +6,7 @@ using Microsoft.UI.Dispatching;
 
 namespace FlyyLink.Model;
 
-/// Whether this PC may use FlyyLink, and the sign-in card that unlocks it. Properties change on the UI thread.
+/// Whether this PC may use FlyLink, and the sign-in card that unlocks it. Properties change on the UI thread.
 public sealed class LicenceModel : Observable
 {
     private static readonly TimeSpan SyncEvery = TimeSpan.FromHours(6);
@@ -77,13 +77,13 @@ public sealed class LicenceModel : Observable
 
     public string Body => status switch
     {
-        LicenceStatus.Locked { Reason: LicenceLock.Offline } => "FlyyLink needs to check your licence.",
+        LicenceStatus.Locked { Reason: LicenceLock.Offline } => "FlyLink needs to check your licence.",
         LicenceStatus.Locked { Reason: LicenceLock.SignedOut } => "Start your free trial on our website, then sign in here with the same email.",
         _ => "Sign in with the email you used for your plan.",
     };
 
     /// The website button: a trial for someone new, otherwise the plans.
-    public string BuyTitle => status is LicenceStatus.Locked { Reason: LicenceLock.SignedOut } ? "Try it free" : "Buy FlyyLink";
+    public string BuyTitle => status is LicenceStatus.Locked { Reason: LicenceLock.SignedOut } ? "Try it free" : "Buy FlyLink";
 
     public bool CanRetry => status is LicenceStatus.Locked { Reason: LicenceLock.Offline };
 
@@ -259,9 +259,9 @@ public sealed class LicenceModel : Observable
         "bad_email" => "Please check the email address.",
         "bad_code" => "That code didn't work. Ask for a new one.",
         "too_many_codes" => "That's a lot of codes. Please try again in an hour.",
-        "no_licence" => "We couldn't find a FlyyLink plan for this email.",
-        "computer_limit" => $"You're already using FlyyLink on {Computers(limit)}. Remove one in your account to add this one.",
-        "offline" => "We couldn't reach FlyyLink. Please check your internet connection.",
+        "no_licence" => "We couldn't find a FlyLink plan for this email.",
+        "computer_limit" => $"You're already using FlyLink on {Computers(limit)}. Remove one in your account to add this one.",
+        "offline" => "We couldn't reach FlyLink. Please check your internet connection.",
         _ => "Something went wrong. Please try again.",
     };
 

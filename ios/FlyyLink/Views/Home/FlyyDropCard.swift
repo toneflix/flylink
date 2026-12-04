@@ -30,7 +30,7 @@ struct FlyyDropCard: View {
                         .font(.title3)
                         .foregroundStyle(Theme.accent)
                         .symbolEffect(.variableColor.iterative, options: .repeating)
-                    Text("Phones and computers with FlyyLink open show up here.")
+                    Text("Phones and computers with FlyLink open show up here.")
                         .font(.footnote)
                         .foregroundStyle(Theme.onSurfaceVariant)
                 }

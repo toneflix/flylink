@@ -17,7 +17,7 @@ const now = () => Math.floor(Date.now() / 1000);
 
 /**
  * Flutterwave at checkout for the countries it has payment plans for: the hosted checkout, the return from it,
- * and its webhooks, which reach FlyyLink through the Toneflix payment relay.
+ * and its webhooks, which reach FlyLink through the Toneflix payment relay.
  */
 export class Flutterwave {
   constructor(
@@ -59,7 +59,7 @@ export class Flutterwave {
       customer: { email },
       payment_plan: plan === "lifetime" ? undefined : price.id,
       meta: { app: "flyylink", plan },
-      customizations: { title: "FlyyLink" },
+      customizations: { title: "FlyLink" },
     });
 
     return Response.json({ url });
@@ -97,7 +97,7 @@ export class Flutterwave {
     return new Response(null, { status: 200 });
   }
 
-  /** Accepts a webhook carrying Flutterwave's secret hash and, when FlyyLink has a relay secret, the relay's signature. */
+  /** Accepts a webhook carrying Flutterwave's secret hash and, when FlyLink has a relay secret, the relay's signature. */
   private async verify(headers: Headers, body: string): Promise<void> {
     const { webhookHash, relaySecret } = this.config;
     if (!webhookHash) throw new HttpError(401, "bad_signature");

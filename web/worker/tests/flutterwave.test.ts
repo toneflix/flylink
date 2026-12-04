@@ -128,7 +128,7 @@ beforeEach(async () => {
     ASSETS: { fetch: async () => new Response("asset") } as unknown as Fetcher,
     RELEASES: {} as R2Bucket,
     LICENCES: testDatabase(),
-    MAIL_FROM: "FlyyLink <hello@flyylink.test>",
+    MAIL_FROM: "FlyLink <hello@flyylink.test>",
     SITE_URL: site,
     MAIL_MODE: "log",
     LICENCE_SIGNING_KEY: await signingKey(),
@@ -276,7 +276,7 @@ describe("Flutterwave licences", () => {
     expect(response.status).toBe(200);
   });
 
-  it("needs the relay's signature once FlyyLink has a relay secret", async () => {
+  it("needs the relay's signature once FlyLink has a relay secret", async () => {
     env.RELAY_SECRET = "relay";
     const { id } = await buy("annual");
     const payload = { event: "charge.completed", data: { id: Number(id) } };
@@ -309,7 +309,7 @@ describe("Flutterwave licences", () => {
     expect(((await account()) as { licence: { endsAt: number } }).licence.endsAt).toBeGreaterThan(Date.now() / 1000 + 20 * day);
   });
 
-  it("doesn't take another FlyyLink order's first payment for a renewal", async () => {
+  it("doesn't take another FlyLink order's first payment for a renewal", async () => {
     const first = await cameDue(3 * day);
     const other = await buy("monthly");
     listed.charges = [transactions.get(other.id)];

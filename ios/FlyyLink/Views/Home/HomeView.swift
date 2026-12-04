@@ -13,8 +13,8 @@ struct HomeView: View {
                     if model.localNetworkBlocked {
                         SetupCard(
                             icon: "wifi.exclamationmark",
-                            title: "Let FlyyLink use your Wi-Fi",
-                            hint: "Turn on Local Network for FlyyLink so it can find your computers and TVs.",
+                            title: "Let FlyLink use your Wi-Fi",
+                            hint: "Turn on Local Network for FlyLink so it can find your computers and TVs.",
                             button: "Open Settings"
                         ) {
                             if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
@@ -62,7 +62,7 @@ struct HomeView: View {
                         FlyyLinkMark()
                             .fill(FlyyLinkMark.gradient)
                             .frame(width: 26, height: 26)
-                        Text("FlyyLink").font(.title2.weight(.bold)).tracking(-0.5)
+                        Text("FlyLink").font(.title2.weight(.bold)).tracking(-0.5)
                     }
                     .accessibilityElement(children: .combine)
                 }
@@ -179,7 +179,7 @@ struct ConnectedHero: View {
     }
 }
 
-/// Shown while no paired device is connected: a pulse behind a laptop while FlyyLink looks.
+/// Shown while no paired device is connected: a pulse behind a laptop while FlyLink looks.
 struct SearchingHero: View {
     let hasNearby: Bool
     @State private var pulsing = false
@@ -203,7 +203,7 @@ struct SearchingHero: View {
                 .font(.title3.weight(.bold))
 
             if !hasNearby {
-                Text("Open FlyyLink on your computer or TV, and make sure it's on the same Wi-Fi as your \(LocalDevice.shared.defaultName).")
+                Text("Open FlyLink on your computer or TV, and make sure it's on the same Wi-Fi as your \(LocalDevice.shared.defaultName).")
                     .font(.subheadline)
                     .foregroundStyle(Theme.onSurfaceVariant)
                     .multilineTextAlignment(.center)

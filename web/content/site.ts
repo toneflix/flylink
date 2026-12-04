@@ -1,5 +1,5 @@
 export const site = {
-  name: "FlyyLink",
+  name: "FlyLink",
   tagline: "Your Android phone and your computer, finally on speaking terms.",
   description:
     "Use your Android phone from your Mac or PC: notifications, texts, calls, files, photos, screen mirroring and the clipboard. It's a remote for your TV, too.",

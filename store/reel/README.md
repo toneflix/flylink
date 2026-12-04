@@ -1,6 +1,6 @@
 # Product reel
 
-A 30 second video of the FlyyLink apps: texts, calls and files on a computer, a fast montage of the other scenes and the end card. It is cut on a 120 BPM grid with an original score by [reelly](https://www.npmjs.com/package/reelly), from `storyboard.json`.
+A 30 second video of the FlyLink apps: texts, calls and files on a computer, a fast montage of the other scenes and the end card. It is cut on a 120 BPM grid with an original score by [reelly](https://www.npmjs.com/package/reelly), from `storyboard.json`.
 
 The app screens are mock pages built from the promo scenes in `../promo/page` (`scenes.mjs` adds what moves on each one).
 

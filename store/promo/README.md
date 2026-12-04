@@ -1,6 +1,6 @@
 # Promo graphics
 
-Social media graphics for FlyyLink, with the post copy that goes with them in [POSTS.md](POSTS.md).
+Social media graphics for FlyLink, with the post copy that goes with them in [POSTS.md](POSTS.md).
 
 Each message (a theme in `page/promo.js`) is drawn in these sizes, in `images/`:
 

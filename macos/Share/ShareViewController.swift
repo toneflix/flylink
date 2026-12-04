@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// The "FlyyLink" entry in the Share menu. Collects what was shared and hands it to the app to send.
+/// The "FlyLink" entry in the Share menu. Collects what was shared and hands it to the app to send.
 @objc(ShareViewController)
 final class ShareViewController: NSViewController {
     private let collector = ShareCollector()
@@ -136,7 +136,7 @@ final class SendingView: NSView {
 
         let icon = NSHostingView(rootView: FlyyLinkMark().fill(FlyyLinkMark.gradient).frame(width: 34, height: 34))
 
-        let title = NSTextField(labelWithString: "Sending with FlyyLink")
+        let title = NSTextField(labelWithString: "Sending with FlyLink")
         title.font = .systemFont(ofSize: 13, weight: .semibold)
 
         let stack = NSStackView(views: [icon, title])

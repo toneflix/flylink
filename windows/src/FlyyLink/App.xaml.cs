@@ -32,13 +32,13 @@ public partial class App : Application
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
-        // Closing the panel only hides it; FlyyLink keeps running in the tray until Quit.
+        // Closing the panel only hides it; FlyLink keeps running in the tray until Quit.
         DispatcherShutdownMode = DispatcherShutdownMode.OnExplicitShutdown;
 
         var ui = DispatcherQueue.GetForCurrentThread();
         model = new AppModel(ui);
         panel = new PanelWindow(model);
-        tray = new TrayIcon(AppPaths.TrayIcon, "FlyyLink");
+        tray = new TrayIcon(AppPaths.TrayIcon, "FlyLink");
 
         tray.Clicked += () => panel.Toggle(tray.Bounds);
         tray.MenuRequested += ShowTrayMenu;
@@ -168,15 +168,15 @@ public partial class App : Application
         tray!.ShowBattery(phone?.Battery);
         tray.Tooltip = phone switch
         {
-            null => "FlyyLink",
-            { Battery: { } battery } => $"FlyyLink · {phone.Name} · {battery.Charge}%{(battery.IsCharging ? ", charging" : "")}",
-            _ => $"FlyyLink · {phone.Name}",
+            null => "FlyLink",
+            { Battery: { } battery } => $"FlyLink · {phone.Name} · {battery.Charge}%{(battery.IsCharging ? ", charging" : "")}",
+            _ => $"FlyLink · {phone.Name}",
         };
     }
 
     private void ShowTrayMenu()
     {
-        switch (tray!.ShowMenu(["Open FlyyLink", "Messages", "Photos", "Phone Photos folder", "Open Downloads", "Settings", null, "Quit FlyyLink"]))
+        switch (tray!.ShowMenu(["Open FlyLink", "Messages", "Photos", "Phone Photos folder", "Open Downloads", "Settings", null, "Quit FlyLink"]))
         {
             case 0:
                 panel!.ShowNear(tray.Bounds);

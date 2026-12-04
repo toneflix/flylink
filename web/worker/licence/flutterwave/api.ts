@@ -1,11 +1,11 @@
 export interface FlutterwaveConfig {
   secretKey: string;
   webhookHash: string;
-  /** The payment relay's secret for FlyyLink. When set, every webhook must carry its `X-Relay-Signature`. */
+  /** The payment relay's secret for FlyLink. When set, every webhook must carry its `X-Relay-Signature`. */
   relaySecret?: string;
 }
 
-/** A payment plan made in Flutterwave's dashboard. Its amount and currency are what FlyyLink charges. */
+/** A payment plan made in Flutterwave's dashboard. Its amount and currency are what FlyLink charges. */
 export interface PaymentPlan {
   id: number;
   amount: number;

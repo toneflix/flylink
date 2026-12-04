@@ -525,7 +525,7 @@ public sealed class AppModel : Observable, IDeviceDelegate
         }
     }
 
-    /// Whether the phone runs a FlyyLink that lets computers browse its storage, with the feature on.
+    /// Whether the phone runs a FlyLink that lets computers browse its storage, with the feature on.
     public bool SharesFiles(string id) =>
         connected[id] is { } device
         && device.Link.Identity.IncomingCapabilities.Contains(PacketType.FilesRequest)
@@ -719,7 +719,7 @@ public sealed class AppModel : Observable, IDeviceDelegate
         link = null;
         iphones?.Dispose();
         iphones = null;
-        foreach (var device in connected.All) device.Link.Close("FlyyLink stopped");
+        foreach (var device in connected.All) device.Link.Close("FlyLink stopped");
     }
 
     /// Something was copied on this PC.
@@ -1064,7 +1064,7 @@ public sealed class AppModel : Observable, IDeviceDelegate
             : new Activity(ActivityKind.Text, $"“{(trimmed.Length > 60 ? trimmed[..60] : trimmed)}”", $"Copied to {device.Name}"));
     }
 
-    /// Files, text and tel: links handed over by Windows. Right after FlyyLink starts no phone is connected yet,
+    /// Files, text and tel: links handed over by Windows. Right after FlyLink starts no phone is connected yet,
     /// so files and text wait a moment for a paired device before the share window offers devices nearby,
     /// and a number waits up to a minute for a phone.
     public void Handover(IReadOnlyList<string> files, string? number, string? text = null)

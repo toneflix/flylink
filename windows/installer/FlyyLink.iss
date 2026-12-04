@@ -6,7 +6,7 @@
   #define AppVersion "0.1.0"
 #endif
 
-#define AppName "FlyyLink"
+#define AppName "FlyLink"
 #define AppExe "FlyyLink.exe"
 #define Publish "..\publish\FlyyLink"
 
@@ -39,7 +39,7 @@ CloseApplications=force
 RestartApplications=no
 
 [Tasks]
-Name: "startup"; Description: "Start FlyyLink when I sign in to Windows"
+Name: "startup"; Description: "Start FlyLink when I sign in to Windows"
 
 [Files]
 Source: "{#Publish}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -47,20 +47,22 @@ Source: "{#Publish}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs cr
 [InstallDelete]
 ; A fresh copy of the app each time, so files a newer version dropped don't linger.
 Type: filesandordirs; Name: "{app}\*"
+; The old FlyyLink Start menu shortcut.
+Type: files; Name: "{userprograms}\FlyyLink.lnk"
 
 [Icons]
 Name: "{userprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"; Comment: "Your Android phone on this PC"
 
 [Run]
-; Also runs after a silent update, which starts FlyyLink again.
-Filename: "{app}\{#AppExe}"; Description: "Open FlyyLink"; Flags: nowait postinstall
+; Also runs after a silent update, which starts FlyLink again.
+Filename: "{app}\{#AppExe}"; Description: "Open FlyLink"; Flags: nowait postinstall
 
 [UninstallRun]
 Filename: "{sys}\taskkill.exe"; Parameters: "/im {#AppExe} /f"; Flags: runhidden; RunOnceId: "StopFlyyLink"
 Filename: "{sys}\taskkill.exe"; Parameters: "/im FlyyLink.BrowserHost.exe /f"; Flags: runhidden; RunOnceId: "StopBrowserHost"
 
 [Registry]
-; FlyyLink writes these itself on launch. Listed here so uninstalling removes them.
+; FlyLink writes these itself on launch. Listed here so uninstalling removes them.
 Root: HKCU; Subkey: "Software\Classes\*\shell\FlyyLink.Send"; Flags: uninsdeletekey dontcreatekey
 Root: HKCU; Subkey: "Software\Classes\FlyyLink.tel"; Flags: uninsdeletekey dontcreatekey
 Root: HKCU; Subkey: "Software\FlyyLink"; Flags: uninsdeletekey dontcreatekey

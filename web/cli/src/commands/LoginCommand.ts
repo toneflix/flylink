@@ -10,7 +10,7 @@ export class LoginCommand extends CliCommand {
     {--new-key : Replace this machine's key with a new one}
   `;
 
-  description = "Connect this machine to the FlyyLink server";
+  description = "Connect this machine to the FlyLink server";
 
   async handle() {
     const url = ConfigStore.normalizeUrl(String(this.option("url") || ConfigStore.defaultUrl));

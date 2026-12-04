@@ -25,7 +25,7 @@
   // PADDLE_CLIENT_TOKEN and the PADDLE_PRICE_* ids are dashboard variables,
   // not listed here, because a var in this file replaces the dashboard's on every deploy. See docs/LICENCES.md.
   "vars": {
-    "MAIL_FROM": "FlyyLink <hello@toneflix.net>",
+    "MAIL_FROM": "FlyLink <hello@toneflix.net>",
     "SITE_URL": "https://flyylink.toneflix.net",
   },
   "keep_vars": true,

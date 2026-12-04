@@ -3,7 +3,7 @@ using Microsoft.Win32;
 
 namespace FlyyLink.Shell;
 
-/// Keeps FlyyLink up to date with WinSparkle, which reads the signed update feed on the website and installs new versions.
+/// Keeps FlyLink up to date with WinSparkle, which reads the signed update feed on the website and installs new versions.
 internal sealed class Updater
 {
     private const string Feed = "https://flyylink.toneflix.net/updates/windows/appcast.xml";
@@ -50,7 +50,7 @@ internal sealed class Updater
         running = true;
     }
 
-    /// Shows WinSparkle's window, which says whether FlyyLink is up to date. Builds that can't update open the download page.
+    /// Shows WinSparkle's window, which says whether FlyLink is up to date. Builds that can't update open the download page.
     public void Check()
     {
         if (running) WinSparkle.CheckUpdateWithUI();

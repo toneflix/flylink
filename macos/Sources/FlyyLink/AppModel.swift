@@ -19,7 +19,7 @@ struct DeviceState: Identifiable, Equatable {
     let signal: CellSignal?
     let media: NowPlaying?
     let location: PhoneLocation?
-    /// Runs FlyyLink with FlyyDrop, so files can go to it without pairing.
+    /// Runs FlyLink with FlyyDrop, so files can go to it without pairing.
     var canFlyyDrop = false
     /// What the phone has turned on. Everything, for devices that don't say.
     var features = PhoneFeatures.all
@@ -42,7 +42,7 @@ final class AppModel: ObservableObject {
 
     @Published private(set) var devices: [DeviceState] = []
     @Published private(set) var error: String?
-    /// True while macOS stops FlyyLink from reaching the local network, so the phone can't be found.
+    /// True while macOS stops FlyLink from reaching the local network, so the phone can't be found.
     @Published private(set) var localNetworkBlocked = false
     @Published private(set) var recent: [Activity] = []
     @Published private(set) var clipboardSyncedAt: Date?
@@ -114,7 +114,7 @@ final class AppModel: ObservableObject {
 
     /// ⌃⌥ shortcuts for the shown phone that work from any app.
     private(set) lazy var shortcuts = GlobalShortcuts([
-        .init(keyCode: kVK_ANSI_A, symbol: "⌃⌥A", title: "Open FlyyLink") { MenuBarPanel.toggle() },
+        .init(keyCode: kVK_ANSI_A, symbol: "⌃⌥A", title: "Open FlyLink") { MenuBarPanel.toggle() },
         .init(keyCode: kVK_ANSI_C, symbol: "⌃⌥C", title: "Send clipboard") { [weak self] in
             if let id = self?.primaryId { self?.sendClipboard(to: id) }
         },
@@ -129,7 +129,7 @@ final class AppModel: ObservableObject {
         },
     ])
 
-    /// Looks for new versions of FlyyLink.
+    /// Looks for new versions of FlyLink.
     let updater = AppUpdater()
 
     /// Whether this Mac may connect, and the sign-in card.
@@ -142,7 +142,7 @@ final class AppModel: ObservableObject {
     static let downloads = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first
         ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Downloads")
 
-    /// Notification Center only works when FlyyLink runs as a bundled app.
+    /// Notification Center only works when FlyLink runs as a bundled app.
     let notificationsAvailable = NotificationPlugin.isAvailable
 
     let identity: DeviceIdentity
@@ -514,7 +514,7 @@ final class AppModel: ObservableObject {
         }
     }
 
-    /// False until FlyyLink has Full Disk Access, which reading Notification Center needs.
+    /// False until FlyLink has Full Disk Access, which reading Notification Center needs.
     @Published private(set) var canReadNotifications = false
 
         /// Whether this Mac passes its phones' notifications and calls to its other computers, and shows theirs.
@@ -805,7 +805,7 @@ final class AppModel: ObservableObject {
         guard blocked != localNetworkBlocked else { return }
 
         localNetworkBlocked = blocked
-        if blocked { log.error("macOS blocked the identity broadcast; Local Network access is off for FlyyLink") }
+        if blocked { log.error("macOS blocked the identity broadcast; Local Network access is off for FlyLink") }
     }
 
     func openLocalNetworkSettings() {
@@ -1181,6 +1181,6 @@ extension AppModel: DeviceDelegate {
 }
 
 private extension Device {
-    /// Runs a FlyyLink that lets computers browse its storage, with the feature on.
+    /// Runs a FlyLink that lets computers browse its storage, with the feature on.
     var sharesFiles: Bool { link.identity.incomingCapabilities.contains(PacketType.filesRequest) && features.contains(.files) }
 }

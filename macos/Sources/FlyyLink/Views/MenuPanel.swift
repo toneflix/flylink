@@ -37,7 +37,7 @@ struct MenuPanel: View {
         if model.localNetworkBlocked {
             Banner(
                 icon: .wifi,
-                text: "Turn on FlyyLink under Local Network so your devices can find this Mac.",
+                text: "Turn on FlyLink under Local Network so your devices can find this Mac.",
                 action: ("Open Settings", model.openLocalNetworkSettings)
             )
         }
@@ -124,7 +124,7 @@ private struct PanelHeader: View {
     var body: some View {
         HStack(spacing: 10) {
             AppGlyph()
-            Text("FlyyLink")
+            Text("FlyLink")
                 .font(.system(size: 15, weight: .bold))
             Spacer()
             Menu {
@@ -137,8 +137,8 @@ private struct PanelHeader: View {
                 }
 
                 Divider()
-                Text("FlyyLink \(model.updater.version)")
-                Button("Quit FlyyLink") { NSApplication.shared.terminate(nil) }
+                Text("FlyLink \(model.updater.version)")
+                Button("Quit FlyLink") { NSApplication.shared.terminate(nil) }
             } label: {
                 Image(lucide: .settings, size: 14, weight: .medium)
                     .foregroundStyle(.secondary)
@@ -198,7 +198,7 @@ private struct SearchingCard: View {
                 Text(hasNearby ? "Choose a device to pair" : "Looking for your devices")
                     .font(.system(size: 16, weight: .bold))
                 if !hasNearby {
-                    Text("Open FlyyLink on your phone or TV and make sure it's on the same Wi-Fi.")
+                    Text("Open FlyLink on your phone or TV and make sure it's on the same Wi-Fi.")
                         .font(.system(size: 12))
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)

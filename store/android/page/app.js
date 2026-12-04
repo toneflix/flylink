@@ -1,4 +1,4 @@
-/** Builds the FlyyLink Android screens as HTML, mirroring the Compose layouts in android/app. */
+/** Builds the FlyLink Android screens as HTML, mirroring the Compose layouts in android/app. */
 class AndroidApp {
   /** A plain app has no system status bar and no cast icon, for stores that reject Google look-alikes. */
   constructor(assets, { dark = false, time = '19:31', roomy = false, plain = false } = {}) {
@@ -38,7 +38,7 @@ class AndroidApp {
   }
 
   header() {
-    return `<div class="header"><img src="${this.assets.mark}"><span class="name">FlyyLink</span>${this.icon('settings')}</div>`;
+    return `<div class="header"><img src="${this.assets.mark}"><span class="name">FlyLink</span>${this.icon('settings')}</div>`;
   }
 
   laptop(width, menu = false) {

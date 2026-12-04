@@ -5,6 +5,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <Company>Toneflix</Company>
-    <Product>FlyyLink</Product>
+    <Product>FlyLink</Product>
   </PropertyGroup>
 </Project>

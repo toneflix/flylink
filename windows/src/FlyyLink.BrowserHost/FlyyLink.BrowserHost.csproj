@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- The native messaging host browsers start for the FlyyLink add-on. Published as one file next to FlyyLink.exe. -->
+  <!-- The native messaging host browsers start for the FlyLink add-on. Published as one file next to FlyyLink.exe. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>

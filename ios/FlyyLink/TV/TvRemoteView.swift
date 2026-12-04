@@ -2,7 +2,7 @@ import FlyyLinkKit
 import SwiftUI
 import UIKit
 
-/// A remote for a paired FlyyLink TV: what's playing, the arrows and OK or a touchpad, Back, Home, volume, and a field
+/// A remote for a paired FlyLink TV: what's playing, the arrows and OK or a touchpad, Back, Home, volume, and a field
 /// that types on the TV.
 struct TvRemoteView: View {
     let device: Device

@@ -1,6 +1,6 @@
 import Foundation
 
-/// What FlyyLink and its Finder extension say to each other about a phone's storage, one line of JSON each way over
+/// What FlyLink and its Finder extension say to each other about a phone's storage, one line of JSON each way over
 /// a local socket. Built into both the app and the extension.
 enum PhoneDriveMessage {
     enum Action: String, Codable {

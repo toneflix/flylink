@@ -18,7 +18,7 @@ let url: string;
 const env = {
   ASSETS: { fetch: async () => new Response("site") },
   LICENCES: testDatabase(),
-  MAIL_FROM: "FlyyLink <hello@flyylink.test>",
+  MAIL_FROM: "FlyLink <hello@flyylink.test>",
   SITE_URL: "https://flyylink.test",
   MAIL_MODE: "log",
   CODE_SECRET: "test",

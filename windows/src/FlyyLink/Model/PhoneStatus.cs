@@ -13,7 +13,7 @@ internal sealed record PhoneStatus(IReadOnlyList<PhoneStatus.Phone> Phones)
 
     public static PhoneStatus Empty { get; } = new([]);
 
-    /// The same phones, none of them connected, for when FlyyLink quits.
+    /// The same phones, none of them connected, for when FlyLink quits.
     public PhoneStatus Disconnected() => new(Phones.Select(p => p with { IsConnected = false }).ToList());
 
     public bool Matches(PhoneStatus other) => Phones.SequenceEqual(other.Phones);

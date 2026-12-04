@@ -2,13 +2,13 @@ using Microsoft.Win32;
 
 namespace FlyyLink.Shell;
 
-/// Starting FlyyLink when the user signs in, through the per-user Run key.
+/// Starting FlyLink when the user signs in, through the per-user Run key.
 internal static class Startup
 {
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     private const string Name = "FlyyLink";
 
-    /// Passed when Windows starts FlyyLink, so it stays in the tray instead of opening the panel.
+    /// Passed when Windows starts FlyLink, so it stays in the tray instead of opening the panel.
     public const string BackgroundArgument = "--background";
 
     public static bool IsEnabled

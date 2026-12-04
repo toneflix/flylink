@@ -1,6 +1,6 @@
-# FlyyLink for Windows
+# FlyLink for Windows
 
-A tray app that pairs with the FlyyLink Android app over the same protocol as the Mac app.
+A tray app that pairs with the FlyLink Android app over the same protocol as the Mac app.
 
 - `src/FlyyLink.Core`: the protocol in C# (.NET 8), mirroring `macos/Sources/FlyyLinkKit` and `android/protocol`. Builds and tests on any OS.
 - `src/FlyyLink`: the WinUI 3 app. A tray icon opens a panel like the Mac menu bar panel.

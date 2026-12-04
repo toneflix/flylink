@@ -53,7 +53,7 @@ struct QuickTiles: View {
 }
 
 extension QuickTiles {
-    /// TVs running FlyyLink take the TV remote; computers the touchpad and keyboard.
+    /// TVs running FlyLink take the TV remote; computers the touchpad and keyboard.
     private var hasRemote: Bool {
         guard device.isPaired, let connected = model.device(device.id) else { return false }
 

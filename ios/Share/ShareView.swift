@@ -1,7 +1,7 @@
 import FlyyLinkKit
 import SwiftUI
 
-/// The share sheet's FlyyLink card: what is being sent, the devices to send it to, then how it went.
+/// The share sheet's FlyLink card: what is being sent, the devices to send it to, then how it went.
 struct ShareView: View {
     @ObservedObject var model: ShareModel
 
@@ -26,7 +26,7 @@ struct ShareView: View {
                 .fill(FlyyLinkMark.gradient)
                 .frame(width: 28, height: 28)
             VStack(alignment: .leading, spacing: 1) {
-                Text("Send with FlyyLink").font(.headline)
+                Text("Send with FlyLink").font(.headline)
                 if !model.items.summary.isEmpty {
                     Text(model.items.summary).font(.footnote).foregroundStyle(.secondary).lineLimit(1)
                 }
@@ -84,7 +84,7 @@ struct ShareView: View {
             VStack(spacing: 10) {
                 ProgressView()
                 Text("Looking for devices nearby…").font(.headline)
-                Text("Open FlyyLink on the other device and keep it on the same Wi-Fi.")
+                Text("Open FlyLink on the other device and keep it on the same Wi-Fi.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)

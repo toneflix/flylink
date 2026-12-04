@@ -1,4 +1,4 @@
-/** The computer side of the promo graphics: a laptop and a TV holding FlyyLink windows, drawn so they read as any brand's. */
+/** The computer side of the promo graphics: a laptop and a TV holding FlyLink windows, drawn so they read as any brand's. */
 class Computer {
   /** The desktop is laid out at 1280x800 and scaled into the laptop's screen. */
   static DESKTOP = { width: 1280, height: 800 };

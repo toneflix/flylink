@@ -1,6 +1,6 @@
-# FlyyLink browser add-on
+# FlyLink browser add-on
 
-One add-on for Chrome, Edge, Brave, Firefox and other browsers built on Chrome. It talks to the FlyyLink app on the same computer.
+One add-on for Chrome, Edge, Brave, Firefox and other browsers built on Chrome. It talks to the FlyLink app on the same computer.
 
 ```sh
 npm test            # tests for the shared code

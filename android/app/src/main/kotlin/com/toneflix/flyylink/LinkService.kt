@@ -197,7 +197,7 @@ class LinkService : Service() {
         }
     }
 
-    /** Drops every connection and stops FlyyLink until the app is opened again. */
+    /** Drops every connection and stops FlyLink until the app is opened again. */
     class DisconnectReceiver : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) = stop(context)
     }
@@ -208,7 +208,7 @@ class LinkService : Service() {
 
         private val _running = MutableStateFlow(false)
 
-        /** False after Disconnect or Stop, until something starts FlyyLink again. */
+        /** False after Disconnect or Stop, until something starts FlyLink again. */
         val running: StateFlow<Boolean> = _running.asStateFlow()
 
         fun start(context: Context) {

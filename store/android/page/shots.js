@@ -133,7 +133,7 @@ class FeatureGraphic {
       <div class="laptop-wrap app" style="width:auto;height:auto;background:none">${app.laptop(270, true)}</div>
       <div class="device">${phone.render(screen)}</div>
       <div class="copy">
-        <div class="brand"><img src="${assets.mark}"><span>FlyyLink</span></div>
+        <div class="brand"><img src="${assets.mark}"><span>FlyLink</span></div>
         <div class="headline">${this.title}<br><span class="accent">on your Mac and PC</span></div>
         <div class="sub">Texts, calls, notifications and files.</div>
       </div>

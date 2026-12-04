@@ -88,7 +88,7 @@ beforeEach(async () => {
     ASSETS: { fetch: async () => new Response("asset") } as unknown as Fetcher,
     RELEASES: {} as R2Bucket,
     LICENCES: testDatabase(),
-    MAIL_FROM: "FlyyLink <hello@flyylink.test>",
+    MAIL_FROM: "FlyLink <hello@flyylink.test>",
     SITE_URL: site,
     MAIL_MODE: "log",
     LICENCE_SIGNING_KEY: await signingKey(),

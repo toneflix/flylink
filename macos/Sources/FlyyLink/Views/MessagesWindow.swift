@@ -122,7 +122,7 @@ private struct EmptyDetail: View {
             Text(hasPhone ? "Choose a conversation" : "Your phone isn't connected")
                 .font(.system(size: 17, weight: .semibold))
             if !hasPhone {
-                Text("Open FlyyLink on your phone and make sure it's on the same Wi-Fi.")
+                Text("Open FlyLink on your phone and make sure it's on the same Wi-Fi.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }

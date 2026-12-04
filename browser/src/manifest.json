@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "FlyyLink",
-  "short_name": "FlyyLink",
+  "name": "FlyLink",
+  "short_name": "FlyLink",
   "version": "1.0.0",
   "description": "Use your phone from the browser: fill sign-in codes, call and text from links, send pages and files, and control tabs from your phone.",
   "homepage_url": "https://flyylink.toneflix.net",
@@ -13,7 +13,7 @@
     "128": "icons/icon-128.png"
   },
   "action": {
-    "default_title": "FlyyLink",
+    "default_title": "FlyLink",
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",

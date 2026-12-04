@@ -12,7 +12,7 @@ internal sealed class LicenceServerException(string code, int? limit = null) : E
     public int? Limit { get; } = limit;
 }
 
-/// Talks to the licence API on the FlyyLink website.
+/// Talks to the licence API on the FlyLink website.
 internal sealed class LicenceServer
 {
     public const string Site = "https://flyylink.toneflix.net";

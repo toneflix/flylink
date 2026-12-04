@@ -108,8 +108,8 @@ private struct BlockedCard: View {
                 .background(Theme.gold.opacity(0.18), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
 
             Text(isMac
-                 ? LocalizedStringKey("On your Mac, allow FlyyLink in Accessibility settings, then turn on Let my devices control this Mac.")
-                 : LocalizedStringKey("On your PC, turn on Let my devices control this PC in FlyyLink."))
+                 ? LocalizedStringKey("On your Mac, allow FlyLink in Accessibility settings, then turn on Let my devices control this Mac.")
+                 : LocalizedStringKey("On your PC, turn on Let my devices control this PC in FlyLink."))
                 .font(.subheadline)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
