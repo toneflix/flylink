@@ -112,7 +112,7 @@ export default function TermsPage() {
       <h2>10. Changes</h2>
       <p>
         We may update these terms as FlyLink changes. We will post the new version here with a new date. If you keep
-        using FlyyLink after that, the new terms apply.
+        using FlyLink after that, the new terms apply.
       </p>
 
       <h2>11. Governing law</h2>
