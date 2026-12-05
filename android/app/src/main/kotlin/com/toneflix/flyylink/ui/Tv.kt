@@ -164,7 +164,7 @@ private fun TvIntro(tvName: String, paired: List<DeviceState>, modifier: Modifie
     Column(modifier, verticalArrangement = Arrangement.spacedBy(18.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Image(painterResource(R.drawable.ic_flyylink_logo), contentDescription = null, modifier = Modifier.size(40.dp))
-            Text("FLYYLINK", fontSize = 15.sp, fontWeight = FontWeight.Medium, letterSpacing = 6.sp, color = Toneflix.gold)
+            Text("FLYLINK", fontSize = 15.sp, fontWeight = FontWeight.Medium, letterSpacing = 6.sp, color = Toneflix.gold)
         }
 
         Spacer(Modifier.height(24.dp))
