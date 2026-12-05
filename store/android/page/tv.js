@@ -59,7 +59,7 @@ class TvApp {
 
     return `<div class="tv-home">
       <div class="intro">
-        <div class="brand"><img src="${this.assets.mark}"><span>FLYYLINK</span></div>
+        <div class="brand"><img src="${this.assets.mark}"><span>FLYLINK</span></div>
         <div class="hero-art">${this.tvArt(220, `<div class="tv-glow"><img src="${this.assets.mark}"></div>`)}</div>
         <div class="tv-name">${name}</div>
         <div class="tv-status"><span class="dot ${dot}"></span>${status}</div>

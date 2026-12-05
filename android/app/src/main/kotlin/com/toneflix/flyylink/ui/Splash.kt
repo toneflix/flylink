@@ -50,7 +50,7 @@ fun SplashOverlay() {
             Image(painterResource(R.drawable.ic_flyylink_logo), contentDescription = null, modifier = Modifier.size(MarkSize))
 
             AnimatedVisibility(wordmark, Modifier.offset(y = MarkSize / 2 + 34.dp), enter = fadeIn(tween(400))) {
-                Text("FLYYLINK", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Medium, letterSpacing = 9.sp)
+                Text("FLYLINK", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Medium, letterSpacing = 9.sp)
             }
         }
     }
