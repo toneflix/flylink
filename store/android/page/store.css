@@ -17,6 +17,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body { background: var(--night); }
+body:has(.canvas.site) { background: none; }
 
 /* The store canvas: dark backdrop, logo, headline and the phone. */
 
@@ -33,6 +34,8 @@ body { background: var(--night); }
 }
 
 .canvas.shot { width: 1080px; height: 1920px; }
+
+.canvas.site { background: none; }
 
 .shot .mark { position: absolute; top: 92px; left: 50%; width: 92px; height: 92px; transform: translateX(-50%); }
 

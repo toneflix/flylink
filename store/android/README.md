@@ -9,6 +9,7 @@ The feature graphic and phone, tablet and TV screenshots for the Play Store list
 - `amazon/`: the Amazon Appstore set. `promo.png` (1024 x 500), phone `screenshots/*.png` (1080 x 1920), and `tablet/7-inch/*.png` (1200 x 1920) and `tablet/10-inch/*.png` (1600 x 2560). Amazon rejects anything that looks like Google's, so these never say "Android" (set `amazonLines` in `page/shots.js` for any headline that does), and the phone has no camera, status bar or cast icon. No store image names Google devices or other brands' apps.
 - `tv/banner.png`: the 1280 x 720 Android TV banner.
 - `tv/screenshots/*.png`: 1920 x 1080 Android TV screenshots, in listing order.
+- `../../web/public/screens/android-home.png`, `flyydrop.png` and `tv-remote.png`: the website's phone screens, a bare phone with no backdrop (`SITE_SHOTS` in `page/shots.js`).
 
 The run also writes the TV launcher banner inside the app, `android/app/src/main/res/drawable-xhdpi/tv_banner.png` (320 x 180).
 

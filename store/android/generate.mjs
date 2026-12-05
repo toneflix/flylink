@@ -1,4 +1,4 @@
-// Renders the Google Play feature graphic and phone, tablet and TV screenshots from page/.
+// Renders the Google Play feature graphic, phone, tablet and TV screenshots and the website's phone screens from page/.
 // Run from this folder: npm install && npm run generate
 import { mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -44,7 +44,7 @@ class Renderer {
       await page.evaluate(() => document.fonts.ready);
 
       const out = this.outputs(id);
-      await page.locator('.canvas').screenshot({ path: out });
+      await page.locator('.canvas').screenshot({ path: out, omitBackground: true });
       console.log(`wrote ${out}`);
     }
 
@@ -52,8 +52,9 @@ class Renderer {
   }
 }
 
-/** Where each graphic goes: the TV banner inside the app is the launcher's, the rest are for the listing. */
+/** Where each graphic goes: the TV banner inside the app is the launcher's, site shots are the website's, the rest are for the listing. */
 function outputFor(id) {
+  if (id.startsWith('site-')) return join(ROOT, `web/public/screens/${id.slice('site-'.length)}.png`);
   if (id === 'feature-graphic') return join(HERE, 'feature-graphic.png');
   if (id === 'amazon-promo') return join(HERE, 'amazon/promo.png');
   if (id.startsWith('amazon-phone-')) return join(HERE, `amazon/screenshots/${id.slice('amazon-phone-'.length)}.png`);

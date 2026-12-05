@@ -141,6 +141,23 @@ class FeatureGraphic {
   }
 }
 
+/** A bare phone on a clear background, for the website's feature sections. */
+class SiteShot {
+  constructor(id, screenWidth, screenHeight, screen) {
+    this.id = `site-${id}`;
+    this.phone = new Phone(screenWidth, screenHeight);
+    this.screen = screen;
+
+    const bezel = 36 * screenWidth / 800;
+    this.width = Math.round(screenWidth + bezel);
+    this.height = Math.round(screenHeight + bezel);
+  }
+
+  render(assets) {
+    return `<div class="canvas site" style="width:${this.width}px;height:${this.height}px">${this.phone.render(this.screen(new AndroidApp(assets)))}</div>`;
+  }
+}
+
 const FLOWING = 'Syncing';
 
 /** The listing screenshots, in order. Each is drawn on a phone and on both tablet sizes. */
@@ -246,10 +263,28 @@ const SHOTS = SCREENS.map((spec) => new StoreShot(spec));
 const AMAZON_SHOTS = SCREENS.map((spec) => new StoreShot(spec, 'amazon'));
 const TABLET_SHOTS = Object.keys(TabletShot.FORMATS).flatMap((format) => SCREENS.map((spec) => new TabletShot(spec, format)));
 
+const SITE_SHOTS = [
+  new SiteShot('android-home', 660, 1440, (app) => app.screen(app.home([
+    app.carousel(['MacBook Pro', 'Work PC']),
+    app.tiles(),
+    app.recent([
+      { icon: 'file-text', title: 'Q3-report.xlsx', detail: 'From Work PC · Saved to Downloads', when: '3 min. ago' },
+      { icon: 'image', title: 'IMG_2041.jpg', detail: 'From MacBook Pro · Saved to Downloads', when: '8 min. ago' },
+      { icon: 'link', title: 'Link from MacBook Pro', detail: 'From MacBook Pro · Tap to open', when: '12 min. ago' },
+    ]),
+  ]))),
+  new SiteShot('flyydrop', 800, 1372, (app) => app.screen(
+    app.home([app.hero('MacBook Pro', FLOWING), app.tiles()]),
+    app.flyyDropSheet("Ada's phone", { title: '3 photos · 12.4 MB', detail: 'IMG_2207.jpg, IMG_2208.jpg, IMG_2210.jpg' }),
+  )),
+  new SiteShot('tv-remote', 800, 1398, (app) => app.screen(app.remote('Living room TV', { title: 'Midnight City', artist: 'M83' }))),
+];
+
 const GRAPHICS = [
   new FeatureGraphic(),
   new FeatureGraphic('amazon-promo', 'Your phone,', true),
   ...SHOTS,
   ...AMAZON_SHOTS,
   ...TABLET_SHOTS,
+  ...SITE_SHOTS,
 ];
