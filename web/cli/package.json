@@ -4,6 +4,11 @@
   "type": "module",
   "version": "0.0.0",
   "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/toneflix/flylink.git",
+    "directory": "web/cli"
+  },
   "bin": {
     "flyylink-cli": "./dist/index.js"
   },
