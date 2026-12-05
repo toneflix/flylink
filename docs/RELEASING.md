@@ -61,7 +61,7 @@ It signs automatically with an App Store Connect API key, so there is no certifi
 
 `flyylink-cli` is released on its own, to npm as `@toneflix/flyylink-cli`. Push a tag like `cli-1.2.3` (a pre-release such as `cli-1.3.0-beta.1` goes out under the `next` tag), or run the **Publish flyylink-cli** workflow by hand with a version. `.github/workflows/publish-cli.yml` type-checks and tests the CLI against the worker, sets the version from the tag and publishes through npm trusted publishing, so it needs no npm token. App release tags don't publish it. Install and use are in [ADMIN.md](ADMIN.md).
 
-On npmjs.com, `@toneflix/flyylink-cli` > Settings > Trusted Publisher must name GitHub Actions with owner `toneflix`, repository `flyylink`, workflow `publish-cli.yml` and no environment.
+On npmjs.com, `@toneflix/flyylink-cli` > Settings > Trusted Publisher must name GitHub Actions with owner `toneflix`, repository `flylink`, workflow `publish-cli.yml` and no environment.
 
 ## Where files go
 
