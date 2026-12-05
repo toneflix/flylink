@@ -19,7 +19,7 @@ public final class BrowserHostRelay: @unchecked Sendable {
 
     public var retryDelay: TimeInterval = 2
 
-    /// Opens FlyyLink when the add-on asks with `launch`, such as from its "Open FlyyLink" button.
+    /// Opens FlyLink when the add-on asks with `launch`, such as from its "Open FlyLink" button.
     public var launch: (() -> Void)?
 
     public init(input: FileHandle, output: FileHandle, endpoint: @escaping () -> BrowserEndpoint?) {

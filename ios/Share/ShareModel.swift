@@ -54,7 +54,7 @@ final class ShareModel: ObservableObject {
 
         Task {
             items = await SharedItems.load(providers)
-            stage = items.isEmpty ? .failed("There's nothing here FlyyLink can send.") : .choosing
+            stage = items.isEmpty ? .failed("There's nothing here FlyLink can send.") : .choosing
         }
     }
 

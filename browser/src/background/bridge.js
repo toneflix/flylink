@@ -1,10 +1,10 @@
 const api = globalThis.browser ?? globalThis.chrome;
 
-/** The native messaging host's name, which the FlyyLink app registers with each browser. */
+/** The native messaging host's name, which the FlyLink app registers with each browser. */
 export const HOST = 'com.toneflix.flyylink';
 
 /**
- * The line to the FlyyLink app on this computer, through the host the app installs. Reconnects by itself and
+ * The line to the FlyLink app on this computer, through the host the app installs. Reconnects by itself and
  * reports whether the app is missing, closed, signed out or ready.
  */
 export class Bridge {

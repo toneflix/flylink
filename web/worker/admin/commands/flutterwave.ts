@@ -59,7 +59,7 @@ export class FlutterwaveCommands extends CommandGroup {
 
       try {
         const created = await this.api.createPaymentPlan({
-          name: `FlyyLink ${names[plan]} (${currency})`,
+          name: `FlyLink ${names[plan]} (${currency})`,
           amount,
           currency,
           interval: plan === "monthly" ? "monthly" : "yearly",

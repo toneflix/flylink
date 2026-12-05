@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// FlyyLink in the share sheet. It links to paired devices itself, so sharing works even while the app isn't open.
+/// FlyLink in the share sheet. It links to paired devices itself, so sharing works even while the app isn't open.
 final class ShareViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()

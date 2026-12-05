@@ -26,8 +26,8 @@ export class Emails {
 
   signInCode(code: string, minutes: number): Email {
     return {
-      subject: `${code} is your FlyyLink code`,
-      text: `Your FlyyLink sign-in code is ${code}.\n\nIt works for ${minutes} minutes.`,
+      subject: `${code} is your FlyLink code`,
+      text: `Your FlyLink sign-in code is ${code}.\n\nIt works for ${minutes} minutes.`,
       html: this.layout(
         `Your code is ${code}`,
         `<p style="margin:0 0 6px;font-size:22px;line-height:30px;font-weight:800;color:${colors.text};">Your sign-in code</p>
@@ -37,7 +37,7 @@ export class Emails {
     };
   }
 
-  /** A message from the FlyyLink team, with paragraphs and an optional button. */
+  /** A message from the FlyLink team, with paragraphs and an optional button. */
   notice(subject: string, paragraphs: string[], link?: { url: string; text: string }): Email {
     const button = link
       ? `<p style="margin:8px 0 0;"><a href="${Emails.escape(link.url)}" style="display:inline-block;padding:12px 22px;border-radius:12px;background:${colors.cyan};color:${colors.surface};font-size:15px;font-weight:700;text-decoration:none;">${Emails.escape(link.text)}</a></p>`
@@ -69,7 +69,7 @@ export class Emails {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light only">
-<title>FlyyLink</title>
+<title>FlyLink</title>
 </head>
 <body style="margin:0;padding:0;background:${colors.bg};font-family:${font};">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${preview}</div>
@@ -80,7 +80,7 @@ export class Emails {
         <tr>
           <td bgcolor="${colors.gold}" style="padding:22px 28px;border-radius:22px 22px 0 0;background:${colors.gold};background-image:linear-gradient(180deg, ${colors.gold}, ${colors.gold2});">
             <span style="display:inline-block;vertical-align:middle;width:44px;height:44px;border-radius:12px;background:${colors.surface};text-align:center;line-height:44px;"><img src="${site}/email/mark.png" width="30" height="30" alt="" style="display:inline-block;vertical-align:middle;border:0;"></span>
-            <span style="display:inline-block;vertical-align:middle;margin-left:12px;font-size:20px;font-weight:800;letter-spacing:0.5px;color:${colors.goldText};">FlyyLink</span>
+            <span style="display:inline-block;vertical-align:middle;margin-left:12px;font-size:20px;font-weight:800;letter-spacing:0.5px;color:${colors.goldText};">FlyLink</span>
           </td>
         </tr>
         <tr>
@@ -90,7 +90,7 @@ export class Emails {
         </tr>
         <tr>
           <td style="padding:24px 4px 0;font-size:12px;line-height:18px;color:${colors.muted};">
-            <a href="${site}" style="color:${colors.cyanInk};text-decoration:none;font-weight:600;">FlyyLink</a> by Toneflix Technologies Limited
+            <a href="${site}" style="color:${colors.cyanInk};text-decoration:none;font-weight:600;">FlyLink</a> by Toneflix Technologies Limited
           </td>
         </tr>
       </table>

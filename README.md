@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="branding/app-icon.svg" width="112" alt="FlyyLink">
+  <img src="branding/app-icon.svg" width="112" alt="FlyLink">
 </p>
 
-<h1 align="center">FlyyLink</h1>
+<h1 align="center">FlyLink</h1>
 
 <p align="center"><strong>Your Android phone and your computer, finally on speaking terms.</strong></p>
 
@@ -10,7 +10,7 @@
 
 ---
 
-![The FlyyLink panel on a Mac with two phones paired, a call coming in, and the Messages window](web/public/screens/mac-overview.png)
+![The FlyLink panel on a Mac with two phones paired, a call coming in, and the Messages window](web/public/screens/mac-overview.png)
 
 ## What it does
 
@@ -29,7 +29,7 @@
 - **Play on TV.** Show your photos, videos and music on your smart TV.
 - **Browser add-on.** Sign-in codes from your phone fill themselves in, phone numbers on pages call from your phone, and the videos playing in your tabs show up in your phone's media controls.
 - **Several devices.** Connect as many phones and computers as you like.
-- **No Wi-Fi? No problem.** FlyyLink works over your phone's hotspot too.
+- **No Wi-Fi? No problem.** FlyLink works over your phone's hotspot too.
 
 ## Privacy
 
@@ -37,7 +37,7 @@ Your devices talk to each other directly, and everything between them is encrypt
 
 ## Get it
 
-Get the phone app on [Google Play](https://play.google.com/store/apps/details?id=com.toneflix.flyylink) (Fire TV and Fire tablets: [Amazon Appstore](https://www.amazon.com/gp/mas/dl/android?p=com.toneflix.flyylink)) and the computer apps from [flyylink.toneflix.net](https://flyylink.toneflix.net/#download). [Buy a monthly, annual or lifetime plan](https://flyylink.toneflix.net/buy) for your computers.
+Get the phone app on [Google Play](https://play.google.com/store/apps/details?id=com.toneflix.flyylink) (Fire TV and Fire tablets: [Amazon Appstore](https://www.amazon.com/gp/mas/dl/android?p=com.toneflix.flyylink)) and the computer apps from [flylink.toneflix.net](https://flylink.toneflix.net/#download). [Buy a monthly, annual or lifetime plan](https://flylink.toneflix.net/buy) for your computers.
 
 |             | Needs                      | How it installs              |
 | ----------- | -------------------------- | ---------------------------- |
@@ -49,17 +49,17 @@ Get the phone app on [Google Play](https://play.google.com/store/apps/details?id
 ### Setting up
 
 1. Put your devices on the same Wi-Fi, or connect your computer to your phone's hotspot.
-2. Open FlyyLink on each of them.
+2. Open FlyLink on each of them.
 3. Tap **Pair** and check the code matches on both screens.
 4. On your phone, allow notification access and turn on any other features you want.
 
-If the connection drops while your phone is idle (this happens a lot on Tecno, Infinix, itel and Xiaomi phones), let FlyyLink run in the background in your battery settings.
+If the connection drops while your phone is idle (this happens a lot on Tecno, Infinix, itel and Xiaomi phones), let FlyLink run in the background in your battery settings.
 
-If you use KDE Connect, close it while you set up FlyyLink, because they both use the same network port.
+If you use KDE Connect, close it while you set up FlyLink, because they both use the same network port.
 
 ## For developers
 
-FlyyLink is four native apps sharing one protocol.
+FlyLink is four native apps sharing one protocol.
 
 | Folder                      | What's inside                                                                                                                                                                                                                          |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

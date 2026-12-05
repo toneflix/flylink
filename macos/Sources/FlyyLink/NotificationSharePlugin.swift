@@ -62,7 +62,7 @@ final class NotificationSharePlugin: Plugin {
         }
     }
 
-    /// Opens the Full Disk Access list in System Settings, where FlyyLink can be turned on.
+    /// Opens the Full Disk Access list in System Settings, where FlyLink can be turned on.
     static func openAccessSettings() {
         guard let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles") else { return }
 

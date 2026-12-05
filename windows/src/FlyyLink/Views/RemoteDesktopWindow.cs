@@ -149,7 +149,7 @@ public sealed class RemoteDesktopWindow : Window
         statusHint.Text = phase switch
         {
             MirrorPhase.Ended => $"{desktop.DeviceName} stopped sharing. It needs Screen Recording access (on a Mac) and \"Let my devices control\" on.",
-            MirrorPhase.Idle => "Start it from View screen in the FlyyLink panel.",
+            MirrorPhase.Idle => "Start it from View screen in the FlyLink panel.",
             _ => "Connecting…",
         };
         var busy = phase == MirrorPhase.Waiting || (phase == MirrorPhase.Live && !hasPicture);

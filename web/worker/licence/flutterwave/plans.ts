@@ -8,7 +8,7 @@ export interface FlutterwavePlan {
   created_at: number;
 }
 
-/** The Flutterwave payment plan each FlyyLink plan sells through, per currency. */
+/** The Flutterwave payment plan each FlyLink plan sells through, per currency. */
 export class FlutterwavePlans {
   constructor(private readonly db: D1Database) {}
 
@@ -18,7 +18,7 @@ export class FlutterwavePlans {
     return results;
   }
 
-  /** The payment plan ids sold in `currency`, by FlyyLink plan. */
+  /** The payment plan ids sold in `currency`, by FlyLink plan. */
   async forCurrency(currency: string): Promise<Partial<Record<Plan, number>>> {
     const { results } = await this.db.prepare("SELECT plan, plan_id FROM flutterwave_plans WHERE currency = ?").bind(currency).all<{ plan: Plan; plan_id: number }>();
 

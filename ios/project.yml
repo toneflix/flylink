@@ -39,7 +39,7 @@ targets:
     info:
       path: FlyyLink/Info.plist
       properties:
-        CFBundleDisplayName: FlyyLink
+        CFBundleDisplayName: FlyLink
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
@@ -57,12 +57,12 @@ targets:
           - bluetooth-central
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
-        NSLocalNetworkUsageDescription: FlyyLink uses your Wi-Fi to find your computers and TVs and to send files to them.
-        NSBluetoothAlwaysUsageDescription: FlyyLink uses Bluetooth to show your iPhone's notifications on your PC.
+        NSLocalNetworkUsageDescription: FlyLink uses your Wi-Fi to find your computers and TVs and to send files to them.
+        NSBluetoothAlwaysUsageDescription: FlyLink uses Bluetooth to show your iPhone's notifications on your PC.
         NSBonjourServices:
           - _googlecast._tcp
-        NSPhotoLibraryUsageDescription: FlyyLink lets your computers browse and download your photos when you turn that on.
-        NSPhotoLibraryAddUsageDescription: FlyyLink saves photos and videos you receive to your library when you ask it to.
+        NSPhotoLibraryUsageDescription: FlyLink lets your computers browse and download your photos when you turn that on.
+        NSPhotoLibraryAddUsageDescription: FlyLink saves photos and videos you receive to your library when you ask it to.
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.toneflix.flyylink
@@ -85,10 +85,10 @@ targets:
     info:
       path: Share/Info.plist
       properties:
-        CFBundleDisplayName: FlyyLink
+        CFBundleDisplayName: FlyLink
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        NSLocalNetworkUsageDescription: FlyyLink uses your Wi-Fi to send what you share to your computers and TVs.
+        NSLocalNetworkUsageDescription: FlyLink uses your Wi-Fi to send what you share to your computers and TVs.
         NSExtension:
           NSExtensionPointIdentifier: com.apple.share-services
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController

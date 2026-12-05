@@ -12,7 +12,7 @@ export interface CliConfig {
 
 /** The operator's saved login, kept in a file only its owner can read. */
 export class ConfigStore {
-  static readonly defaultUrl = "https://flyylink.toneflix.net";
+  static readonly defaultUrl = "https://flylink.toneflix.net";
 
   constructor(readonly file = ConfigStore.defaultFile()) {}
 

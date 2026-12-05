@@ -27,7 +27,7 @@ object TvSettings {
         _popups.value = on
     }
 
-    /** Lets FlyyLink show pop-ups and open what arrives over other apps. */
+    /** Lets FlyLink show pop-ups and open what arrives over other apps. */
     fun canShowOverApps(context: Context): Boolean = Settings.canDrawOverlays(context)
 
     fun overAppsIntent(context: Context): Intent =

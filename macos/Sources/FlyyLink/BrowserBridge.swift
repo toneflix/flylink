@@ -3,7 +3,7 @@ import FlyyLinkKit
 import Network
 import OSLog
 
-/// One browser running the FlyyLink add-on, connected through the host.
+/// One browser running the FlyLink add-on, connected through the host.
 final class BrowserConnection: @unchecked Sendable {
     /// Tells connected browsers apart in `BrowserMedia`.
     let key = UUID().uuidString
@@ -153,7 +153,7 @@ final class BrowserBridge: @unchecked Sendable {
     }
 }
 
-/// Tells Chrome, Edge, Brave, Arc, Vivaldi and Firefox where FlyyLink's browser host is, so the add-on can start it.
+/// Tells Chrome, Edge, Brave, Arc, Vivaldi and Firefox where FlyLink's browser host is, so the add-on can start it.
 enum BrowserHosts {
     /// Each browser's folder in Application Support. A browser that isn't installed has none, and is skipped.
     private static let chromium = [

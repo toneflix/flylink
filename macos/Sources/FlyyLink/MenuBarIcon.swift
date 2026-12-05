@@ -18,7 +18,7 @@ extension NSImage {
         }
 
         image.isTemplate = true
-        image.accessibilityDescription = "FlyyLink"
+        image.accessibilityDescription = "FlyLink"
 
         return image
     }()

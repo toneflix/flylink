@@ -5,7 +5,7 @@
 ## What it does
 
 - Pairs with Macs, PCs and TVs, with the code shown on both screens.
-- Sends photos, files and links, and receives files, links and text. Received files go to FlyyLink's folder in the Files app ("On My iPhone > FlyyLink").
+- Sends photos, files and links, and receives files, links and text. Received files go to FlyLink's folder in the Files app ("On My iPhone > FlyLink").
 - Shows progress and resumes a file that stopped once the other device is back, also after iOS ends the app.
 - FlyyDrop: sends to nearby phones and computers without pairing, and asks before taking theirs.
 - Tells computers its battery, and shows theirs.
@@ -13,7 +13,7 @@
 - The Share extension sends from any app's share sheet.
 - Links to a Windows PC over Bluetooth so the PC shows the iPhone's notifications.
 - Works a computer as its touchpad (also full screen), keyboard, slide clicker and volume remote, over `flyylink.input` like Android.
-- Is a remote for TVs running FlyyLink (`flyylink.remote`), and plays photos, videos and music on DLNA and Google Cast TVs (Play on TV).
+- Is a remote for TVs running FlyLink (`flyylink.remote`), and plays photos, videos and music on DLNA and Google Cast TVs (Play on TV).
 - Sends its clipboard to computers with the system Paste button, and puts what computers copy on its clipboard.
 - Lets computers browse and download its photos and videos (PhotoKit). Photos to view go as JPEG, downloads as the original.
 
@@ -21,7 +21,7 @@
 
 - Reading the clipboard in the background, so sending it is always a tap. The Paste button reads it without the "Allow Paste" prompt.
 - The hardware volume buttons, which the Android remote uses for volume and slides.
-- Serving a file to a TV from the background, so Play on TV stops when FlyyLink leaves the screen.
+- Serving a file to a TV from the background, so Play on TV stops when FlyLink leaves the screen.
 
 ## Finding computers without broadcasts
 
@@ -31,16 +31,16 @@ Broadcasts work too once Apple grants the entitlement (see below), and the sweep
 
 TVs are found the same way. Without the entitlement, `PhoneTvFinder` sends the SSDP search straight to each local address and finds Cast TVs through Bonjour (`NWBrowser`), which needs no entitlement. With it, the usual multicast searches in `TvFinder` run as well.
 
-iOS asks for Local Network access the first time FlyyLink looks. If it is turned off, the home screen shows a card that opens Settings.
+iOS asks for Local Network access the first time FlyLink looks. If it is turned off, the home screen shows a card that opens Settings.
 
 ### Asking Apple for the multicast entitlement
 
 The account holder of the Apple Developer account sends the request:
 
 1. Sign in at <https://developer.apple.com/contact/request/networking-multicast>.
-2. Name the app (FlyyLink, `com.toneflix.flyylink`) and say why it needs multicast, for example:
+2. Name the app (FlyLink, `com.toneflix.flyylink`) and say why it needs multicast, for example:
 
-   > FlyyLink connects an iPhone to the user's own Mac, Windows PC and TV on the same Wi-Fi network. It finds them with the UDP broadcast discovery that our desktop and Android apps already use (port 1716), finds media-player TVs with SSDP (239.255.255.250:1900), and finds Google Cast TVs with mDNS. It only sends to and listens on the local network, and only while the app is open.
+   > FlyLink connects an iPhone to the user's own Mac, Windows PC and TV on the same Wi-Fi network. It finds them with the UDP broadcast discovery that our desktop and Android apps already use (port 1716), finds media-player TVs with SSDP (239.255.255.250:1900), and finds Google Cast TVs with mDNS. It only sends to and listens on the local network, and only while the app is open.
 
 3. Apple answers by email, usually within a few days to a couple of weeks.
 
@@ -57,7 +57,7 @@ Once it is granted:
 
 ## Foreground only
 
-iOS freezes apps soon after they leave the screen, and their sockets with them. When FlyyLink goes to the background it finishes any file that is moving (iOS gives it about 30 seconds), then closes every link. Coming back starts it again, and paired computers reconnect within a few seconds. A file that didn't finish resumes then.
+iOS freezes apps soon after they leave the screen, and their sockets with them. When FlyLink goes to the background it finishes any file that is moving (iOS gives it about 30 seconds), then closes every link. Coming back starts it again, and paired computers reconnect within a few seconds. A file that didn't finish resumes then.
 
 The Share extension runs its own `LinkEngine` with the app's device id, certificate and announced capabilities (all in the App Group `group.com.toneflix.flyylink`), connects to the paired device it is sending to, and sends the files one after another. To the computer it is the same iPhone connecting again.
 

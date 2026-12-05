@@ -79,7 +79,7 @@ public abstract record LicenceStatus
 /// What a computer app saved from the licence server.
 public sealed record LicenceRecord(string? LicenceToken, LicenceLock? ServerLock);
 
-/// Decides, offline, whether this computer may use FlyyLink. Mirrors LicenceRules.swift.
+/// Decides, offline, whether this computer may use FlyLink. Mirrors LicenceRules.swift.
 public static class LicenceRules
 {
     public static LicenceStatus Evaluate(LicenceRecord record, string machine, string? publicKey, DateTimeOffset now)

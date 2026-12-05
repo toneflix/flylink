@@ -130,7 +130,7 @@ export function AccountPanel() {
 
       {!info.licensed && (
         <a className="button button-primary" href="/buy">
-          Buy FlyyLink
+          Buy FlyLink
         </a>
       )}
 

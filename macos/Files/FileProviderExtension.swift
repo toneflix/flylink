@@ -3,7 +3,7 @@ import Foundation
 import UniformTypeIdentifiers
 
 /// One phone's storage as a location in Finder. macOS starts one per phone, named by its domain (the phone's device id),
-/// and every request goes to the phone through FlyyLink.
+/// and every request goes to the phone through FlyLink.
 final class FileProviderExtension: NSObject, NSFileProviderReplicatedExtension {
     private let domain: NSFileProviderDomain
     private let state: DriveState
@@ -189,7 +189,7 @@ final class FileProviderExtension: NSObject, NSFileProviderReplicatedExtension {
         }
     }
 
-    /// Copies the file where FlyyLink can read it and has it sent to `path`. An item with no contents arrives empty.
+    /// Copies the file where FlyLink can read it and has it sent to `path`. An item with no contents arrives empty.
     private func upload(_ contents: URL?, to path: String) async throws -> PhoneDriveMessage.Item {
         let files = FileManager.default
         let copy = PhoneDriveMessage.uploads.appendingPathComponent(UUID().uuidString)

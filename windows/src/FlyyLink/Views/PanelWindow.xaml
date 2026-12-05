@@ -5,7 +5,7 @@
     xmlns:views="using:FlyyLink.Views"
     xmlns:model="using:FlyyLink.Model"
     xmlns:core="using:FlyyLink.Core"
-    Title="FlyyLink">
+    Title="FlyLink">
 
     <Grid x:Name="Root" Background="{ThemeResource FlyyLinkGlassBrush}">
         <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Hidden" VerticalScrollMode="Enabled" HorizontalScrollMode="Disabled">
@@ -24,7 +24,7 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <views:AppGlyph VerticalAlignment="Center" />
-                    <TextBlock Grid.Column="1" Text="FlyyLink" FontSize="15" FontWeight="Bold" VerticalAlignment="Center" Foreground="{ThemeResource FlyyLinkTextBrush}" />
+                    <TextBlock Grid.Column="1" Text="FlyLink" FontSize="15" FontWeight="Bold" VerticalAlignment="Center" Foreground="{ThemeResource FlyyLinkTextBrush}" />
                     <Button Grid.Column="2" Style="{StaticResource FlyyLinkPlainButton}" ToolTipService.ToolTip="Settings" AutomationProperties.Name="Settings">
                         <views:LucideIcon Icon="Settings" Size="15" Foreground="{ThemeResource FlyyLinkSubBrush}" />
                         <Button.Flyout>
@@ -33,7 +33,7 @@
                     </Button>
                 </Grid>
 
-                <!-- Licence: sign in, or why FlyyLink is locked -->
+                <!-- Licence: sign in, or why FlyLink is locked -->
                 <Border Style="{StaticResource FlyyLinkCard}" Padding="20" Visibility="{x:Bind Model.Licence.ShowsCard, Mode=OneWay}">
                     <StackPanel Spacing="14">
                         <Border Width="56" Height="56" CornerRadius="28" Background="{ThemeResource FlyyLinkTintBrush}" HorizontalAlignment="Center" Margin="0,6,0,0">
@@ -620,7 +620,7 @@
                     <Border Style="{StaticResource FlyyLinkCard}" Padding="10" Visibility="{x:Bind NotificationsMissing}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <views:LucideIcon Icon="BellOff" Size="13" Foreground="{ThemeResource FlyyLinkWarnBrush}" />
-                            <TextBlock Text="Windows notifications are off for FlyyLink." Style="{StaticResource FlyyLinkCaption}" TextWrapping="Wrap" />
+                            <TextBlock Text="Windows notifications are off for FlyLink." Style="{StaticResource FlyyLinkCaption}" TextWrapping="Wrap" />
                         </StackPanel>
                     </Border>
                 </StackPanel>

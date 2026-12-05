@@ -148,7 +148,7 @@ public sealed class ScreenWindow : Window
         statusHint.Text = phase switch
         {
             MirrorPhase.Ended => "Your phone stopped sharing its screen or disconnected.",
-            MirrorPhase.Idle => "Start it from Mirror in the FlyyLink panel.",
+            MirrorPhase.Idle => "Start it from Mirror in the FlyLink panel.",
             _ => "Tap the notification on your phone, then \"Start now\".",
         };
         waiting.IsActive = phase == MirrorPhase.Waiting;

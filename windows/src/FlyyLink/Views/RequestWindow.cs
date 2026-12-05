@@ -35,7 +35,7 @@ public sealed class RequestWindow : Window
     public RequestWindow(AppModel model)
     {
         this.model = model;
-        Title = "FlyyLink";
+        Title = "FlyLink";
         SystemBackdrop = new MicaBackdrop();
         ExtendsContentIntoTitleBar = true;
 

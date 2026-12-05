@@ -54,7 +54,7 @@ permissions:
   contents: write
 
 env:
-  SITE_URL: https://flyylink.toneflix.net
+  SITE_URL: https://flylink.toneflix.net
 
 jobs:
   android:
@@ -216,7 +216,7 @@ jobs:
           mkdir -p "$stage"
           ditto build/FlyyLink.app "$stage/FlyyLink.app"
           ln -s /Applications "$stage/Applications"
-          hdiutil create -volname FlyyLink -srcfolder "$stage" -ov -format UDZO "dist/FlyyLink-$VERSION.dmg"
+          hdiutil create -volname FlyLink -srcfolder "$stage" -ov -format UDZO "dist/FlyyLink-$VERSION.dmg"
           codesign --force --sign "$SIGN_IDENTITY" --timestamp "dist/FlyyLink-$VERSION.dmg"
           notarize "dist/FlyyLink-$VERSION.dmg"
           xcrun stapler staple "dist/FlyyLink-$VERSION.dmg"
@@ -240,9 +240,9 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
             <channel>
-              <title>FlyyLink</title>
+              <title>FlyLink</title>
               <item>
-                <title>FlyyLink $VERSION</title>
+                <title>FlyLink $VERSION</title>
                 <pubDate>$(LC_ALL=C date -u '+%a, %d %b %Y %H:%M:%S +0000')</pubDate>
                 <sparkle:version>$BUILD_NUMBER</sparkle:version>
                 <sparkle:shortVersionString>$VERSION</sparkle:shortVersionString>
@@ -310,9 +310,9 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
             <channel>
-              <title>FlyyLink</title>
+              <title>FlyLink</title>
               <item>
-                <title>FlyyLink $VERSION</title>
+                <title>FlyLink $VERSION</title>
                 <pubDate>$(LC_ALL=C date -u '+%a, %d %b %Y %H:%M:%S +0000')</pubDate>
                 <sparkle:version>$VERSION</sparkle:version>
                 <sparkle:minimumSystemVersion>10.0.17763</sparkle:minimumSystemVersion>
@@ -346,7 +346,7 @@ jobs:
             macos-*) app=" for Mac"; tag="${tag#macos-}" ;;
             windows-*) app=" for Windows"; tag="${tag#windows-}" ;;
           esac
-          echo "title=FlyyLink$app ${tag#v}" >> "$GITHUB_OUTPUT"
+          echo "title=FlyLink$app ${tag#v}" >> "$GITHUB_OUTPUT"
           echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
 
           case "$tag" in
@@ -393,7 +393,7 @@ jobs:
         with:
           tag_name: macos-appcast
           name: Mac update feed
-          body: FlyyLink for Mac checks this feed for updates. Don't delete it.
+          body: FlyLink for Mac checks this feed for updates. Don't delete it.
           prerelease: true
           files: dist/appcast.xml
 

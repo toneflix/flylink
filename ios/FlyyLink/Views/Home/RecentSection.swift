@@ -40,7 +40,7 @@ struct RecentSection: View {
         }
     }
 
-    /// Opens FlyyLink's folder in the Files app.
+    /// Opens FlyLink's folder in the Files app.
     private func openFilesApp() {
         let path = SharePlugin.received.path.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         if let url = URL(string: "shareddocuments://\(path)") { UIApplication.shared.open(url) }

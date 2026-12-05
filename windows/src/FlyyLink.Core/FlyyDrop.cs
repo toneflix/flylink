@@ -13,7 +13,7 @@ public interface IGuestAccess
     bool AdmitsOutgoing(string deviceId, NetworkPacket packet);
 }
 
-/// FlyyDrop: AirDrop-style sharing with any nearby FlyyLink device, paired or not.
+/// FlyyDrop: AirDrop-style sharing with any nearby FlyLink device, paired or not.
 ///
 /// The sender asks first with "flyylink.flyydrop.request", listing the files or the link or text. The receiver's user
 /// accepts or declines ("flyylink.flyydrop.response"), and only then do the items arrive as ordinary

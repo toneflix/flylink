@@ -57,7 +57,7 @@ struct ScreenWindow: View {
     private var statusHint: String {
         switch mirror.phase {
         case .ended: return "Your phone stopped sharing its screen or disconnected."
-        case .idle: return "Start it from Mirror in the FlyyLink menu."
+        case .idle: return "Start it from Mirror in the FlyLink menu."
         default: return "Tap the notification on your phone, then \"Start now\"."
         }
     }

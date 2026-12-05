@@ -40,7 +40,7 @@ public sealed class ShareWindow : Window
     public ShareWindow(AppModel model)
     {
         this.model = model;
-        Title = "Send with FlyyLink";
+        Title = "Send with FlyLink";
         SystemBackdrop = new MicaBackdrop();
         ExtendsContentIntoTitleBar = true;
 
@@ -74,7 +74,7 @@ public sealed class ShareWindow : Window
         var looking = new TextBlock { Text = "Looking for devices nearby…", FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center };
         var hint = new TextBlock
         {
-            Text = "Open FlyyLink on the other device and keep it on the same Wi-Fi.",
+            Text = "Open FlyLink on the other device and keep it on the same Wi-Fi.",
             Style = (Style)RequestWindow.Resource("FlyyLinkCaption"),
             TextAlignment = TextAlignment.Center,
             TextWrapping = TextWrapping.Wrap,

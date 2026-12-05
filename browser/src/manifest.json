@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "FlyyLink",
-  "short_name": "FlyyLink",
+  "name": "FlyLink",
+  "short_name": "FlyLink",
   "version": "1.0.0",
   "description": "Use your phone from the browser: fill sign-in codes, call and text from links, send pages and files, and control tabs from your phone.",
-  "homepage_url": "https://flyylink.toneflix.net",
+  "homepage_url": "https://flylink.toneflix.net",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAr0TSQkDPH6BgRl7jIe21GW3/5wsfyo5Zx3A8hz7VSltRjjEOYBcSRPo+IWFdMH9xU1S618eLpR3o3v/VzbDNkLG6K0ke0fQEIm1ipUTSn4pBecJOTiJtm0F1K9cxyWPhTvN7E1HD9+Opi9CswZOYehHW59cxFSM+I2atLqyJUU1xut29pnJwKLBp6t2sWaAIPNmK8QjIk2daXgEBcFTxgRmbokFg2w7nRnrDF6PHZb2curQW9CPg2vomqoLoTNtefi2W8nI6nkF8ElWaP0GLYTj3oQ/VGCMGWoos0y6/TOP9XfCwwdmF7C1Wn433FxkuzF12w4zi1xfqoMuAfq6EMwIDAQAB",
   "icons": {
     "16": "icons/icon-16.png",
@@ -13,7 +13,7 @@
     "128": "icons/icon-128.png"
   },
   "action": {
-    "default_title": "FlyyLink",
+    "default_title": "FlyLink",
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",

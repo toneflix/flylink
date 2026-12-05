@@ -72,12 +72,12 @@ class Format {
     const padding = this.wide
       ? `${unit * 8}px ${unit * 6}px ${unit * 8}px ${this.inset + unit * 12}px`
       : `${this.safe + unit * 6}px ${unit * 5}px ${this.safe + unit * 12}px`;
-    const url = `<div class="url">flyylink.toneflix.net</div>`;
+    const url = `<div class="url">flylink.toneflix.net</div>`;
 
     return `<div class="canvas promo ${this.wide ? 'wide' : ''}" style="width:${this.width}px;height:${this.height}px;padding:${padding};--u:${unit}px;--t:${this.text};--safe:${this.safe}px" data-bleed="${theme.centred ? 1 : this.bleed}">
       <div class="glow"></div>
       <div class="copy">
-        <div class="brand"><img src="${assets.mark}"><span>FlyyLink</span></div>
+        <div class="brand"><img src="${assets.mark}"><span>FlyLink</span></div>
         <div class="headline">${theme.lines[0]}<br><span class="accent">${theme.lines[1]}</span></div>
         <div class="sub">${theme.sub}</div>
         ${this.wide ? url : ''}
@@ -229,7 +229,7 @@ const THEMES = [
   new Theme({
     id: 'get',
     lines: ['Free on your phone.', 'Try it free on your computer.'],
-    sub: 'FlyyLink is free on your phone and TV. Try it free on your Mac or PC, then pay monthly, yearly or just once.',
+    sub: 'FlyLink is free on your phone and TV. Try it free on your Mac or PC, then pay monthly, yearly or just once.',
     scene: ({ app, pc, phone, tv }) => `
       <div class="at" style="left:250px;top:0">${pc.tv(560, tv.screen(tv.home({ ...TV_HOME, name: 'Living room TV', focus: 'rec-0' })))}</div>
       <div class="at" style="left:0;top:250px">${pc.laptop(640, pc.desktop([pc.messages(PHONE, MUM), pc.call('Ada Okafor', PHONE, 290, { x: 640, y: 30 })]))}</div>
@@ -258,7 +258,7 @@ const THEMES = [
     id: 'addon',
     centred: true,
     lines: ['Sign-in codes', 'that fill themselves in.'],
-    sub: 'The FlyyLink browser add-on types codes from your phone and sends pages to your phone or TV.',
+    sub: 'The FlyLink browser add-on types codes from your phone and sends pages to your phone or TV.',
     scene: ({ pc }) => `
       <div class="at" style="left:30px;top:0">${pc.laptop(940, pc.desktop([
         pc.browser('Northwind Bank', 'northwind.example/sign-in', pc.codePage('Northwind Bank', '482913', PHONE), { x: 60, y: 40, width: 1160, height: 720 }),
@@ -267,7 +267,7 @@ const THEMES = [
   }),
   new Theme({
     id: 'iphone',
-    lines: ['FlyyLink is here', 'for iPhone too.'],
+    lines: ['FlyLink is here', 'for iPhone too.'],
     sub: 'Send photos and files to your Mac or PC, show them on your TV, and use your iPhone as a remote.',
     scene: ({ pc, tv }) => `
       <div class="at" style="left:330px;top:0">${pc.tv(660, tv.screen(tv.viewer('sunset', 'IMG_0412.jpg', `From ${IPHONE}`)))}</div>

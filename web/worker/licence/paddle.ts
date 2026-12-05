@@ -194,7 +194,7 @@ export class PaddleWebhook {
     const { id, status = "", customer_id: customerId, items = [], current_billing_period: period, scheduled_change: change } = data;
     const plan = items.map((item) => this.plans.planFor(PaddleWebhook.priceId(item))).find((found) => found !== null);
     if (!customerId || !plan || plan === "lifetime") {
-      if (!plan) console.warn(`Paddle subscription ${id} has no price FlyyLink sells: ${items.map(PaddleWebhook.priceId).join(", ")}`);
+      if (!plan) console.warn(`Paddle subscription ${id} has no price FlyLink sells: ${items.map(PaddleWebhook.priceId).join(", ")}`);
 
       return;
     }

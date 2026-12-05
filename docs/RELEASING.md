@@ -30,7 +30,7 @@ Without the `PLAY_SERVICE_ACCOUNT_JSON` secret, the Play step is skipped with a 
 One-time setup:
 
 1. In [Google Cloud Console](https://console.cloud.google.com/), pick or create a project, enable the **Google Play Android Developer API**, then under IAM & Admin > Service accounts create a service account and add a JSON key. Save the downloaded file.
-2. In [Play Console](https://play.google.com/console/), go to Users and permissions, invite the service account's email, and give it access to FlyyLink with **Release to production, exclude devices, and use Play App Signing** and **Release apps to testing tracks**.
+2. In [Play Console](https://play.google.com/console/), go to Users and permissions, invite the service account's email, and give it access to FlyLink with **Release to production, exclude devices, and use Play App Signing** and **Release apps to testing tracks**.
 3. In GitHub, add the JSON file's contents as the `PLAY_SERVICE_ACCOUNT_JSON` secret.
 
 The bundle must be signed with the upload key Play expects, which is the `ANDROID_KEYSTORE` key. Play rejects a build number it has already seen, so a re-run of an old release fails the Play step only.
@@ -48,7 +48,7 @@ If an edit is already open in the Amazon Developer Console, the release uses it,
 One-time setup:
 
 1. In the [Amazon Developer Console](https://developer.amazon.com/), go to My Settings > API Access, pick **App Submission API**, create a security profile and attach it to the API. On its Web Settings tab, copy the client ID and client secret.
-2. Open FlyyLink in the console and copy its App ID (it starts with `amzn1.devportal.mobileapp.`), shown under Additional information.
+2. Open FlyLink in the console and copy its App ID (it starts with `amzn1.devportal.mobileapp.`), shown under Additional information.
 3. In GitHub, add `AMAZON_CLIENT_ID` and `AMAZON_CLIENT_SECRET` as secrets and `AMAZON_APP_ID` as a variable.
 
 ## iPhone

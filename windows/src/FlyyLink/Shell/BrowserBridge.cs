@@ -7,7 +7,7 @@ using Microsoft.Win32;
 
 namespace FlyyLink.Shell;
 
-/// One browser running the FlyyLink add-on, connected through the host.
+/// One browser running the FlyLink add-on, connected through the host.
 internal sealed class BrowserConnection(NetworkStream stream)
 {
     private readonly SemaphoreSlim writing = new(1, 1);
@@ -152,7 +152,7 @@ internal sealed class BrowserBridge : IDisposable
     }
 }
 
-/// Tells Chrome, Edge, Brave and Firefox where FlyyLink's browser host is, so the add-on can start it.
+/// Tells Chrome, Edge, Brave and Firefox where FlyLink's browser host is, so the add-on can start it.
 internal static class BrowserHosts
 {
     private static readonly string[] ChromiumKeys =

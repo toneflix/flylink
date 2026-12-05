@@ -25,7 +25,7 @@ function date(seconds: number): string {
 /** Why someone who is signed in can't buy `plan`, or null when they can. */
 function blocked(licence: LicenceInfo | null | undefined, plan: Plan): { label: string; reason: string; action?: string } | null {
   if (!licence) return null;
-  if (licence.plan === "lifetime") return { label: "You own FlyyLink", reason: "You already have FlyyLink for life, so there's nothing more to buy." };
+  if (licence.plan === "lifetime") return { label: "You own FlyLink", reason: "You already have FlyLink for life, so there's nothing more to buy." };
 
   const name = plans[licence.plan].name.toLowerCase();
   if (licence.trial) {
@@ -173,7 +173,7 @@ export function BuyPanel() {
       <div className="licence-panel">
         <h2>Thank you!</h2>
         <p className="lead">
-          Open FlyyLink on your computer and sign in with {boughtBy || "the email you used"}.
+          Open FlyLink on your computer and sign in with {boughtBy || "the email you used"}.
         </p>
       </div>
     );
@@ -239,7 +239,7 @@ export function BuyPanel() {
           onChange={(event) => setEmail(event.target.value)}
         />
       )}
-      {needsEmail && <p className="price-note">You'll sign in to FlyyLink on your computer with this email.</p>}
+      {needsEmail && <p className="price-note">You'll sign in to FlyLink on your computer with this email.</p>}
 
       <button
         className="button button-primary"
@@ -247,7 +247,7 @@ export function BuyPanel() {
         onClick={buy}
       >
         {redirecting ? <Spinner size={18} /> : <ShoppingBag size={18} />}
-        {block?.label ?? (plan === "lifetime" ? "Buy FlyyLink" : price?.trial ? "Try it free" : "Subscribe")}
+        {block?.label ?? (plan === "lifetime" ? "Buy FlyLink" : price?.trial ? "Try it free" : "Subscribe")}
       </button>
       {block && (
         <p className="price-note">

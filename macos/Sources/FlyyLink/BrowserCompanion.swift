@@ -26,7 +26,7 @@ final class BrowserCompanion: @unchecked Sendable {
     private let bridge = BrowserBridge()
     private let devices: DeviceRegistry
     private let share: SharePlugin
-    private let downloads = FileManager.default.temporaryDirectory.appendingPathComponent("FlyyLink From browser", isDirectory: true)
+    private let downloads = FileManager.default.temporaryDirectory.appendingPathComponent("FlyLink From browser", isDirectory: true)
     private var lastState: String?
 
     init(devices: DeviceRegistry, share: SharePlugin) {

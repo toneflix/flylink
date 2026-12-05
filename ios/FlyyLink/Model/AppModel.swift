@@ -10,7 +10,7 @@ struct DeviceState: Identifiable, Equatable {
     let pairState: PairState
     let code: String?
     let battery: BatteryStatus?
-    /// Runs FlyyLink with FlyyDrop, so files can go to it without pairing.
+    /// Runs FlyLink with FlyyDrop, so files can go to it without pairing.
     let canFlyyDrop: Bool
     /// Phones never pair with each other.
     let canPair: Bool
@@ -41,7 +41,7 @@ final class AppModel: ObservableObject {
     @Published private(set) var flyyDropReceiving = FlyyDrop.Receiving.off
     /// When "Everyone for 10 minutes" ends.
     @Published private(set) var flyyDropUntil: Date?
-    /// iOS isn't letting FlyyLink reach the local network, so nothing can be found.
+    /// iOS isn't letting FlyLink reach the local network, so nothing can be found.
     @Published private(set) var localNetworkBlocked = false
     @Published private(set) var error: String?
     /// A received file or link the user asked to open.

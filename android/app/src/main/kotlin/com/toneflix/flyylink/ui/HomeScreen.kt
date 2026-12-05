@@ -174,7 +174,7 @@ private fun Header(macs: List<DeviceState>, style: SwitcherStyle, onOpenFeatures
     Row(Modifier.padding(top = 18.dp, start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Image(painterResource(R.drawable.ic_flyylink_logo), contentDescription = null, modifier = Modifier.size(30.dp))
         Spacer(Modifier.width(8.dp))
-        Text("FlyyLink", fontSize = 28.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.6).sp, modifier = Modifier.weight(1f))
+        Text("FlyLink", fontSize = 28.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.6).sp, modifier = Modifier.weight(1f))
         Box {
             IconButton(onClick = { menu = true }) {
                 Icon(painterResource(R.drawable.lucide_settings), contentDescription = stringResource(R.string.home_settings), tint = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -362,14 +362,14 @@ private fun ConnectedHero(mac: DeviceState, sharedWithOthers: Boolean, modifier:
 
         if (mac.type == DeviceType.TV) {
             TvArt(190.dp, Modifier.align(Alignment.CenterHorizontally).padding(vertical = 4.dp)) {
-                // FlyyLink's home screen, open on the TV.
+                // FlyLink's home screen, open on the TV.
                 Box(Modifier.fillMaxSize().background(Toneflix.goldGlow), contentAlignment = Alignment.Center) {
                     Image(painterResource(R.drawable.ic_flyylink_logo), contentDescription = null, modifier = Modifier.size(40.dp))
                 }
             }
         } else {
             LaptopArt(180.dp, Modifier.align(Alignment.CenterHorizontally).padding(vertical = 4.dp)) {
-                // The FlyyLink menu, open on the Mac's screen.
+                // The FlyLink menu, open on the Mac's screen.
                 Box(Modifier.fillMaxSize().padding(8.dp), contentAlignment = Alignment.TopEnd) {
                     Box(Modifier.size(54.dp, 22.dp).background(Toneflix.cyan, RoundedCornerShape(6.dp)))
                 }

@@ -2,7 +2,7 @@ import AppKit
 import FlyyLinkKit
 import Foundation
 
-/// Whether this Mac may use FlyyLink, and the sign-in card that unlocks it. Mirrors LicenceModel.cs.
+/// Whether this Mac may use FlyLink, and the sign-in card that unlocks it. Mirrors LicenceModel.cs.
 @MainActor
 final class LicenceModel: ObservableObject {
     private static let syncEvery: TimeInterval = 6 * 60 * 60
@@ -58,14 +58,14 @@ final class LicenceModel: ObservableObject {
 
     var body: String {
         switch status {
-        case .locked(.offline): return "FlyyLink needs to check your licence."
+        case .locked(.offline): return "FlyLink needs to check your licence."
         case .locked(.signedOut): return "Start your free trial on our website, then sign in here with the same email."
         default: return "Sign in with the email you used for your plan."
         }
     }
 
     /// The website button: a trial for someone new, otherwise the plans.
-    var buyTitle: String { status == .locked(.signedOut) ? "Try it free" : "Buy FlyyLink" }
+    var buyTitle: String { status == .locked(.signedOut) ? "Try it free" : "Buy FlyLink" }
 
     var canRetry: Bool { status == .locked(.offline) }
 
@@ -170,11 +170,11 @@ final class LicenceModel: ObservableObject {
         case "bad_email": return "Please check the email address."
         case "bad_code": return "That code didn't work. Ask for a new one."
         case "too_many_codes": return "That's a lot of codes. Please try again in an hour."
-        case "no_licence": return "We couldn't find a FlyyLink plan for this email."
+        case "no_licence": return "We couldn't find a FlyLink plan for this email."
         case "computer_limit":
             let computers = limit.map { $0 == 1 ? "a computer" : "\($0) computers" } ?? "all the computers your plan covers"
-            return "You're already using FlyyLink on \(computers). Remove one in your account to add this one."
-        case "offline": return "We couldn't reach FlyyLink. Please check your internet connection."
+            return "You're already using FlyLink on \(computers). Remove one in your account to add this one."
+        case "offline": return "We couldn't reach FlyLink. Please check your internet connection."
         default: return "Something went wrong. Please try again."
         }
     }

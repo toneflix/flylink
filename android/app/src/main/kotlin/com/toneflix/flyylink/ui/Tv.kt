@@ -527,7 +527,7 @@ private fun TvFlyyDropDialog() {
     }
 }
 
-/** What the "FlyyLink remote" accessibility service does, shown before the TV's Accessibility settings. */
+/** What the "FlyLink remote" accessibility service does, shown before the TV's Accessibility settings. */
 @Composable
 private fun TvControlDisclosure(onAccept: () -> Unit, onDecline: () -> Unit) {
     // Wide and in two columns, so it fits a TV screen with the buttons in view.

@@ -9,7 +9,7 @@ public protocol GuestAccess: AnyObject {
     func admitsOutgoing(to deviceId: String, _ packet: NetworkPacket) -> Bool
 }
 
-/// FlyyDrop: AirDrop-style sharing with any nearby FlyyLink device, paired or not.
+/// FlyyDrop: AirDrop-style sharing with any nearby FlyLink device, paired or not.
 ///
 /// The sender asks first with "flyylink.flyydrop.request", listing the files or the link or text. The receiver's user
 /// accepts or declines ("flyylink.flyydrop.response"), and only then do the items arrive as ordinary

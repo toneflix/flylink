@@ -63,8 +63,8 @@ struct SettingsView: View {
 
                 Section {
                     LabeledContent("Version", value: Self.version)
-                    Link("Website", destination: URL(string: "https://flyylink.toneflix.net")!)
-                    Link("Privacy", destination: URL(string: "https://flyylink.toneflix.net/privacy")!)
+                    Link("Website", destination: URL(string: "https://flylink.toneflix.net")!)
+                    Link("Privacy", destination: URL(string: "https://flylink.toneflix.net/privacy")!)
                 }
             }
             .scrollContentBackground(.hidden)
@@ -108,7 +108,7 @@ struct PcLinkSection: View {
             case .searching:
                 HStack(spacing: 10) {
                     ProgressView()
-                    Text("Looking for PCs with FlyyLink open…").foregroundStyle(Theme.onSurfaceVariant)
+                    Text("Looking for PCs with FlyLink open…").foregroundStyle(Theme.onSurfaceVariant)
                 }
                 ForEach(link.found) { pc in
                     Button {
@@ -136,7 +136,7 @@ struct PcLinkSection: View {
         } header: {
             Text("Notifications on a PC")
         } footer: {
-            Text("Open FlyyLink on your Windows PC, link it here, then allow notifications when your iPhone asks. For calls and texts, also pair your iPhone in Windows Bluetooth settings.")
+            Text("Open FlyLink on your Windows PC, link it here, then allow notifications when your iPhone asks. For calls and texts, also pair your iPhone in Windows Bluetooth settings.")
         }
     }
 

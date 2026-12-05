@@ -39,7 +39,7 @@ object FilesPlugin : Plugin {
         legacyPermissions.all { context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
     }
 
-    /** Android's "All files access" switch for FlyyLink. */
+    /** Android's "All files access" switch for FlyLink. */
     fun accessSettingsIntent(context: Context): Intent =
         Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:${context.packageName}"))
 

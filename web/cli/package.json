@@ -1,6 +1,6 @@
 {
   "name": "@toneflix/flyylink-cli",
-  "description": "Manage FlyyLink's users, licences, settings and notices from your machine.",
+  "description": "Manage FlyLink's users, licences, settings and notices from your machine.",
   "type": "module",
   "version": "0.0.0",
   "license": "UNLICENSED",

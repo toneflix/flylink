@@ -164,7 +164,7 @@ struct BatteryRing: View {
     }
 }
 
-/// A drawn device in FlyyLink's style: dark body, light screen.
+/// A drawn device in FlyLink's style: dark body, light screen.
 struct DeviceArt: View {
     let type: DeviceType
     var width: CGFloat
@@ -191,7 +191,7 @@ struct LaptopArt: View {
                         .fill(Theme.deviceScreen)
                         .padding(width * 0.028)
                         .overlay(alignment: .topTrailing) {
-                            // The FlyyLink panel, open on the screen.
+                            // The FlyLink panel, open on the screen.
                             RoundedRectangle(cornerRadius: width * 0.03, style: .continuous)
                                 .fill(Theme.cyan)
                                 .frame(width: width * 0.3, height: width * 0.12)

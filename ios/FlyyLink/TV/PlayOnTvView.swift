@@ -296,7 +296,7 @@ private struct TvSessionCard: View {
                 RoundKey(icon: "stop.fill", label: String(localized: "Stop"), action: model.stop)
             }
 
-            Text("Keep FlyyLink open while your TV plays.")
+            Text("Keep FlyLink open while your TV plays.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }

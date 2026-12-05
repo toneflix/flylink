@@ -5,7 +5,7 @@ using System.Text.Json.Nodes;
 
 namespace FlyyLink.Core;
 
-/// How the browser add-on reaches FlyyLink. The browser starts FlyyLink's host, a small helper next to the app, and
+/// How the browser add-on reaches FlyLink. The browser starts FlyLink's host, a small helper next to the app, and
 /// talks to it over native messaging. The host passes every message on to the app over a local port, as one line of
 /// JSON each, after a first line carrying the endpoint's token. Mirrors Browser.swift.
 public static class Browser
@@ -27,7 +27,7 @@ public static class Browser
         var manifest = new JsonObject
         {
             ["name"] = HostName,
-            ["description"] = "FlyyLink",
+            ["description"] = "FlyLink",
             ["path"] = hostPath,
             ["type"] = "stdio",
         };
@@ -65,7 +65,7 @@ public static class Browser
 }
 
 /// Native messaging's framing: each message is UTF-8 JSON after its length, 4 bytes in the machine's byte order,
-/// which is little-endian on every computer FlyyLink runs on.
+/// which is little-endian on every computer FlyLink runs on.
 public static class NativeMessaging
 {
     public static byte[] Frame(string json)

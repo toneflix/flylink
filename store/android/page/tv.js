@@ -1,4 +1,4 @@
-/** Builds the FlyyLink TV screens as HTML, mirroring the Compose layouts in android/app/.../ui/Tv.kt. */
+/** Builds the FlyLink TV screens as HTML, mirroring the Compose layouts in android/app/.../ui/Tv.kt. */
 class TvApp {
   constructor(assets) {
     this.assets = assets;
@@ -131,7 +131,7 @@ class TvBanner {
   render(assets) {
     return `<div class="canvas tv-banner" style="width:${this.width}px;height:${this.height}px"><div class="tv-banner-scale" style="transform:scale(${this.width / 1280})">
       <div class="glow"></div>
-      <img src="${assets.mark}"><span>FlyyLink</span>
+      <img src="${assets.mark}"><span>FlyLink</span>
     </div></div>`;
   }
 }
@@ -146,7 +146,7 @@ const TV_HOME = {
   received: [
     { picture: 'sunset', title: 'IMG_2207.jpg', detail: "From Ada's phone · Saved to Downloads" },
     { icon: 'film', title: 'Birthday.mp4', detail: 'From MacBook Pro · Saved to Downloads' },
-    { icon: 'link', title: 'flyylink.toneflix.net', detail: "Link from Ada's phone" },
+    { icon: 'link', title: 'flylink.toneflix.net', detail: "Link from Ada's phone" },
   ],
 };
 

@@ -69,7 +69,7 @@ beforeEach(async () => {
     ASSETS: { fetch: async () => new Response("asset") } as unknown as Fetcher,
     RELEASES: {} as R2Bucket,
     LICENCES: testDatabase(),
-    MAIL_FROM: "FlyyLink <hello@flyylink.test>",
+    MAIL_FROM: "FlyLink <hello@flyylink.test>",
     SITE_URL: site,
     MAIL_MODE: "log",
     LICENCE_SIGNING_KEY: await signingKey(),
@@ -244,8 +244,8 @@ describe("flutterwave plans", () => {
 
     expect((await obi.run("flutterwave:plans:create", { currency: "ngn" }, { monthly: "3000", lifetime: "90000" })).exit).toBe(0);
     expect(created).toEqual([
-      { name: "FlyyLink Monthly (NGN)", amount: 3000, currency: "NGN", interval: "monthly" },
-      { name: "FlyyLink Lifetime (NGN)", amount: 90000, currency: "NGN", interval: "yearly", duration: 1 },
+      { name: "FlyLink Monthly (NGN)", amount: 3000, currency: "NGN", interval: "monthly" },
+      { name: "FlyLink Lifetime (NGN)", amount: 90000, currency: "NGN", interval: "yearly", duration: 1 },
     ]);
     expect((await obi.run("flutterwave:plans")).listing!.rows).toMatchObject([
       { currency: "NGN", plan: "monthly", amount: "3000", id: "301" },

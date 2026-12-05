@@ -2,7 +2,7 @@ using System.Runtime.InteropServices;
 
 namespace FlyyLink.Shell;
 
-/// The WinSparkle.dll calls FlyyLink uses.
+/// The WinSparkle.dll calls FlyLink uses.
 internal static class WinSparkle
 {
     private const string Dll = "WinSparkle.dll";

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Signs in with an emailed code. While FlyyLink is locked it is the whole panel.
+/// Signs in with an emailed code. While FlyLink is locked it is the whole panel.
 struct LicenceCard: View {
     @ObservedObject var licence: LicenceModel
     @FocusState private var focused: Bool

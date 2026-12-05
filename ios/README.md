@@ -1,8 +1,8 @@
-# FlyyLink for iPhone
+# FlyLink for iPhone
 
 The iPhone and iPad app. It speaks the same protocol as the Android app, so the Mac and Windows apps pair with it the same way.
 
-- `FlyyLink`: the app (SwiftUI). `Model/AppModel.swift` owns everything; features are plugins in `Plugins`.
+- `FlyLink`: the app (SwiftUI). `Model/AppModel.swift` owns everything; features are plugins in `Plugins`.
 - `Shared`: code the app and the Share extension both use: the link engine, discovery, this device's identity and the theme.
 - `Share`: the Share extension, which sends to paired devices even while the app is closed.
 - The protocol itself is `macos/Sources/FlyyLinkKit`, linked as a local Swift package.

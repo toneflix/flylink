@@ -1,8 +1,8 @@
-# FlyyLink
+# FlyLink
 
 Android phone, iPhone, Mac and Windows continuity app speaking the KDE Connect protocol (v8). See docs/ARCHITECTURE.md.
 
-- The app was called Aproid. Don't bring that name back.
+- The app is called FlyLink. It was called Aproid, then FlyyLink. Code names, ids, packets, file names and data folders keep `FlyyLink`/`flyylink`; only what people see says FlyLink. Don't bring Aproid back.
 - The protocol is implemented three times: `android/protocol` (Kotlin), `macos/Sources/FlyyLinkKit` (Swift) and `windows/src/FlyyLink.Core` (C#). Keep names, behaviour and tests in sync when changing any of them.
 - Do not copy KDE Connect source code (GPL). This repo is proprietary (see LICENSE).
 - Our own packet types use the `flyylink.` prefix and must be listed in capabilities.

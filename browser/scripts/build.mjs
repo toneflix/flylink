@@ -13,7 +13,7 @@ const manifest = JSON.parse(readFileSync(join(source, 'manifest.json'), 'utf8'))
 
 const targets = {
   chrome(base) {
-    // The key gives the unpacked add-on the id FlyyLink trusts. The stores give their own, so it stays out of those.
+    // The key gives the unpacked add-on the id FlyLink trusts. The stores give their own, so it stays out of those.
     const { key, ...rest } = base;
     return store ? rest : base;
   },

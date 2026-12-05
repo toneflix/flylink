@@ -136,7 +136,7 @@
         const canCall = chosen.canCall;
         const canText = chosen.canText;
         card.innerHTML = `
-          <div class="top">${icons.mark}<span class="grow">FlyyLink</span><button class="close" type="button" aria-label="Close">${icons.x}</button></div>
+          <div class="top">${icons.mark}<span class="grow">FlyLink</span><button class="close" type="button" aria-label="Close">${icons.x}</button></div>
           <div class="number"></div>
           <p class="hint"></p>
           ${phones.length > 1 ? '<div class="phones"></div>' : ''}

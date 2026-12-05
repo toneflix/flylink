@@ -61,7 +61,7 @@ export interface Env {
   PADDLE_API_KEY: string;
   FLUTTERWAVE_SECRET_KEY?: string;
   FLUTTERWAVE_WEBHOOK_HASH?: string;
-  /** FlyyLink's secret on the Toneflix payment relay, which forwards Flutterwave's webhooks. */
+  /** FlyLink's secret on the Toneflix payment relay, which forwards Flutterwave's webhooks. */
   RELAY_SECRET?: string;
   SENDPULSE_API_KEY: string;
 }

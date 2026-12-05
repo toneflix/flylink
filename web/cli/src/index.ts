@@ -12,7 +12,7 @@ import { WizardCommand } from "./commands/WizardCommand";
 
 await Kernel.init(new Application(), {
   name: "flyylink-cli",
-  logo: "FlyyLink CLI",
+  logo: "FlyLink CLI",
   version: pkg.version,
   baseCommands: [LoginCommand, LogoutCommand, StatusCommand, CommandsCommand, WizardCommand, ...AdminCommands.map((definition) => ForwardedCommand.for(definition))],
 });

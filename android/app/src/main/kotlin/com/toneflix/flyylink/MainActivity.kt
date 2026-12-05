@@ -68,7 +68,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    /** FlyyLink's own alerts, such as pair requests and files arriving, matter once a device is paired, so ask then. */
+    /** FlyLink's own alerts, such as pair requests and files arriving, matter once a device is paired, so ask then. */
     private fun askForNotificationsOncePaired() {
         lifecycleScope.launch {
             DeviceStore.states.first { states -> states.any { it.pairState == PairState.PAIRED } }
@@ -93,7 +93,7 @@ class MainActivity : ComponentActivity() {
         @Volatile var isVisible = false
             private set
 
-        /** On a TV, brings FlyyLink to the front so someone can answer with the remote. */
+        /** On a TV, brings FlyLink to the front so someone can answer with the remote. */
         fun bringToFront(context: Context) {
             if (AppForm.of(context) != AppForm.TV || isVisible || !TvSettings.canShowOverApps(context)) return
 

@@ -104,7 +104,7 @@ internal sealed class MapNotificationListener : IDisposable
         const uint ServiceName = 0x0100;
         const uint ProfileDescriptors = 0x0009;
         const uint SupportedFeatures = 0x0317;
-        var name = System.Text.Encoding.UTF8.GetBytes("FlyyLink MNS");
+        var name = System.Text.Encoding.UTF8.GetBytes("FlyLink MNS");
 
         yield return (ServiceName, [0x25, (byte)name.Length, .. name]);
         yield return (ProfileDescriptors, [0x35, 0x08, 0x35, 0x06, 0x19, (byte)(Map.Profile >> 8), (byte)(Map.Profile & 0xFF), 0x09, 0x01, 0x02]);

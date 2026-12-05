@@ -136,7 +136,7 @@ public sealed partial class PanelWindow : Window
         hiddenAt = DateTimeOffset.Now;
     }
 
-    /// Closes the window for good, when FlyyLink quits.
+    /// Closes the window for good, when FlyLink quits.
     public void Shutdown()
     {
         quitting = true;
@@ -253,7 +253,7 @@ public sealed partial class PanelWindow : Window
 
     public string SearchingTitle(bool hasNearby) => hasNearby ? "Choose a device to pair" : "Looking for your devices";
 
-    public string SearchingHint(bool hasNearby) => hasNearby ? "" : "Open FlyyLink on your phone or TV and make sure it's on the same Wi-Fi.";
+    public string SearchingHint(bool hasNearby) => hasNearby ? "" : "Open FlyLink on your phone or TV and make sure it's on the same Wi-Fi.";
 
     public int BatteryCharge(DeviceState? device) => device?.Battery?.Charge ?? -1;
 
@@ -812,7 +812,7 @@ public sealed partial class PanelWindow : Window
         SettingsMenu.Items.Add(downloads);
 
         SettingsMenu.Items.Add(new MenuFlyoutSeparator());
-        var quit = new MenuFlyoutItem { Text = "Quit FlyyLink" };
+        var quit = new MenuFlyoutItem { Text = "Quit FlyLink" };
         quit.Click += (_, _) => QuitRequested?.Invoke();
         SettingsMenu.Items.Add(quit);
     }

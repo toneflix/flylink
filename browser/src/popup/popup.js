@@ -1,7 +1,7 @@
 const api = globalThis.browser ?? globalThis.chrome;
 const { icons } = globalThis.FlyyLink;
 
-const DOWNLOAD_PAGE = 'https://flyylink.toneflix.net/#download';
+const DOWNLOAD_PAGE = 'https://flylink.toneflix.net/#download';
 const ALL_SITES = { origins: ['<all_urls>'] };
 
 const main = document.getElementById('main');
@@ -31,17 +31,17 @@ function sameAs(state) {
 async function render(state) {
   switch (state.status) {
     case 'connecting':
-      return [empty('spinner', 'Finding FlyyLink…', 'This only takes a moment.')];
+      return [empty('spinner', 'Finding FlyLink…', 'This only takes a moment.')];
     case 'missing':
-      return [empty('laptop', 'Get FlyyLink for your computer', 'The add-on works with the FlyyLink app, so install it first and pair your phone.', button('Get FlyyLink', 'primary', () => api.tabs.create({ url: DOWNLOAD_PAGE })))];
+      return [empty('laptop', 'Get FlyLink for your computer', 'The add-on works with the FlyLink app, so install it first and pair your phone.', button('Get FlyLink', 'primary', () => api.tabs.create({ url: DOWNLOAD_PAGE })))];
     case 'closed':
-      return [empty('plug', "FlyyLink isn't open", 'Open the app and the add-on will connect by itself.', button('Open FlyyLink', 'primary', launch))];
+      return [empty('plug', "FlyLink isn't open", 'Open the app and the add-on will connect by itself.', button('Open FlyLink', 'primary', launch))];
     case 'locked':
-      return [empty('key', 'Sign in to FlyyLink', 'Sign in on the app to use your phone from the browser.', button('Open FlyyLink', 'primary', launch))];
+      return [empty('key', 'Sign in to FlyLink', 'Sign in on the app to use your phone from the browser.', button('Open FlyLink', 'primary', launch))];
   }
 
   if (state.devices.length === 0) {
-    return [empty('smartphone', 'Pair your phone first', "Pair your phone in FlyyLink and it'll show up here.", button('Open FlyyLink', 'secondary', launch))];
+    return [empty('smartphone', 'Pair your phone first', "Pair your phone in FlyLink and it'll show up here.", button('Open FlyLink', 'secondary', launch))];
   }
 
   const parts = [];
@@ -71,7 +71,7 @@ function empty(icon, title, text, action) {
 function permissionBanner() {
   const box = element('div', 'banner');
   box.append(
-    element('p', '', 'Let FlyyLink work on the sites you visit, so it can fill codes and turn phone numbers into calls.'),
+    element('p', '', 'Let FlyLink work on the sites you visit, so it can fill codes and turn phone numbers into calls.'),
     button('Allow on all sites', 'primary', async () => {
       if (await api.permissions.request(ALL_SITES)) box.remove();
     }),
@@ -193,7 +193,7 @@ function button(label, kind, action) {
 
 function launch() {
   ask({ kind: 'launch' });
-  main.replaceChildren(empty('spinner', 'Opening FlyyLink…', 'The add-on connects as soon as the app is ready.'));
+  main.replaceChildren(empty('spinner', 'Opening FlyLink…', 'The add-on connects as soon as the app is ready.'));
   current = { ...current, status: 'opening' };
 }
 

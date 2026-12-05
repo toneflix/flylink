@@ -10,7 +10,7 @@ struct UnicastAnnouncer {
 
     enum Result: Equatable {
         case sent
-        /// iOS refused every send, which is what Local Network privacy does while FlyyLink isn't allowed.
+        /// iOS refused every send, which is what Local Network privacy does while FlyLink isn't allowed.
         case blocked
         case nothingToSend
     }

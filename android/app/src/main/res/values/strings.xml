@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">FlyyLink</string>
+    <string name="app_name">FlyLink</string>
     <string name="channel_link">Connection</string>
     <string name="notification_running">Looking for your devices</string>
     <string name="notification_connected">Connected to %1$s</string>
@@ -26,14 +26,14 @@
     <string name="home_this_phone">This phone: %1$s</string>
     <string name="home_settings">Settings</string>
     <string name="home_unpair">Unpair %1$s</string>
-    <string name="home_stop">Stop FlyyLink</string>
+    <string name="home_stop">Stop FlyLink</string>
     <string name="home_connected">Connected</string>
     <string name="home_wifi">Wi-Fi</string>
     <string name="home_flowing">Syncing</string>
     <string name="home_disconnected">Disconnected</string>
     <string name="home_connect">Connect</string>
     <string name="home_looking">Looking for your devices</string>
-    <string name="home_looking_hint">Open FlyyLink on your computer or TV. Make sure it\'s on the same Wi-Fi as your phone.</string>
+    <string name="home_looking_hint">Open FlyLink on your computer or TV. Make sure it\'s on the same Wi-Fi as your phone.</string>
     <string name="home_pick_mac">Pick a device to pair</string>
     <string name="home_send_files">Send files</string>
     <string name="home_clipboard">Clipboard</string>
@@ -87,11 +87,11 @@
     <string name="screen_ask_text">Tap here, then choose "Start now"</string>
     <string name="screen_mirroring">Mirroring to %1$s</string>
     <string name="screen_stop">Stop</string>
-    <string name="screen_control_label">FlyyLink computer control</string>
+    <string name="screen_control_label">FlyLink computer control</string>
     <string name="screen_control_description">Lets your paired computer tap, swipe and type on this phone while you mirror its screen. It acts only on what you do in the mirror window, reads nothing else on screen, and collects or shares no data.</string>
 
     <string name="control_disclosure_title">Control your phone from your computer</string>
-    <string name="control_disclosure_intro">FlyyLink uses an accessibility service, "FlyyLink computer control", so your paired computer\'s mouse and keyboard can work this phone while you mirror its screen.</string>
+    <string name="control_disclosure_intro">FlyLink uses an accessibility service, "FlyLink computer control", so your paired computer\'s mouse and keyboard can work this phone while you mirror its screen.</string>
     <string name="control_disclosure_does">What it does</string>
     <string name="control_disclosure_taps">Taps, swipes and presses Back, Home, Recents and the notification shade where you click in the mirror window</string>
     <string name="control_disclosure_typing">Types into the text field you selected, reading only that field</string>
@@ -99,37 +99,37 @@
     <string name="control_disclosure_data">Your data</string>
     <string name="control_disclosure_private">Reads, records and keeps nothing else on your screen</string>
     <string name="control_disclosure_local">Collects and shares no personal data. Clicks and typing go only between your own devices, encrypted</string>
-    <string name="control_disclosure_settings">Next, turn on "FlyyLink computer control" in Accessibility settings. You can turn it off there any time.</string>
+    <string name="control_disclosure_settings">Next, turn on "FlyLink computer control" in Accessibility settings. You can turn it off there any time.</string>
     <string name="control_disclosure_accept">Agree and continue</string>
     <string name="control_disclosure_decline">No thanks</string>
 
     <string name="location_disclosure_title">Find your phone from your computer</string>
-    <string name="location_disclosure_intro">FlyyLink collects your phone\'s location to enable Find my phone, even when the app is closed or not in use.</string>
-    <string name="location_disclosure_find">When a computer you paired asks to find this phone, FlyyLink sends it the phone\'s current location so it can show it on a map</string>
-    <string name="location_disclosure_background">Works even when FlyyLink is closed or not in use, which is usually when a phone goes missing</string>
-    <string name="location_disclosure_private">Reads the location only when you ask from your computer. FlyyLink doesn\'t track you or record where you go</string>
+    <string name="location_disclosure_intro">FlyLink collects your phone\'s location to enable Find my phone, even when the app is closed or not in use.</string>
+    <string name="location_disclosure_find">When a computer you paired asks to find this phone, FlyLink sends it the phone\'s current location so it can show it on a map</string>
+    <string name="location_disclosure_background">Works even when FlyLink is closed or not in use, which is usually when a phone goes missing</string>
+    <string name="location_disclosure_private">Reads the location only when you ask from your computer. FlyLink doesn\'t track you or record where you go</string>
     <string name="location_disclosure_local">Your location goes only to your own paired computer, encrypted. It is never sent to us or anyone else, or used for ads</string>
-    <string name="location_disclosure_prompt">Next, Android asks for location access. Choose "Allow all the time" so you can find your phone while FlyyLink is in the background.</string>
+    <string name="location_disclosure_prompt">Next, Android asks for location access. Choose "Allow all the time" so you can find your phone while FlyLink is in the background.</string>
 
     <string name="phone_disclosure_title">Texts and calls on your computer</string>
-    <string name="phone_disclosure_intro">FlyyLink syncs your phone\'s texts and calls with your paired Mac or PC, so you can read, reply and answer from your computer.</string>
+    <string name="phone_disclosure_intro">FlyLink syncs your phone\'s texts and calls with your paired Mac or PC, so you can read, reply and answer from your computer.</string>
     <string name="phone_disclosure_texts">Reads your SMS conversations to show them on your computer, and sends the replies you write there</string>
     <string name="phone_disclosure_calls">Shows who is calling, lets you answer, decline or start calls from your computer, and lists recent calls from the call log</string>
     <string name="phone_disclosure_contacts">Uses your contacts to show names instead of numbers</string>
     <string name="phone_disclosure_local">Texts, calls and contacts go only to your own paired computers, encrypted. They are never sent to us or anyone else</string>
     <string name="phone_disclosure_prompt">Next, Android asks for access to SMS, calls, call logs and contacts.</string>
-    <string name="setup_control_stopped_hint">Turn \"FlyyLink computer control\" off and on again</string>
+    <string name="setup_control_stopped_hint">Turn \"FlyLink computer control\" off and on again</string>
     <string name="home_mirror">Mirror</string>
     <string name="channel_hotspot">Hotspot requests</string>
     <string name="hotspot_ask_title">Your computer wants to use your hotspot</string>
     <string name="hotspot_ask_text">Tap here to turn it on</string>
 
     <string name="files_disclosure_title">Your files on your computer</string>
-    <string name="files_disclosure_intro">FlyyLink uses All files access so your paired Mac or PC can open this phone\'s storage like a drive.</string>
+    <string name="files_disclosure_intro">FlyLink uses All files access so your paired Mac or PC can open this phone\'s storage like a drive.</string>
     <string name="files_disclosure_browse">Shows your folders and files on your computer, and sends the ones you open</string>
     <string name="files_disclosure_change">Saves, renames, moves and deletes files only when you do it on your computer</string>
     <string name="files_disclosure_local">Files go only to your own paired computers, encrypted. They are never sent to us or anyone else</string>
-    <string name="files_disclosure_settings">Next, turn on \"Allow access to manage all files\" for FlyyLink.</string>
+    <string name="files_disclosure_settings">Next, turn on \"Allow access to manage all files\" for FlyLink.</string>
     <string name="files_disclosure_prompt">Next, Android asks for access to your files.</string>
 
     <string name="status_not_paired">Not paired</string>
@@ -275,12 +275,12 @@
     <string name="computer_remote_black_screen">Black</string>
     <string name="computer_remote_end_slides">End</string>
     <string name="computer_remote_slides_hint">You can change slides with the volume buttons too.</string>
-    <string name="computer_remote_blocked_mac">On your Mac, allow FlyyLink in Accessibility settings, then turn on Let my devices control this Mac.</string>
-    <string name="computer_remote_blocked_pc">On your PC, turn on Let my devices control this PC in FlyyLink.</string>
+    <string name="computer_remote_blocked_mac">On your Mac, allow FlyLink in Accessibility settings, then turn on Let my devices control this Mac.</string>
+    <string name="computer_remote_blocked_pc">On your PC, turn on Let my devices control this PC in FlyLink.</string>
 
     <string name="tv_ready">Ready</string>
     <string name="tv_connected_to">Connected to %1$s</string>
-    <string name="tv_hint">Open FlyyLink on your phone or computer and choose this TV.</string>
+    <string name="tv_hint">Open FlyLink on your phone or computer and choose this TV.</string>
     <string name="tv_devices">Devices</string>
     <string name="tv_received">Received</string>
     <string name="tv_settings">Settings</string>
@@ -295,14 +295,14 @@
     <string name="tv_now_playing">Show what\'s playing</string>
     <string name="tv_pair_hint">Check that the code matches</string>
     <string name="tv_from">From %1$s</string>
-    <string name="tv_open_flyylink">Open FlyyLink to see it</string>
+    <string name="tv_open_flyylink">Open FlyLink to see it</string>
     <string name="tv_no_app">No app on this TV can open it</string>
 
     <string name="tv_control_title">Use your phone or computer as a remote</string>
-    <string name="tv_control_intro">FlyyLink uses an accessibility service, "FlyyLink remote", so your paired phone or computer can work this TV.</string>
+    <string name="tv_control_intro">FlyLink uses an accessibility service, "FlyLink remote", so your paired phone or computer can work this TV.</string>
     <string name="tv_control_does">Moves around the screen, selects, and presses Back and Home when you do on your phone or computer</string>
     <string name="tv_control_typing">Types into the text field you selected, reading only that field</string>
     <string name="tv_control_only">Works only for devices you paired</string>
     <string name="tv_control_private">Reads, records and keeps nothing else on your screen</string>
-    <string name="tv_control_settings">Next, turn on "FlyyLink remote" in Accessibility settings. You can turn it off there any time.</string>
+    <string name="tv_control_settings">Next, turn on "FlyLink remote" in Accessibility settings. You can turn it off there any time.</string>
 </resources>

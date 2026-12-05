@@ -115,7 +115,7 @@ final class SharePicker: NSObject, ObservableObject, NSWindowDelegate {
             backing: .buffered,
             defer: false
         )
-        window.title = "Send with FlyyLink"
+        window.title = "Send with FlyLink"
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.isMovableByWindowBackground = true
@@ -193,7 +193,7 @@ struct SharePickerView: View {
             }
             Text("Looking for devices nearby…")
                 .font(.system(size: 13, weight: .semibold))
-            Text("Open FlyyLink on the other device and keep it on the same Wi-Fi.")
+            Text("Open FlyLink on the other device and keep it on the same Wi-Fi.")
                 .font(.system(size: 11))
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

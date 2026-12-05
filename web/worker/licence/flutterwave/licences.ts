@@ -132,7 +132,7 @@ export class FlutterwaveLicences implements SubscriptionCanceller {
 
   /**
    * A successful charge since `since` that renews the order: the order's currency, its amount or the payment plan's
-   * amount now (Flutterwave charges a changed price from the next renewal), and not the first charge of another FlyyLink order.
+   * amount now (Flutterwave charges a changed price from the next renewal), and not the first charge of another FlyLink order.
    */
   private async renewalCharge(order: FlutterwaveOrder, since: number): Promise<Transaction | undefined> {
     const plan = await this.api.paymentPlan(order.plan_id).catch(() => null);
