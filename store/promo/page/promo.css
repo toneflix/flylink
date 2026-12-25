@@ -223,3 +223,20 @@
 .free-row > span { display: flex; align-items: center; gap: 12px; padding: 16px 28px; border-radius: 34px; font-size: 26px; font-weight: 700; color: #fff; background: rgba(255, 255, 255, 0.1); }
 .free-row .ic { display: inline-flex; width: 30px; height: 30px; color: var(--gold); }
 .free-row svg { width: 100%; height: 100%; }
+
+/* What FlyLink is, under the logo. */
+
+.promo .tagline { margin: -0.3em 0 0.9em; font-size: calc(var(--u) * 2.6 * var(--t)); font-weight: 600; color: var(--cyan-light); }
+.promo.wide .tagline { font-size: calc(var(--u) * 3.4); }
+
+/* The three steps to start. */
+
+.steps { display: flex; align-items: center; font-family: Inter, sans-serif; color: #fff; }
+.step { position: relative; width: 300px; padding: 56px 26px 44px; border-radius: 28px; text-align: center; background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.14); }
+.step .number { position: absolute; top: -32px; left: 50%; width: 64px; height: 64px; margin-left: -32px; display: grid; place-items: center; border-radius: 50%; font-size: 32px; font-weight: 800; color: #2a1e00; background: linear-gradient(150deg, var(--gold), var(--gold-deep)); }
+.step .chip { width: 104px; height: 104px; margin: 6px auto 0; display: grid; place-items: center; border-radius: 24px; color: var(--cyan-light); background: rgba(0, 234, 255, 0.1); }
+.step .chip .ic { display: inline-flex; width: 52px; height: 52px; }
+.step .chip svg { width: 100%; height: 100%; }
+.step .title { margin-top: 26px; font-size: 34px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+.step .text { margin-top: 14px; font-size: 24px; font-weight: 600; line-height: 1.35; color: rgba(255, 255, 255, 0.68); }
+.step-line { width: 30px; height: 6px; border-radius: 3px; background: repeating-linear-gradient(90deg, var(--cyan-light) 0 8px, transparent 8px 14px); }

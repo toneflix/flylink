@@ -1,6 +1,30 @@
 const PHONE = "Ada's phone";
 const IPHONE = "Ada's iPhone";
 
+/** The three steps to start, as numbered cards joined by a dotted line. */
+class SetupSteps {
+  static STEPS = [
+    { icon: 'smartphone', title: 'Get it on your phone', text: 'From Google Play, or the Amazon Appstore on Fire devices.' },
+    { icon: 'laptop', title: 'Get it on your computer', text: 'For Mac and Windows, from flylink.toneflix.net.' },
+    { icon: 'link', title: 'Pair them', text: "Check the code matches on both screens and you're all set." },
+  ];
+
+  constructor(icon) {
+    this.icon = icon;
+  }
+
+  render() {
+    const cards = SetupSteps.STEPS.map(({ icon, title, text }, i) => `<div class="step">
+      <div class="number">${i + 1}</div>
+      <div class="chip">${this.icon(icon)}</div>
+      <div class="title">${title}</div>
+      <div class="text">${text}</div>
+    </div>`).join('<div class="step-line"></div>');
+
+    return `<div class="steps">${cards}</div>`;
+  }
+}
+
 /** The three plans side by side, with Lifetime lifted out, and a row saying phones and TVs are free. */
 class PlanCards {
   static PLANS = [
@@ -26,12 +50,17 @@ class PlanCards {
   }
 }
 
-/** One promo message: its headline, a line under it, and the scene drawn on a 1000x680 stage. A centred scene never bleeds off the edge. */
+/**
+ * One promo message: its headline, a line under it, and the scene drawn on a 1000x680 stage.
+ * A centred scene never bleeds off the edge, and every theme but the one that already says it shows what FlyLink is under the logo.
+ */
 class Theme {
   static STAGE = { width: 1000, height: 680 };
 
-  constructor({ id, lines, sub, scene, centred = false }) {
+  constructor({ id, lines, sub, scene, centred = false, tagline = true, scale = 1 }) {
     this.id = id;
+    this.scale = scale;
+    this.tagline = tagline;
     this.centred = centred;
     this.lines = lines;
     this.sub = sub;
@@ -56,6 +85,8 @@ class Theme {
  * and `fit()` scales the stage into whatever room the copy leaves.
  */
 class Format {
+  static TAGLINE = 'The app that connects your phone to your computer and TV.';
+
   constructor(name, width, height, { wide = false, safe = 0, inset = 0, text = 1, bleed = 1 } = {}) {
     this.name = name;
     this.bleed = bleed;
@@ -74,10 +105,11 @@ class Format {
       : `${this.safe + unit * 6}px ${unit * 5}px ${this.safe + unit * 12}px`;
     const url = `<div class="url">flylink.toneflix.net</div>`;
 
-    return `<div class="canvas promo ${this.wide ? 'wide' : ''}" style="width:${this.width}px;height:${this.height}px;padding:${padding};--u:${unit}px;--t:${this.text};--safe:${this.safe}px" data-bleed="${theme.centred ? 1 : this.bleed}">
+    return `<div class="canvas promo ${this.wide ? 'wide' : ''}" style="width:${this.width}px;height:${this.height}px;padding:${padding};--u:${unit}px;--t:${this.text * theme.scale};--safe:${this.safe}px" data-bleed="${theme.centred ? 1 : this.bleed}">
       <div class="glow"></div>
       <div class="copy">
         <div class="brand"><img src="${assets.mark}"><span>FlyLink</span></div>
+        ${theme.tagline ? `<div class="tagline">${Format.TAGLINE}</div>` : ''}
         <div class="headline">${theme.lines[0]}<br><span class="accent">${theme.lines[1]}</span></div>
         <div class="sub">${theme.sub}</div>
         ${this.wide ? url : ''}
@@ -142,6 +174,19 @@ const MUM = {
 const homeScreen = (app, computer = 'MacBook Pro') => app.screen(app.home([app.hero(computer, 'Syncing'), app.tiles(), app.flyyDropCard()]));
 
 const THEMES = [
+  new Theme({
+    id: 'intro',
+    centred: true,
+    tagline: false,
+    scale: 0.84,
+    lines: ['FlyLink connects your phone', 'to your computer and TV.'],
+    sub: "Read your texts, answer calls and send files from whichever screen you're using.",
+    scene: ({ app, pc, phone, tv }) => `
+      <div class="at" style="left:250px;top:0">${pc.tv(560, tv.screen(tv.viewer('sunset', 'IMG_2207.jpg', `From ${PHONE}`)))}</div>
+      <div class="at" style="left:0;top:250px">${pc.laptop(640, pc.desktop([pc.messages(PHONE, MUM), pc.notification(`Messages · ${PHONE}`, 'Mum', 'On my way home', { x: 700, y: 30 })]))}</div>
+      <div class="link-line" style="left:600px;top:470px;width:150px"></div>
+      <div class="at" style="right:30px;top:180px">${phone(240, 500, homeScreen(app()))}</div>`,
+  }),
   new Theme({
     id: 'hero',
     lines: ['Your phone and computer,', 'finally on speaking terms.'],
@@ -236,6 +281,13 @@ const THEMES = [
       <div class="at" style="right:30px;top:180px">${phone(240, 500, homeScreen(app()))}</div>`,
   }),
   new Theme({
+    id: 'how',
+    centred: true,
+    lines: ['Getting started', 'takes a minute.'],
+    sub: 'Get FlyLink on your phone and your computer, then pair them once.',
+    scene: ({ pc }) => `<div class="at" style="left:0;top:0;width:1000px;height:680px;display:flex;align-items:center;justify-content:center">${new SetupSteps((name) => pc.icon(name)).render()}</div>`,
+  }),
+  new Theme({
     id: 'iphone-pc',
     centred: true,
     lines: ['Got an iPhone?', 'Text from your PC.'],
@@ -282,6 +334,6 @@ const THEMES = [
 ];
 
 const PROMO = [
-  ...THEMES.flatMap((theme) => [new PromoGraphic(theme, FORMATS.square), new PromoGraphic(theme, FORMATS.story)]),
-  ...[FORMATS.portrait, FORMATS.link, FORMATS.x, FORMATS.linkedin].map((format) => new PromoGraphic(THEMES[0], format)),
+  ...THEMES.flatMap((theme) => [FORMATS.square, FORMATS.portrait, FORMATS.story].map((format) => new PromoGraphic(theme, format))),
+  ...[FORMATS.link, FORMATS.x, FORMATS.linkedin].map((format) => new PromoGraphic(THEMES.find((theme) => theme.id === 'intro'), format)),
 ];

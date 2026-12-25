@@ -1,8 +1,56 @@
 # Post copy
 
-Copy to go with the graphics in `images/`. Each post works on its own, so they can go out in any order. Use the square image for feed posts and the story image for stories and WhatsApp status.
+Copy to go with the graphics in `images/`. Each post works on its own and opens by saying what FlyLink is, so they can go out in any order, though the introduction should go first. Use the square or portrait image for feed posts and the story image for stories, Reels, TikTok and WhatsApp status.
 
 Links: the site is https://flylink.toneflix.net, the phone app is on Google Play, and Fire TV and Fire tablets get it from the Amazon Appstore.
+
+## Introducing FlyLink (intro)
+
+Post this first, and pin it. The `intro` banners are for profile headers and link previews.
+
+**Instagram and Facebook**
+
+FlyLink connects your phone to your computer and TV. ✨
+
+Once they're connected, your texts, calls and notifications show up on your Mac or PC, files go back and forth in seconds, and your phone becomes a remote for your TV.
+
+It works with Android phones, Macs, Windows PCs and smart TVs. It's free on your phone and TV, and you can try it free on your computer. Find out more at flylink.toneflix.net.
+
+#FlyLink #Android #Windows #Mac #SmartTV
+
+**X**
+
+FlyLink connects your phone to your computer and TV. Your texts, calls and files show up on your Mac or PC, and your phone works as your TV remote. It's free on your phone: https://flylink.toneflix.net
+
+**LinkedIn**
+
+FlyLink connects your phone to your computer and your TV, so the things you need are on whichever screen you're using.
+
+Read and answer texts from your Mac or Windows PC, see who's calling, keep up with notifications, send files both ways in seconds, and use your phone as a remote for your TV. Your devices talk to each other directly, so nothing goes through our servers.
+
+It's free on your phone and TV, with a free trial on your computer: https://flylink.toneflix.net
+
+**WhatsApp status**
+
+FlyLink connects my phone to my laptop and TV, so my texts, calls and files are on every screen 🙌 flylink.toneflix.net
+
+## How to start (how)
+
+**Instagram and Facebook**
+
+FlyLink connects your phone to your computer and TV, and getting started takes about a minute. ⏱️
+
+Get FlyLink on your phone from Google Play, or from the Amazon Appstore on Fire devices. Then get it on your Mac or Windows PC from flylink.toneflix.net. Open both, check that the code matches on each screen, and you're all set.
+
+#FlyLink #Android #Windows #Mac
+
+**X**
+
+FlyLink connects your phone to your computer and TV. Get it on your phone and your Mac or PC, pair them once, and you're all set: https://flylink.toneflix.net
+
+**WhatsApp status**
+
+Setting up FlyLink took me about a minute. I got it on my phone and laptop, paired them, and that was it 🙌 flylink.toneflix.net
 
 ## Launch (hero)
 
@@ -10,7 +58,7 @@ Links: the site is https://flylink.toneflix.net, the phone app is on Google Play
 
 Your Android phone and your computer, finally on speaking terms. 🤝
 
-With FlyLink you can read and answer your texts, see who's calling and keep up with your notifications right from your Mac or PC. Sending files works both ways, and it takes seconds.
+FlyLink is an app that connects your phone to your computer. With it you can read and answer your texts, see who's calling and keep up with your notifications right from your Mac or PC. Sending files works both ways, and it takes seconds.
 
 It's free on your phone and TV, and you can try it free on your computer. Get it at flylink.toneflix.net.
 
@@ -18,7 +66,7 @@ It's free on your phone and TV, and you can try it free on your computer. Get it
 
 **X**
 
-Your Android phone and your computer, finally on speaking terms. Texts, calls, notifications and files on your Mac or PC, all with FlyLink. Try it free: https://flylink.toneflix.net
+Your Android phone and your computer, finally on speaking terms. FlyLink connects them, so your texts, calls, notifications and files are on your Mac or PC. Try it free: https://flylink.toneflix.net
 
 **LinkedIn**
 
@@ -30,35 +78,35 @@ It's free on your phone and TV, and there's a free trial on your computer. We'd 
 
 **WhatsApp status**
 
-My phone and laptop finally work together 🙌 Texts, calls and files, all on my computer. flylink.toneflix.net
+FlyLink connects my phone to my laptop, so my texts, calls and files are all on my computer 🙌 flylink.toneflix.net
 
 ## Texts (texts)
 
-Typing long replies on your phone? You don't have to. FlyLink lets you read and answer your texts from your computer, with a real keyboard, and your phone can stay in your bag. flylink.toneflix.net
+Typing long replies on your phone? You don't have to. FlyLink connects your phone to your computer, so you can read and answer your texts from your computer, with a real keyboard, and your phone can stay in your bag. flylink.toneflix.net
 
 ## Calls (calls)
 
-Your phone is charging in the other room and someone's calling. With FlyLink you'll see who it is right on your Mac or PC, so you never have to run for it. flylink.toneflix.net
+Your phone is charging in the other room and someone's calling. FlyLink connects your phone to your computer, so you'll see who it is right on your Mac or PC, so you never have to run for it. flylink.toneflix.net
 
 ## Files (files)
 
-Stop emailing photos to yourself. FlyLink sends photos, videos and documents of any size between your phone and computer in seconds, both ways. flylink.toneflix.net
+Stop emailing photos to yourself. FlyLink connects your phone to your computer and sends photos, videos and documents of any size between your phone and computer in seconds, both ways. flylink.toneflix.net
 
 ## Mirroring (mirror)
 
-Need something that's only on your phone? Open it in a window on your computer and use it with your mouse and keyboard. That's FlyLink's screen mirroring. flylink.toneflix.net
+Need something that's only on your phone? FlyLink connects your phone to your computer, so you can open your phone in a window and use it with your mouse and keyboard. flylink.toneflix.net
 
 ## TV (tv)
 
-Lost the TV remote again? Your phone can do the job. FlyLink turns it into a remote for your smart TV, and you can show your photos and videos on the big screen too. flylink.toneflix.net
+Lost the TV remote again? Your phone can do the job. FlyLink connects your phone to your TV and turns it into a remote for your smart TV, and you can show your photos and videos on the big screen too. flylink.toneflix.net
 
 ## Privacy (private)
 
-Your devices talk to each other directly. Everything between them is encrypted, nothing goes through our servers, and there are no ads or tracking. That's how FlyLink works. flylink.toneflix.net
+FlyLink connects your phone to your computer and TV directly. Everything between them is encrypted, nothing goes through our servers, and there are no ads or tracking. flylink.toneflix.net
 
 ## Getting it (get)
 
-FlyLink is free on your phone and TV, and you can try it free on your Mac or PC. When you're ready, pay monthly, yearly or just once. Get the phone app on Google Play and the computer apps at flylink.toneflix.net.
+FlyLink connects your phone to your computer and TV. It's free on your phone and TV, and you can try it free on your Mac or PC. When you're ready, pay monthly, yearly or just once. Get the phone app on Google Play and the computer apps at flylink.toneflix.net.
 
 ## iPhone on a Windows PC (iphone-pc)
 
@@ -66,7 +114,7 @@ FlyLink is free on your phone and TV, and you can try it free on your Mac or PC.
 
 Got an iPhone and a Windows PC? They can work together now. 📱💻
 
-Pair your iPhone with your PC over Bluetooth, and FlyLink shows your texts and calls right on your computer. You can reply to texts with your keyboard and see who's calling without picking up your phone.
+FlyLink connects your phone to your computer. Pair your iPhone with your PC over Bluetooth, and it shows your texts and calls right on your computer. You can reply to texts with your keyboard and see who's calling without picking up your phone.
 
 Try it free at flylink.toneflix.net.
 
@@ -74,7 +122,7 @@ Try it free at flylink.toneflix.net.
 
 **X**
 
-Got an iPhone and a Windows PC? Pair them over Bluetooth and FlyLink puts your texts and calls on your PC. Try it free: https://flylink.toneflix.net
+Got an iPhone and a Windows PC? FlyLink connects them over Bluetooth and puts your texts and calls on your PC. Try it free: https://flylink.toneflix.net
 
 **WhatsApp status**
 
@@ -84,7 +132,7 @@ My iPhone texts now show up on my Windows laptop 🙌 flylink.toneflix.net
 
 **Instagram and Facebook**
 
-FlyLink on your computer now comes the way you like to pay. 💳
+FlyLink connects your phone to your computer and TV, and now you can pay for it the way you like. 💳
 
 Go monthly, go yearly, or pay just once and keep it for life with every update included. In many countries you can pay in your own currency too. Whichever you choose, FlyLink stays free on your phone and TV.
 
@@ -94,11 +142,11 @@ Try it free first at flylink.toneflix.net.
 
 **X**
 
-Monthly, yearly or once for life: pick the FlyLink plan that suits you, and pay in your own currency in many countries. It's always free on your phone and TV. https://flylink.toneflix.net
+FlyLink connects your phone to your computer and TV. Pay monthly, yearly or once for life: pick the plan that suits you, and pay in your own currency in many countries. It's always free on your phone and TV. https://flylink.toneflix.net
 
 **WhatsApp status**
 
-FlyLink now lets you pay monthly, yearly or just once, in your own currency 🎉 Try it free: flylink.toneflix.net
+FlyLink, the app that connects my phone to my laptop, now lets you pay monthly, yearly or just once, in your own currency 🎉 Try it free: flylink.toneflix.net
 
 # Hold until it's live
 
