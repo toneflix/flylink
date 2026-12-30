@@ -78,14 +78,14 @@
       "beats": 4,
       "style": "opener",
       "reveal": "words",
-      "text": "Put your phone *down.*"
+      "text": "Meet *FlyLink.*"
     },
     {
       "type": "shot",
       "id": "hero",
       "section": "open",
       "beats": 4,
-      "mock": "mocks/hero.html",
+      "mock": "mocks/intro.html",
       "cursor": [
         1700,
         1000
@@ -103,6 +103,14 @@
             540
           ],
           "ease": "inOut"
+        }
+      ],
+      "titles": [
+        {
+          "at": 0.25,
+          "beats": 3.75,
+          "style": "lower",
+          "text": "It connects your phone to your computer and TV."
         }
       ]
     },

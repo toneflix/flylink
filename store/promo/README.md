@@ -8,10 +8,10 @@ Each message (a theme in `page/promo.js`) is drawn in these sizes, in `images/`:
 | -------------------- | ----------- | --------------------------------------------------- |
 | `*-square`           | 1080 x 1080 | Instagram, Facebook and LinkedIn posts, WhatsApp    |
 | `*-story`            | 1080 x 1920 | Instagram and Facebook stories, WhatsApp status, TikTok |
-| `hero-portrait`      | 1080 x 1350 | Instagram and Facebook feed (takes up more room)    |
-| `hero-link`          | 1200 x 630  | X, Facebook and LinkedIn link posts                 |
-| `hero-x-header`      | 1500 x 500  | X profile header                                    |
-| `hero-linkedin-cover`| 1584 x 396  | LinkedIn page cover                                 |
+| `intro-portrait`     | 1080 x 1350 | Instagram and Facebook feed (takes up more room)    |
+| `intro-link`         | 1200 x 630  | X, Facebook and LinkedIn link posts                 |
+| `intro-x-header`     | 1500 x 500  | X profile header                                    |
+| `intro-linkedin-cover`| 1584 x 396  | LinkedIn page cover                                 |
 
 Stories keep the top and bottom 200 px clear for the apps' own bars. The banners leave room on the left for the profile photo.
 

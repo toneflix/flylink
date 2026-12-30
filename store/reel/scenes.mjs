@@ -100,6 +100,7 @@ export const SCENES = [
   new Scene({ id: 'plans', theme: 'plans' }),
   new Scene({ id: 'get', theme: 'get' }),
   new Scene({ id: 'hero', theme: 'hero' }),
+  new Scene({ id: 'intro', theme: 'intro' }),
 ];
 
 /** The page every scene shares: the promo background with the stage scaled up and centred. */
